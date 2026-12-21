@@ -6,8 +6,8 @@ from dataclasses import replace
 from pathlib import Path
 
 from autoeval.catalog.standard_inputs import digest, leaves, validate_config
+from autoeval_planner import PLANNER_REVISION
 
-PLANNER_REVISION = "0ee9abf49a57c5accc62df8900693cdcea88ea9a"
 DATASETS = {"GPQA", "MMMU-Pro", "DeepSWE", "AutomationBench"}
 # 固定 Planner 版本只实现 AISBench 两种任务场景；Pier 需先明确禁用估算/推荐入口。
 PLANNER_SUBCOMMANDS = frozenset({"llm_accuracy", "harbor_agent"})
