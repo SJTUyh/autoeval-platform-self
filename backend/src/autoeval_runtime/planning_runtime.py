@@ -3,6 +3,7 @@
 import hashlib
 import importlib.metadata
 import importlib.util
+import ipaddress
 import json
 import os
 import shlex
@@ -750,6 +751,68 @@ def inspect_dataset(task, *, networks, validated):
 
 
 
+DEFAULT_NETWORK_CAPACITY = 16
+PREDEFINED_DOCKER_NETWORKS = {"bridge", "host", "none"}
+
+
+def network_capacity_from_pools(pools) -> int:
+    """计算 Docker 默认地址池可划分的网络数量。"""
+    total = 0
+    for pool in pools or []:
+        if not isinstance(pool, dict):
+            continue
+        try:
+            network = ipaddress.ip_network(str(pool.get("Base") or ""), strict=False)
+            size = int(pool.get("Size") or 0)
+        except (ValueError, TypeError):
+            continue
+        if size < network.prefixlen:
+            continue
+        total += 1 << (size - network.prefixlen)
+    return total
+
+
+def docker_network_capacity() -> int:
+    """读取 Docker 默认地址池容量；未知时回退默认预算，显式环境变量优先。"""
+    configured = str(os.environ.get("AE_HARBOR_NETWORK_CAPACITY") or "").strip()
+    if configured:
+        try:
+            value = int(configured)
+            if value >= 0:
+                return value
+        except ValueError:
+            pass
+    try:
+        response = subprocess.run(
+            ["docker", "info", "--format", "{{json .}}"],
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return DEFAULT_NETWORK_CAPACITY
+    if response.returncode != 0:
+        return DEFAULT_NETWORK_CAPACITY
+    try:
+        info = json.loads(response.stdout.decode("utf-8", "replace"))
+    except ValueError:
+        return DEFAULT_NETWORK_CAPACITY
+    pools = info.get("DefaultAddressPools") if isinstance(info, dict) else None
+    total = network_capacity_from_pools(pools)
+    return total if total > 0 else DEFAULT_NETWORK_CAPACITY
+
+
+def external_network_count(names) -> int:
+    """统计已占用网络数时排除 Docker 预置网络。"""
+    return len(
+        {
+            str(name).strip()
+            for name in names
+            if str(name).strip() and str(name).strip() not in PREDEFINED_DOCKER_NETWORKS
+        }
+    )
+
+
 def preflight(tasks=None):
     import resource
 
@@ -759,14 +822,22 @@ def preflight(tasks=None):
         mem[key] = int(value.strip().split()[0])
     networks = None
     if shutil.which("docker"):
-        response = subprocess.run(
-            ["docker", "network", "ls", "-q"], capture_output=True, timeout=10, check=False
-        )
-        if response.returncode == 0:
-            # Exhaustion cannot be inferred from network count; explicit pool budget required.
-            configured = os.environ.get("AE_HARBOR_NETWORK_CAPACITY")
-            if configured:
-                networks = max(0, int(configured) - len(response.stdout.splitlines()))
+        capacity = docker_network_capacity()
+        used = 0
+        try:
+            response = subprocess.run(
+                ["docker", "network", "ls", "--format", "{{.Name}}"],
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+            if response.returncode == 0:
+                used = external_network_count(
+                    response.stdout.decode("utf-8", "replace").splitlines()
+                )
+        except (OSError, subprocess.SubprocessError):
+            used = 0
+        networks = max(0, capacity - used)
     cpu = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
     versions = installed_tool_versions()
     planner_ready = package_available("autoeval-task-planner")

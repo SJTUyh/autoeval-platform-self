@@ -330,13 +330,14 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
     setSelected(current => (current.includes(key) ? current.filter(item => item !== key) : [...current, key]));
   };
 
-  const toggleDataset = (manifest: string, dataset: string) => {
+  const toggleDataset = (manifest: string, datasetChoice: string) => {
     setDatasetPicks(current => {
       const picks = current[manifest] || [];
-      return { ...current, [manifest]: picks.includes(dataset) ? picks.filter(item => item !== dataset) : [...picks, dataset] };
+      return { ...current, [manifest]: picks.includes(datasetChoice) ? picks.filter(item => item !== datasetChoice) : [...picks, datasetChoice] };
     });
   };
 
+  const datasetChoiceKey = (asset: DatasetAssetView) => `${asset.dataset_key}@${asset.dataset_version}`;
   const pickKey = (manifest: string, dataset: string) => `${manifest}:${dataset}`;
   const bindKey = (manifest: string, dataset: string, binding: string) => `${manifest}:${dataset}:${binding}`;
   // 路径优先级：本次输入 > 该节点上次成功准备的路径 > 资产登记缺省值
@@ -400,15 +401,18 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
             arch,
             // 可选依赖与数据集都是按需选择，未勾选时不生成组件
             host_assets: row.host_assets && deps[row.manifest_sha256] ? [row.host_assets.asset_key] : [],
-            datasets: (datasetPicks[row.manifest_sha256] || []).map(dataset_key => {
-              const asset = assets.find(item => item.dataset_key === dataset_key);
+            datasets: (datasetPicks[row.manifest_sha256] || []).map(choice => {
+              const [dataset_key, ...versionParts] = choice.split("@");
+              const dataset_version = versionParts.join("@");
+              const asset = assets.find(item => item.dataset_key === dataset_key && item.dataset_version === dataset_version)
+                || assets.find(item => item.dataset_key === dataset_key);
               return {
                 dataset_key,
-                dataset_version: asset?.dataset_version,
-                force: Boolean(datasetForce[pickKey(row.manifest_sha256, dataset_key)]),
+                dataset_version: asset?.dataset_version || dataset_version || undefined,
+                force: Boolean(datasetForce[pickKey(row.manifest_sha256, choice)]),
                 bindings: (asset?.bindings || []).map(binding => ({
                   name: binding.name,
-                  path: bindingPath(row.manifest_sha256, dataset_key, binding, asset),
+                  path: bindingPath(row.manifest_sha256, choice, binding, asset),
                 })),
               };
             }),
@@ -536,8 +540,9 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
                     : !asset.arch_supported
                       ? asset.unsupported_reason || "架构不兼容"
                       : asset.loader || undefined;
-                  return <label key={asset.dataset_key} className={`deploy-chip${enabled ? "" : " deploy-chip-disabled"}`} title={reason}>
-                    <input type="checkbox" disabled={!enabled} checked={picks.includes(asset.dataset_key)} onChange={() => toggleDataset(row.manifest_sha256, asset.dataset_key)} />
+                  const choice = datasetChoiceKey(asset);
+                  return <label key={choice} className={`deploy-chip${enabled ? "" : " deploy-chip-disabled"}`} title={reason}>
+                    <input type="checkbox" disabled={!enabled} checked={picks.includes(choice)} onChange={() => toggleDataset(row.manifest_sha256, choice)} />
                     {DATASET_LABELS[asset.dataset_key] || asset.dataset_key} @ {asset.dataset_version}
                     {asset.prepared && <Badge tone="green">已准备</Badge>}
                   </label>;
@@ -545,10 +550,13 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
                 : <span className="muted">该 Runtime 未声明可用数据集</span>}
             </div>
             {picks.length > 0 && <div className="deploy-dataset-list">
-              {picks.map(datasetKey => {
-                const asset = datasets.find(item => item.dataset_key === datasetKey);
+              {picks.map(choice => {
+                const [datasetKey, ...versionParts] = choice.split("@");
+                const version = versionParts.join("@");
+                const asset = datasets.find(item => item.dataset_key === datasetKey && item.dataset_version === version)
+                  || datasets.find(item => item.dataset_key === datasetKey);
                 if (!asset) return null;
-                return <div className="deploy-dataset-row" key={datasetKey}>
+                return <div className="deploy-dataset-row" key={choice}>
                   <div className="deploy-content-head">
                     <strong>{DATASET_LABELS[datasetKey] || datasetKey} @ {asset.dataset_version}</strong>
                     <span className="deploy-meta">
@@ -558,15 +566,15 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
                     </span>
                   </div>
                   <label className="inline">
-                    <input type="checkbox" checked={Boolean(datasetForce[pickKey(row.manifest_sha256, datasetKey)])}
-                      onChange={event => setDatasetForce(previous => ({ ...previous, [pickKey(row.manifest_sha256, datasetKey)]: event.target.checked }))} />
+                    <input type="checkbox" checked={Boolean(datasetForce[pickKey(row.manifest_sha256, choice)])}
+                      onChange={event => setDatasetForce(previous => ({ ...previous, [pickKey(row.manifest_sha256, choice)]: event.target.checked }))} />
                     强制重新复验
                   </label>
                   {asset.bindings.map(binding => <label key={binding.name} className="deploy-bind">
                     <span>{binding.name} 路径</span>
-                    <input value={bindingPath(row.manifest_sha256, datasetKey, binding, asset)}
-                      onChange={event => setDatasetBinds(previous => ({ ...previous, [bindKey(row.manifest_sha256, datasetKey, binding.name)]: event.target.value }))} />
-                    {!datasetBinds[bindKey(row.manifest_sha256, datasetKey, binding.name)]
+                    <input value={bindingPath(row.manifest_sha256, choice, binding, asset)}
+                      onChange={event => setDatasetBinds(previous => ({ ...previous, [bindKey(row.manifest_sha256, choice, binding.name)]: event.target.value }))} />
+                    {!datasetBinds[bindKey(row.manifest_sha256, choice, binding.name)]
                       && asset.prepared_bindings?.[binding.name]
                       && <small className="muted">上次成功路径</small>}
                   </label>)}
@@ -590,7 +598,7 @@ export function RuntimeDeployments({ nodeId, nodeLabel }: { nodeId: string; node
           {SCENARIO_LABELS[row.scenario] || row.scenario} {row.runtime_version}（{result.route}）：{result.ok ? `可达，${formatBytes(result.size)}，${result.elapsed_ms} ms` : `不可达：${result.error || "未知错误"}`}
         </li>)}
       </ul>}
-      <p className="muted">可选依赖与数据集都按需勾选：未勾选时不生成组件，已就绪项由服务端直接跳过。数据集不下载数据，只在节点逐项核对文件摘要、目录布局与 case 镜像身份。</p>
+      <p className="muted">可选依赖与数据集都按需勾选：未勾选时不生成组件，已就绪项由服务端直接跳过。数据集按资产包安装并核对文件摘要、目录布局与 case 镜像身份，成功后自动登记样本范围。</p>
     </>}
     {message && <p role="alert">{message}</p>}
     {deployments.length > 0 && <section className="deploy-progress">
