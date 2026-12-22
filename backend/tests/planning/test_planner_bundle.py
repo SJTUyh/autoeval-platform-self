@@ -31,16 +31,13 @@ def test_runtime_files_include_planner_source_and_repetitions():
     assert "deps/autoeval_planner/probe.py" in files
     assert "deps/autoeval_planner/library/db.py" in files
     assert "repetitions.py" in files
-    assert "tool_dispatch.py" in files
     assert "planner-package.json" not in files
     assert all(isinstance(value, bytes) for value in files.values())
     assert not any("__pycache__" in name or name.endswith(".pyc") for name in files)
     calculation = files["planning_calculation.py"].decode()
     assert "from planning_contract import" in calculation
     assert "from repetitions import" in calculation
-    assert "from tool_dispatch import" in calculation
     assert "from autoeval.evaluation.repetitions import" not in calculation
-    assert "from autoeval.evaluation.tool_dispatch import" not in calculation
     assert planner_package_files() == {
         key: value for key, value in files.items() if key.startswith("deps/autoeval_planner/")
     }

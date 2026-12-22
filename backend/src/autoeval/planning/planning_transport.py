@@ -171,7 +171,6 @@ def runtime_files():
         .read_text(encoding="utf-8")
         .replace("from autoeval.catalog.standard_inputs import", "from planning_contract import")
         .replace("from autoeval.evaluation.repetitions import", "from repetitions import")
-        .replace("from autoeval.evaluation.tool_dispatch import", "from tool_dispatch import")
     )
     return {
         "planning_runtime.py": RUNTIME.read_bytes(),
@@ -180,7 +179,6 @@ def runtime_files():
         "performance_adapter.py": RUNTIME.with_name("performance_adapter.py").read_bytes(),
         "planning_calculation.py": engine.encode(),
         "repetitions.py": (PACKAGE_ROOT / "evaluation" / "repetitions.py").read_bytes(),
-        "tool_dispatch.py": (PACKAGE_ROOT / "evaluation" / "tool_dispatch.py").read_bytes(),
         "planning_contract.py": contract.encode(),
         "native_predictions.py": RUNTIME.with_name("native_predictions.py").read_bytes(),
         "aisbench_native.py": RUNTIME.with_name("aisbench_native.py").read_bytes(),
