@@ -79,12 +79,14 @@ def parse_output(
         return result
 
     body = json.loads(raw, object_pairs_hook=pairs)
+    subcommand = body.get("subcommand") if isinstance(body, dict) else None
     if (
         not isinstance(body, dict)
         or type(body.get("schema_version")) is not int
         or body["schema_version"] != 1
-        or body.get("tool") != "ais_bench"
-        or body.get("subcommand") not in {"llm_accuracy", "harbor_agent"}
+        or body.get("tool") not in {"ais_bench", "pier"}
+        or subcommand not in {"llm_accuracy", "harbor_agent", "pier_agent"}
+        or (body.get("tool") == "pier") != (subcommand == "pier_agent")
     ):
         raise ValueError("Unsupported unified output contract")
     if not expected or any(
@@ -99,7 +101,7 @@ def parse_output(
         or body["case_count"] != len(cases)
     ):
         raise ValueError("Case count mismatch")
-    harbor = body["subcommand"] == "harbor_agent"
+    agent_case = subcommand in {"harbor_agent", "pier_agent"}
     normalized, identities = [], set()
     invalid_attempts = 0
     for index, case in enumerate(cases):
@@ -126,14 +128,14 @@ def parse_output(
         if status not in {"success", "failed", "other"}:
             raise ValueError("Unknown case status")
         issues = []
-        raw_score = finite(case.get("score"), f"{path}.score", signed=harbor)
+        raw_score = finite(case.get("score"), f"{path}.score", signed=agent_case)
         penalty = raw_score is not None and raw_score < 0
         score = 0.0 if penalty else raw_score
         if penalty:
             issues.append("negative_reward")
         if (
             dataset == "DeepSWE"
-            and harbor
+            and agent_case
             and not legacy_deepswe_scores
             and deepswe_apply_failed(case)
         ):
@@ -205,13 +207,13 @@ def parse_output(
             if any(c["output_tokens"] is not None for c in normalized)
             else None,
         },
-        "upstream_total_score": finite(body.get("total_score"), "total_score", signed=harbor),
+        "upstream_total_score": finite(body.get("total_score"), "total_score", signed=agent_case),
         "score_source": body.get("score_source"),
         "metric_conversion": "not_verified",
         "gate_status": "not_applicable",
         "adaptor_revision": CURRENT_ADAPTOR,
     }
-    if "DeepSWE" in expected and body["subcommand"] == "harbor_agent" and not legacy_deepswe_scores:
+    if "DeepSWE" in expected and agent_case and not legacy_deepswe_scores:
         summary["verifier_apply_failed_attempts"] = invalid_attempts
     return normalized, summary
 
@@ -239,6 +241,7 @@ async def archive_output(
     default_dataset=None,
     *,
     append_attempts=False,
+    repeat_index=1,
     adaptor_revision=CURRENT_ADAPTOR,
     existing_session=None,
 ):
@@ -265,7 +268,8 @@ async def archive_output(
         )
         if existing:
             if (
-                existing.sha256 != sha
+                existing.payload.get("repeat_index", 1) != repeat_index
+                or existing.sha256 != sha
                 or existing.payload["expected"] != expected
                 or existing.payload.get("append_attempts", False) != append_attempts
             ):
@@ -273,17 +277,20 @@ async def archive_output(
             await asyncio.to_thread(read_manifest, settings, existing)
             return existing.payload["summary"]
         if append_attempts:
-            await number_follow_up_attempts(session, run_id, cases)
+            await number_follow_up_attempts(session, run_id, cases, repeat_index)
             for case in cases:
                 case["execution_collection_key"] = collection_key
         pending = []
         for case in cases:
+            if repeat_index != 1:
+                case["repeat_index"] = repeat_index
             evidence = canonical_manifest({"schema_version": "unified-case.v1", **case})
             evidence_sha = hashlib.sha256(evidence).hexdigest()
             old = await session.scalar(
                 select(CaseExecutionRecord).where(
                     CaseExecutionRecord.run_id == run_id,
                     CaseExecutionRecord.dataset_key == case["dataset_key"],
+                    CaseExecutionRecord.repeat_index == repeat_index,
                     CaseExecutionRecord.sample_id == case["sample_id"],
                     CaseExecutionRecord.attempt_no == case["attempt_no"],
                 )
@@ -294,7 +301,8 @@ async def archive_output(
                 await asyncio.to_thread(read_manifest, settings, old)
                 continue
             pending.append((case, evidence, evidence_sha))
-        key = f"unified-results/{run_id}/{sha}.json"
+        folder = "" if repeat_index == 1 else f"repeat-{repeat_index}/"
+        key = f"unified-results/{run_id}/{folder}{sha}.json"
         await asyncio.to_thread(write_manifest, settings, key, raw)
         for case, evidence, evidence_sha in pending:
             identifier = uuid.uuid4()
@@ -305,12 +313,14 @@ async def archive_output(
                     id=identifier,
                     run_id=run_id,
                     dataset_key=case["dataset_key"],
+                    repeat_index=repeat_index,
                     sample_id=case["sample_id"],
                     attempt_no=case["attempt_no"],
                     operation_key="unified:"
                     + hashlib.sha256(
                         canonical_manifest(
                             [case["dataset_key"], case["sample_id"], case["attempt_no"]]
+                            + ([repeat_index] if repeat_index != 1 else [])
                         )
                     ).hexdigest(),
                     state="succeeded" if case["status"] == "success" else "failed",
@@ -338,6 +348,7 @@ async def archive_output(
                 sha256=sha,
                 payload={
                     "expected": expected,
+                    **({"repeat_index": repeat_index} if repeat_index != 1 else {}),
                     "summary": summary,
                     **({"append_attempts": True} if append_attempts else {}),
                 },
@@ -346,7 +357,7 @@ async def archive_output(
     return summary
 
 
-async def number_follow_up_attempts(session, run_id, cases):
+async def number_follow_up_attempts(session, run_id, cases, repeat_index=1):
     """Allocate platform attempt numbers while the caller holds the run lock."""
     from sqlalchemy import func
 
@@ -359,6 +370,7 @@ async def number_follow_up_attempts(session, run_id, cases):
                     select(func.max(CaseExecutionRecord.attempt_no)).where(
                         CaseExecutionRecord.run_id == run_id,
                         CaseExecutionRecord.dataset_key == identity[0],
+                        CaseExecutionRecord.repeat_index == repeat_index,
                         CaseExecutionRecord.sample_id == identity[1],
                     )
                 )

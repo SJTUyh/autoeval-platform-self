@@ -9,6 +9,21 @@ from autoeval.catalog.standard_inputs import digest, leaves, validate_config
 
 PLANNER_REVISION = "0ee9abf49a57c5accc62df8900693cdcea88ea9a"
 DATASETS = {"GPQA", "MMMU-Pro", "DeepSWE", "AutomationBench"}
+# 固定 Planner 版本只实现 AISBench 两种任务场景；Pier 需先明确禁用估算/推荐入口。
+PLANNER_SUBCOMMANDS = frozenset({"llm_accuracy", "harbor_agent"})
+PLANNING_UNSUPPORTED_MESSAGE = (
+    "Pier（pier/pier_agent）暂不支持任务规划耗时估算与并发建议："
+    "当前固定 Planner 版本仅支持 ais_bench/llm_accuracy 与 ais_bench/harbor_agent；"
+    "请直接提交测评"
+)
+
+
+def planning_blocker(inputs: dict) -> str | None:
+    for item in inputs.get("tasks") or []:
+        config = (item.get("compilation") or {}).get("config") or {}
+        if config.get("tool") not in (None, "ais_bench") or config.get("subcommand") not in PLANNER_SUBCOMMANDS:
+            return PLANNING_UNSUPPORTED_MESSAGE
+    return None
 
 
 def selected_samples(config, samples):
@@ -47,12 +62,16 @@ def apply_concurrency(compilation, concurrency):
         raise ValueError("Concurrency must be an integer between 1 and 256")
     result = copy.deepcopy(compilation)
     config = result["config"]
-    field = "batch_size" if config["subcommand"] == "llm_accuracy" else "n_concurrent_trials"
+    from autoeval.evaluation.tool_dispatch import tool_for
+
+    field = tool_for({"compilation": {"config": config}}).concurrency_field
     config["params"][field] = concurrency
     # Each isolated child owns exactly one dataset; the platform owns outer concurrency.
-    config["params"]["max_num_workers"] = 1
-    # Runtime scheduling overrides defaults only; scoring and dataset locks remain intact.
-    runtime_fields = {f"params.{field}": concurrency, "params.max_num_workers": 1}
+    # Pier 不消费 AISBench 的工作进程参数。
+    runtime_fields = {f"params.{field}": concurrency}
+    if config["subcommand"] != "pier_agent":
+        config["params"]["max_num_workers"] = 1
+        runtime_fields["params.max_num_workers"] = 1
     for key, value in runtime_fields.items():
         if key in result.get("locked_fields", {}):
             result["locked_fields"][key] = value
@@ -78,6 +97,9 @@ def import_history(library, observations):
         dataset = observation["dataset"]
         task_type = "ais_bench/" + ("harbor_agent" if dataset in {"DeepSWE", "AutomationBench"} else "llm_accuracy")
         run_id = observation["run_id"]
+        # The pinned Planner keys cases by (text run ID, dataset, sample, attempt).
+        if observation.get("repeat_index", 1) > 1:
+            run_id = f"{run_id}#{observation['repeat_index']}"
         library.upsert_run(
             run_id=run_id,
             source_type="autoeval",
@@ -113,12 +135,14 @@ def import_history(library, observations):
 
 def calculate(inputs, curve, snapshot, history, directory, *, recommend=True):
     """Build a private SQLite snapshot per job; database advisory lock owns cache writes."""
+    if reason := planning_blocker(inputs):
+        raise ValueError(reason)
     from autoeval_planner.config import parse_taskset
     from autoeval_planner.library.db import Library, ServerSnapshot
     from autoeval_planner.library.profile import profile_from_rows
     from autoeval_planner.optimize import OptimizationResult, _monte_carlo, optimize
     from autoeval_planner.report import build_report
-    from autoeval_planner.resources import build_provider
+    from autoeval_planner.resources import build_provider, dataset_cap
     from autoeval_planner.simulate import Plan, percentile, simulate
     from autoeval_planner.taskset import build_task_models, plan_tasks
     from autoeval_planner.throughput import ThroughputProfile
@@ -139,10 +163,10 @@ def calculate(inputs, curve, snapshot, history, directory, *, recommend=True):
             library.add_alias(alias, "ais_bench/" + config["subcommand"], item["dataset"])
             if recommend:
                 # User setting is an upper bound; standard locks remain enforced on apply.
+                from autoeval.evaluation.tool_dispatch import tool_for
+
                 params.pop(
-                    "batch_size"
-                    if config["subcommand"] == "llm_accuracy"
-                    else "n_concurrent_trials",
+                    tool_for({"compilation": {"config": config}}).concurrency_field,
                     None,
                 )
             task_specs.append(
@@ -221,17 +245,52 @@ def calculate(inputs, curve, snapshot, history, directory, *, recommend=True):
             seed=taskset.simulation.seed,
             throughput_cv=0.1,
         )
-        if not recommend:
+        # Search once per dataset, then simulate each execution with the same settings.
+        # Optimizing independent Harbor copies would multiply the search space.
+        repeat = any(item.get("repeat_count", 1) > 1 for item in inputs["tasks"])
+        if repeat:
+            from autoeval.evaluation.repetitions import expand_tasks
+
+            by_id = {m.task_id: m for m in models}
+            chosen = result.best.plan
+            source_order = chosen.order if recommend else list(by_id)
+            source_concurrency = chosen.case_concurrency if recommend else {
+                item["task_id"]: item["concurrency"] for item in inputs["tasks"]
+            }
+            expanded = list(expand_tasks(inputs["tasks"]))
+            source = {t["task_id"]: t.get("source_task_id", t["task_id"]) for t in expanded}
+            expanded.sort(key=lambda t: source_order.index(source[t["task_id"]]))
+            models = [replace(by_id[source[t["task_id"]]], task_id=t["task_id"]) for t in expanded]
+            provider = build_provider(taskset.resources, library, models)
+        if not recommend or repeat:
             order = [m.task_id for m in models]
-            plan = Plan(
-                order,
-                inputs["dataset_concurrency"],
-                {
+            case_limits = (
+                {key: source_concurrency[source[key]] for key in order}
+                if repeat
+                else {
                     m.task_id: item["concurrency"]
                     for m, item in zip(models, inputs["tasks"], strict=True)
-                },
+                }
             )
             agent_ids = {m.task_id for m in models if m.task_type.endswith("harbor_agent")}
+            if recommend:
+                # Keep the shared case limits, but evaluate outer parallelism on all jobs.
+                maximum = min(4, len(order), dataset_cap(models, provider))
+                slots = sorted(case_limits.values(), reverse=True)
+                cases = {m.task_id: m.cases for m in models}
+                candidates = (
+                    Plan(order, n, case_limits)
+                    for n in range(1, maximum + 1)
+                    if sum(slots[:n]) <= provider.capacity().max_case_concurrency
+                )
+                plan = min(
+                    candidates,
+                    key=lambda candidate: simulate(
+                        cases, candidate, throughput, provider, ignore_input_prefill=agent_ids
+                    ).makespan_sec,
+                )
+            else:
+                plan = Plan(order, inputs["dataset_concurrency"], case_limits)
             simulations = _monte_carlo(
                 models,
                 plan,
@@ -284,6 +343,13 @@ def calculate(inputs, curve, snapshot, history, directory, *, recommend=True):
                 "Harbor historical non-LLM overhead is unknown; duration may be underestimated"
             )
             report["confidence"] = "low"
+        if repeat:
+            report["plan"]["dataset_order"] = source_order
+            report["plan"]["case_concurrency"].update(source_concurrency)
+            for row, item in zip(report["tasks"], expanded, strict=True):
+                row["source_task_id"] = source[row["task_id"]]
+                row["repeat_index"] = item.get("repeat_index", 1)
+                row["repeat_count"] = item.get("repeat_count", 1)
         report["planner_revision"] = PLANNER_REVISION
         report["input_sha256"] = digest(inputs)
         report["representative_duration_sec"] = max(

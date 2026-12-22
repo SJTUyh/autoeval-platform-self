@@ -34,6 +34,7 @@ from autoeval.evaluation.models import (
     ExecutionShard,
     ExecutionShardEnvironment,
 )
+from autoeval.evaluation.repetitions import repetition_fields
 from autoeval.evaluation.resource_allocation import acquire, demand_for, release, resource_for_task
 from autoeval.evaluation.resume_budget import (
     follow_up_budget_blocker,
@@ -57,7 +58,7 @@ from autoeval.planning.planning_transport import (
     PlanningDocker,
     PlanningRemoteContainer,
     RecordedContainerMissing,
-    execution_template,
+    current_template_matches,
     isolated_transport,
     transport,
 )
@@ -191,7 +192,7 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                 if item.get("assigned_resource_id")
                 else adapter
             )
-            storage = resource_for_task(frozen["resource"], child.task_id).get("debug_storage")
+            storage = resource_for_task(frozen["resource"], child.payload.get("source_task_id", child.task_id)).get("debug_storage")
             if storage:
                 adapters[child.id].debug_storage = storage
         from autoeval.evaluation.workspace_archive import save_launch
@@ -469,7 +470,7 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                     cancelled = True
                     break
                 if current and current.operation == "job_retry" and not isolated:
-                    pinned = resource_for_task(frozen["resource"], child.task_id).get("planning_container")
+                    pinned = resource_for_task(frozen["resource"], child.payload.get("source_task_id", child.task_id)).get("planning_container")
                     if not getattr(adapter, "image_id", None) or pinned != [adapter.container_id, adapter.image_id]:
                         stored = await session.get_one(type(child), child.id, with_for_update=True)
                         stored.state = "failed"
@@ -481,6 +482,22 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                     stored.state = "failed"
                     stored.finished_at = datetime.now(UTC)
                     stored.summary = {"reason": "frozen_inputs_missing", "dispatch_reconciled": True}
+                    continue
+                from autoeval.evaluation.freeze import frozen_drift
+
+                drift = await frozen_drift(
+                    session, child.payload, child.payload.get("assigned_resource_id")
+                )
+                if drift:
+                    # 冻结身份与当前库存不一致：派发前阻塞，旧任务按原快照继续
+                    stored = await session.get_one(type(child), child.id, with_for_update=True)
+                    stored.state = "failed"
+                    stored.finished_at = datetime.now(UTC)
+                    stored.summary = {
+                        "reason": "frozen_identity_drift",
+                        "drift": drift[:10],
+                        "dispatch_reconciled": True,
+                    }
                     continue
                 if round_id:
                     blocker = await follow_up_target_blocker(session, settings, frozen)
@@ -496,7 +513,7 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                 if not await acquire(
                     session,
                     child.id,
-                    resource_for_task(frozen["resource"], child.task_id),
+                    resource_for_task(frozen["resource"], child.payload.get("source_task_id", child.task_id)),
                     demand_for(child.payload),
                 ):
                     if inputs["dataset_concurrency"] == 1:
@@ -548,11 +565,8 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                 compilation = execution_compilation(compilation)
                 execution_secret = route["api_key"] if route else secret
                 if isolated:
-                    if (
-                        execution_template(
-                            settings, child.payload["assigned_resource_id"], child.payload
-                        )
-                        != child.payload["execution_template"]
+                    if not await current_template_matches(
+                        session, settings, child.payload
                     ):
                         await update_child(
                             sessions,
@@ -564,7 +578,8 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                         continue
                     try:
                         adapter.host_output_path = job_output_path(run_id, child.id)
-                        container_id = await adapter.ensure()
+                        # Loading offline Harbor images can outlast the activity heartbeat timeout.
+                        container_id = await keep_heartbeat(heartbeat, adapter.ensure())
                     except NodeEnvironmentUnavailable as exc:
                         await update_child(
                             sessions, child, state="failed", finished_at=datetime.now(UTC),
@@ -607,6 +622,9 @@ async def execute(sessions, settings, run_id, heartbeat=lambda: None, *, round_i
                         "compilation": compilation,
                         "tool": child.payload["tool"],
                         "credential": execution_secret,
+                        **({"skip_aisbench_warmup": True}
+                           if child.payload.get("repeat_count", 1) > 1
+                           and compilation["config"]["subcommand"] == "llm_accuracy" else {}),
                         **(
                             {"http_endpoint": frozen["http_endpoint"]}
                             if frozen.get("http_endpoint") and not route else {}
@@ -778,6 +796,7 @@ async def archive_terminal_child(
                     child.payload["dataset"],
                     adaptor_revision=child.payload["compilation"].get("adaptor_revision", CURRENT_ADAPTOR),
                     append_attempts=round_id is not None,
+                    repeat_index=child.payload.get("repeat_index", 1),
                 ),
             )
         except InvalidUnifiedOutput as exc:
@@ -788,7 +807,7 @@ async def archive_terminal_child(
             }
         if config.get("subcommand") == "llm_accuracy":
             summary = gpqa_report_summary(summary, unified, child.payload)
-        elif config.get("subcommand") == "harbor_agent" and "expected_cases" in summary:
+        elif config.get("subcommand") in {"harbor_agent", "pier_agent"} and "expected_cases" in summary:
             from autoeval.reporting.task_reports import scored_summary
 
             summary = scored_summary(canonical_manifest(unified), child.payload)
@@ -911,12 +930,17 @@ async def clean_terminal_jobs(sessions, settings, children, adapters, env_model,
 
 
 def gpqa_report_summary(summary, unified, task):
-    if summary.get("validity") != "complete" and "expected_cases" in summary:
+    native = (unified.get("summary") or {}).get("datasets", [])
+    accuracy = native[0].get("raw_accuracy") if len(native) == 1 else None
+    # MMMU-Pro exports Overall instead of raw_accuracy. Use the same validated
+    # case scores as the published report when the adaptor omits that field.
+    if "expected_cases" in summary and (
+        summary.get("validity") != "complete"
+        or (task.get("dataset") == "MMMU-Pro" and len(native) == 1 and accuracy is None)
+    ):
         from autoeval.reporting.task_reports import scored_summary
 
         return scored_summary(canonical_manifest(unified), task)
-    native = (unified.get("summary") or {}).get("datasets", [])
-    accuracy = native[0].get("raw_accuracy") if len(native) == 1 else None
     scores = [c.get("score") for c in unified.get("cases", [])]
     complete = summary.get("validity") == "complete"
     verified = (
@@ -1080,6 +1104,7 @@ def child_view(child):
         "id": str(child.id),
         "task_id": child.task_id,
         "dataset": child.payload["dataset"],
+        **repetition_fields(child.payload),
         "state": child.state,
         "summary": child.summary,
         "started_at": child.started_at.isoformat() if child.started_at else None,

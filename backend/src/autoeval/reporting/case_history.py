@@ -25,6 +25,7 @@ class AttemptInput(BaseModel):
     run_id: uuid.UUID
     dataset_key: str = Field(min_length=1, max_length=128)
     sample_id: str = Field(min_length=1, max_length=256)
+    repeat_index: int = Field(default=1, ge=1, le=10, strict=True)
     attempt_no: int = Field(ge=1)
     operation_key: str = Field(min_length=1, max_length=256)
 
@@ -70,8 +71,9 @@ async def begin_attempt(sessions, body: AttemptInput):
             )
         )
         if old:
-            if (old.dataset_key, old.sample_id, old.attempt_no) != (
+            if (old.dataset_key, old.repeat_index, old.sample_id, old.attempt_no) != (
                 body.dataset_key,
+                body.repeat_index,
                 body.sample_id,
                 body.attempt_no,
             ):
@@ -81,6 +83,7 @@ async def begin_attempt(sessions, body: AttemptInput):
             select(CaseExecutionRecord.id).where(
                 CaseExecutionRecord.run_id == body.run_id,
                 CaseExecutionRecord.dataset_key == body.dataset_key,
+                CaseExecutionRecord.repeat_index == body.repeat_index,
                 CaseExecutionRecord.sample_id == body.sample_id,
                 CaseExecutionRecord.attempt_no == body.attempt_no,
             )
@@ -123,6 +126,7 @@ async def finish_attempt(sessions, settings, identifier: uuid.UUID, evidence: At
 
 
 class CaseExecutionItem(BaseModel):
+    repeat_index: int = 1
     metadata_provenance: dict | None = None
     trace_status: str
     trace_id: str | None
@@ -145,11 +149,66 @@ class CaseExecutionItem(BaseModel):
 router = APIRouter(prefix="/api/autoeval/v1", tags=["case execution history"])
 
 
+async def live_cases(session, settings, run_id, dataset_key, sample_id, state):
+    """运行中尚无归档记录时，用执行进度里的逐样本状态占位（无证据）。"""
+    from autoeval.evaluation.models import DatasetExecution
+    from autoeval.reporting.langfuse_integration import trace_view
+
+    rows = (
+        await session.scalars(
+            select(DatasetExecution).where(
+                DatasetExecution.run_id == run_id,
+                DatasetExecution.state.in_(["running", "submitting"]),
+            )
+        )
+    ).all()
+    items = []
+    for row in rows:
+        dataset = str((row.payload or {}).get("dataset") or "")
+        if dataset_key is not None and dataset != dataset_key:
+            continue
+        progress = (row.summary or {}).get("progress") or {}
+        observed = progress.get("observed_at")
+        for entry in progress.get("cases") or []:
+            case_id = str(entry.get("sample_id") or "")
+            if not case_id or (sample_id is not None and case_id != sample_id):
+                continue
+            case_state = "succeeded" if entry.get("state") == "succeeded" else "failed"
+            if state is not None and state != case_state:
+                continue
+            items.append(
+                {
+                    **trace_view(None, settings),
+                    "id": f"live:{row.id}:{case_id}",
+                    "dataset_key": dataset,
+                    "sample_id": case_id,
+                    "attempt_no": 1,
+                    "state": case_state,
+                    "error_code": None,
+                    "evidence_sha256": None,
+                    "evidence_available": False,
+                    "created_at": observed or (
+                        row.started_at.isoformat() if row.started_at else ""
+                    ),
+                    "finished_at": observed,
+                    "tool_metadata": {
+                        "live": True,
+                        "input_tokens": entry.get("input_tokens"),
+                        "output_tokens": entry.get("output_tokens"),
+                    },
+                    "metadata_provenance": {"source": "live_progress"},
+                }
+            )
+    items.sort(key=lambda item: (item["dataset_key"], item["sample_id"]))
+    return items
+
+
 @router.get("/runs/{run_id}/case-executions", response_model=TotalPageEnvelope[CaseExecutionItem])
 async def history(
     run_id: uuid.UUID,
     request: Request,
     dataset_key: str | None = None,
+    repeat_index: int | None = None,
     sample_id: str | None = None,
     state: Literal["started", "succeeded", "failed", "current_errors"] | None = None,
     prioritize_retries: bool = False,
@@ -166,6 +225,8 @@ async def history(
             filters = [CaseExecutionRecord.run_id == run_id]
             if dataset_key is not None:
                 filters.append(CaseExecutionRecord.dataset_key == dataset_key)
+            if repeat_index is not None:
+                filters.append(CaseExecutionRecord.repeat_index == repeat_index)
             if sample_id is not None:
                 filters.append(CaseExecutionRecord.sample_id == sample_id)
             if state == "current_errors":
@@ -182,6 +243,24 @@ async def history(
             total = await session.scalar(
                 select(func.count()).select_from(CaseExecutionRecord).where(*filters)
             )
+            if not total and state != "current_errors":
+                live = await live_cases(
+                    session,
+                    request.app.state.settings,
+                    run_id,
+                    dataset_key,
+                    sample_id,
+                    state,
+                )
+                if live:
+                    return {
+                        "data": live[offset : offset + limit],
+                        "next_offset": (
+                            offset + limit if len(live) > offset + limit else None
+                        ),
+                        "total": len(live),
+                        "request_id": request.state.request_id,
+                    }
             priority = (
                 (
                     case(
@@ -226,6 +305,7 @@ async def history(
                         **trace_view(trace_rows.get(r.id), request.app.state.settings),
                         "id": str(r.id),
                         "dataset_key": r.dataset_key,
+                        "repeat_index": r.repeat_index,
                         "sample_id": r.sample_id,
                         "attempt_no": r.attempt_no,
                         "state": r.state,
@@ -300,6 +380,7 @@ async def result_revisions(run_id: uuid.UUID, request: Request):
                 {
                     "id": str(r.id),
                     "dataset_key": r.dataset_key,
+                    "repeat_index": r.repeat_index,
                     "sha256": r.sha256,
                     "created_at": r.created_at.isoformat(),
                     "provenance": r.provenance,
@@ -321,6 +402,7 @@ async def recovered_cases(
     state: str | None = None,
     prioritize_retries: bool = False,
     dataset_key: str | None = None,
+    repeat_index: int | None = None,
 ):
     from autoeval.evaluation.models import ResultArchiveRevision
     from autoeval.reporting.models import UnifiedCollection
@@ -348,6 +430,7 @@ async def recovered_cases(
             c
             for c in cases
             if (not sample_id or c["sample_id"] == sample_id)
+            and (repeat_index is None or getattr(row, "repeat_index", 1) == repeat_index)
             and (not dataset_key or c["dataset_key"] == dataset_key)
             and (not state or ("succeeded" if c["status"] == "success" else "failed") == state)
         ]
@@ -361,6 +444,7 @@ async def recovered_cases(
                 select(CaseExecutionRecord).where(
                     CaseExecutionRecord.run_id == run_id,
                     CaseExecutionRecord.dataset_key == row.dataset_key,
+                    CaseExecutionRecord.repeat_index == getattr(row, "repeat_index", 1),
                     CaseExecutionRecord.sample_id.in_([c["sample_id"] for c in page_cases]),
                 )
             )
@@ -383,6 +467,7 @@ async def recovered_cases(
                 {
                     "id": c["sample_id"] + ":" + str(c["attempt_no"]),
                     "dataset_key": c["dataset_key"],
+                    "repeat_index": getattr(row, "repeat_index", 1),
                     "sample_id": c["sample_id"],
                     "attempt_no": c["attempt_no"],
                     "state": "succeeded" if c["status"] == "success" else "failed",

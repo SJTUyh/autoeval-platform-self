@@ -19,6 +19,7 @@ from autoeval.evaluation.models import (
     ExecutionShard,
     ExecutionShardEnvironment,
 )
+from autoeval.evaluation.repetitions import record_key, repetition_fields, section_key
 from autoeval.evaluation.resource_allocation import resource_for_task
 from autoeval.evaluation.resume_budget import (
     follow_up_budget_blocker,
@@ -35,7 +36,12 @@ from autoeval.evaluation.resume_submission import ConfirmedScope
 from autoeval.evaluation.workspace_archive import load_index
 from autoeval.infrastructure.models import RunSnapshot
 from autoeval.planning.debug_storage import STORAGE_ERRORS
-from autoeval.planning.planning_transport import execution_template, isolated_transport, transport
+from autoeval.planning.planning_transport import (
+    current_template_matches,
+    execution_template,
+    isolated_transport,
+    transport,
+)
 from autoeval.reporting.models import CaseExecutionRecord
 
 
@@ -76,7 +82,7 @@ async def preview_scope(session, settings, run, operation, target):
     for job in jobs:
         for sample in job.payload.get("samples") or []:
             if isinstance(sample, dict) and sample.get("sample_id") and job.payload.get("dataset"):
-                latest_jobs[(job.payload["dataset"], sample["sample_id"])] = (job, sample)
+                latest_jobs[(section_key(job.payload), sample["sample_id"])] = (job, sample)
 
     attempts = defaultdict(list)
     for record in await session.scalars(
@@ -84,7 +90,7 @@ async def preview_scope(session, settings, run, operation, target):
         .where(CaseExecutionRecord.run_id == run.id)
         .order_by(CaseExecutionRecord.attempt_no)
     ):
-        attempts[(record.dataset_key, record.sample_id)].append(record)
+        attempts[(record_key(record), record.sample_id)].append(record)
 
     blockers = []
     if run.state not in {"completed", "failed", "cancelled"}:
@@ -128,6 +134,7 @@ async def preview_scope(session, settings, run, operation, target):
                 (r.number for r in rounds if r.id == getattr(replay, "round_id", None)), 1
             ),
             "dataset": task.get("dataset", ""),
+            **repetition_fields(task),
             "tool_revision": (task.get("tool") or {}).get("revision", ""),
             "payload_sha256": digest(task),
             "metered": bool((snapshot.canonical_body.get("model_budget") or {}).get("budget_id")),
@@ -151,13 +158,22 @@ async def preview_scope(session, settings, run, operation, target):
         ):
             blockers.append("frozen_inputs_missing")
     cases = [] if replay else target.get("cases", [target]) if target else []
-    requested = {(case["dataset_key"], case["sample_id"]) for case in cases}
+    tasks = snapshot.canonical_body["inputs"]["tasks"]
+    # Resolve public identities against the frozen tasks before using internal section keys.
+    measurements = {(t["dataset"], t.get("repeat_index", 1)): t for t in tasks}
+    requested = set()
+    for case in cases:
+        task = measurements.get((case["dataset_key"], case.get("repeat_index", 1)))
+        if task is None:
+            raise HTTPException(404, "Sample not in frozen selection")
+        if "repeat_index" not in case and task.get("repeat_count", 1) > 1:
+            raise HTTPException(422, "重复测评必须指定测评序号")
+        requested.add((section_key(task), case["sample_id"]))
     requested_datasets = {dataset for dataset, _ in requested}
     template_hashes = {}
     warnings = []
     shards = []
     rows = []
-    tasks = snapshot.canonical_body["inputs"]["tasks"]
     if replay:
         original = next((t for t in tasks if t["task_id"] == replay.task_id), {})
         source_samples = replay.payload.get("samples") or []
@@ -180,7 +196,7 @@ async def preview_scope(session, settings, run, operation, target):
     for task in tasks:
         selected = set()
         for sample in task["samples"]:
-            identity = (task["dataset"], sample["sample_id"])
+            identity = (section_key(task), sample["sample_id"])
             if requested and identity not in requested:
                 continue
             job, job_sample = latest_jobs.get(identity, (None, {}))
@@ -236,7 +252,8 @@ async def preview_scope(session, settings, run, operation, target):
             )
             rows.append(
                 {
-                    "dataset_key": identity[0],
+                    "dataset_key": task["dataset"],
+                    **repetition_fields(task),
                     "sample_id": identity[1],
                     "sample_sha256": sample["sha256"],
                     "has_attempts": bool(history),
@@ -260,10 +277,21 @@ async def preview_scope(session, settings, run, operation, target):
             elif replay or manual_retry or decision.category != "reusable":
                 selected.add(identity[1])
         if task.get("execution_template") and (
-            replay or selected or task["dataset"] in requested_datasets
+            replay or selected or section_key(task) in requested_datasets
         ):
+            rebuilt = None
             try:
-                current = execution_template(settings, task["assigned_resource_id"], task)
+                if (task.get("execution_template") or {}).get("deployed_runtime"):
+                    # 部署合成模板按库存身份复核；未漂移时沿用冻结模板
+                    if await current_template_matches(session, settings, task):
+                        current = task["execution_template"]
+                    else:
+                        current = None
+                        if manual_retry and selected:
+                            # 显式手动重试由操作者确认使用当前环境，按库存重算
+                            current, rebuilt = await current_deployment(session, task)
+                else:
+                    current = execution_template(settings, task["assigned_resource_id"], task)
             except (KeyError, ValueError, OSError):
                 current = None
             if replay and current == task["execution_template"]:
@@ -282,13 +310,20 @@ async def preview_scope(session, settings, run, operation, target):
             if current != task["execution_template"]:
                 if manual_retry and current and selected:
                     task = {**task, "execution_template": current}
+                    if rebuilt:
+                        task = {**task, "frozen_identity": rebuilt}
                     template_hashes[task.get("task_id", task["dataset"])] = digest(current)
                     warnings.append("using_current_template")
                 elif "resource_changed" not in blockers:
                     blockers.append("resource_changed")
+            elif rebuilt:
+                # 模板本身未变但冻结身份漂移（如绑定或架构），显式重试刷新身份
+                task = {**task, "frozen_identity": rebuilt}
+                template_hashes[task.get("task_id", task["dataset"])] = digest(current)
+                warnings.append("using_current_template")
         if replay and not task.get("execution_template"):
             inputs = snapshot.canonical_body["inputs"]
-            resource = resource_for_task(snapshot.canonical_body["resource"], task["task_id"])
+            resource = resource_for_task(snapshot.canonical_body["resource"], task.get("source_task_id", task["task_id"]))
             try:
                 adapter = await transport(
                     session,
@@ -301,7 +336,10 @@ async def preview_scope(session, settings, run, operation, target):
                         or inputs.get("resource_kind"),
                     },
                 )
-                if not getattr(adapter, "image_id", None) or resource.get("planning_container") != [adapter.container_id, adapter.image_id]:
+                if not getattr(adapter, "image_id", None) or resource.get("planning_container") != [
+                    adapter.container_id,
+                    adapter.image_id,
+                ]:
                     blockers.append("resource_changed")
                 else:
                     await adapter.validate({"kind": "framework_smoke", "duration_seconds": 0})
@@ -311,7 +349,7 @@ async def preview_scope(session, settings, run, operation, target):
             shards.append(task)
         else:
             shards.extend(remaining_payloads(task, selected))
-    if requested and {(row["dataset_key"], row["sample_id"]) for row in rows} != requested:
+    if requested and {(section_key(row), row["sample_id"]) for row in rows} != requested:
         raise HTTPException(404, "Sample not in frozen selection")
     if shards and not blockers:
         target_blocker = await follow_up_target_blocker(session, settings, snapshot.canonical_body)
@@ -344,3 +382,54 @@ async def preview_scope(session, settings, run, operation, target):
     return ConfirmedScope(
         snapshot.sha256, digest({"snapshot": snapshot.sha256, **selection}), selection, shards
     )
+
+
+async def current_deployment(session, task):
+    """显式手动重试时按当前库存重算部署模板与冻结身份。
+
+    普通恢复遇到漂移必须阻塞；显式手动重试由操作者确认使用当前环境，因此这里重新
+    合成执行模板并重算冻结身份，避免派发前复核再次判定漂移。库存不再满足时返回
+    ``(None, None)``，由调用方按 ``resource_changed`` 阻塞。
+    """
+    import uuid
+
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from autoeval.evaluation.freeze import build_frozen_identity
+    from autoeval.resources.deployment_templates import deployment_template, scenario_tool
+    from autoeval.resources.runtime_selection import load_runtime_selection
+
+    template = task.get("execution_template") or {}
+    frozen = task.get("frozen_identity") or {}
+    compiled = task.get("compilation") or {}
+    config = compiled.get("config") or {}
+    params = config.get("params") or {}
+    mount_target = (
+        (compiled.get("runtime_config") or {}).get("datasets_dir")
+        if config.get("subcommand") == "llm_accuracy"
+        else params.get("path")
+    )
+    scenario = str(frozen.get("scenario") or config.get("subcommand") or "")
+    try:
+        resource_id = uuid.UUID(str(task.get("assigned_resource_id")))
+        current = await deployment_template(
+            session,
+            resource_id,
+            dataset=task.get("dataset"),
+            family=template.get("family"),
+            revision=(task.get("tool") or {}).get("revision"),
+            mount_target=mount_target,
+        )
+        selection = await load_runtime_selection(
+            session,
+            resource_id,
+            tool=scenario_tool(scenario),
+            scenario=scenario,
+            dataset_keys=[str(item.get("dataset_key")) for item in frozen.get("assets") or []],
+        )
+    except (KeyError, TypeError, ValueError, OSError, SQLAlchemyError):
+        return None, None
+    if current is None:
+        return None, None
+    identity = build_frozen_identity({**task, "runtime_selection": selection})
+    return (current, identity) if identity else (None, None)
