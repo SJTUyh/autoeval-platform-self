@@ -67,8 +67,12 @@ def template_from_selection(
     revision: str | None,
     mount_target: str | None = None,
     dataset: str | None = None,
+    dataset_version: str | None = None,
+    dataset_version_metadata: dict | None = None,
 ) -> dict | None:
     """把库存解析结果转成执行模板；缺 Runtime 或缺数据集资产时返回 ``None``。"""
+    from autoeval.resources.runtime_selection import dataset_version_matches
+
     runtime = selection.get("runtime")
     assets = selection.get("datasets") or []
     if not runtime or not assets:
@@ -76,7 +80,13 @@ def template_from_selection(
     candidates = [
         item
         for item in assets
-        if dataset is None or item.get("dataset_key") == dataset_asset_key(dataset)
+        if (dataset is None or item.get("dataset_key") == dataset_asset_key(dataset))
+        and (
+            dataset_version is None
+            or dataset_version_matches(
+                dataset_version, dataset_version_metadata, item.get("dataset_version")
+            )
+        )
     ]
     asset = (
         max(
@@ -175,6 +185,8 @@ async def deployment_environment(
     dataset: str,
     mount_target: str | None = None,
     tool: str | None = None,
+    dataset_version: str | None = None,
+    dataset_version_metadata: dict | None = None,
 ) -> dict:
     """批量读取节点库存，返回 ``{resource_id: {"mounts": [...], "runtime": {...}}}``。
 
@@ -225,9 +237,15 @@ async def deployment_environment(
             )
         )
     ).all()
+    from autoeval.resources.runtime_selection import dataset_version_matches
+
     assets_by_node: dict[str, list] = {}
     for row in asset_rows:
         if not row.node_path:
+            continue
+        if dataset_version is not None and not dataset_version_matches(
+            dataset_version, dataset_version_metadata, row.dataset_version
+        ):
             continue
         assets_by_node.setdefault(str(row.ssh_resource_id), []).append(row)
     host_rows = (
@@ -335,6 +353,8 @@ async def deployment_template(
     family: str,
     revision: str | None,
     mount_target: str | None = None,
+    dataset_version: str | None = None,
+    dataset_version_metadata: dict | None = None,
 ):
     """按单个节点合成执行模板（供提交/预检在缺少手工模板时使用）。"""
     scenario = SCENARIO_BY_FAMILY.get(family)
@@ -347,6 +367,8 @@ async def deployment_template(
         dataset=dataset,
         mount_target=mount_target,
         tool=TOOL_BY_FAMILY.get(family),
+        dataset_version=dataset_version,
+        dataset_version_metadata=dataset_version_metadata,
     )
     entry = environments.get(str(resource_id))
     if entry is None:
@@ -361,4 +383,6 @@ async def deployment_template(
         revision=revision,
         mount_target=mount_target,
         dataset=dataset,
+        dataset_version=dataset_version,
+        dataset_version_metadata=dataset_version_metadata,
     )

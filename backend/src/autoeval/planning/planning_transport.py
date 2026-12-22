@@ -1292,8 +1292,6 @@ def family_execution_entry(entries, family, revision):
 
 
 def execution_template(settings, resource_id, task):
-    import re
-
     from autoeval.evaluation.tool_dispatch import tool_for
 
     family = tool_for(task).name
