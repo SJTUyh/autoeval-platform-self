@@ -5,7 +5,6 @@ import asyncio
 import base64
 import errno
 import hashlib
-import importlib.metadata
 import ipaddress
 import json
 import re
