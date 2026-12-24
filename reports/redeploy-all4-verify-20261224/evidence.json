@@ -1210,6 +1210,10 @@
       "caption": "LLM · GPQA：环境检查通过（含部署资源镜像与模型服务可达性检查）"
     },
     {
+      "file": "images/gpqa-03-submitted.png",
+      "caption": "LLM · GPQA：提交测评并进入执行任务"
+    },
+    {
       "file": "images/gpqa-04-running.png",
       "caption": "LLM · GPQA：测评执行中（任务详情进度）"
     },
@@ -1318,6 +1322,10 @@
       "caption": "LLM · MMMU-Pro：环境检查通过（含部署资源镜像与模型服务可达性检查）"
     },
     {
+      "file": "images/mmmu-03-submitted.png",
+      "caption": "LLM · MMMU-Pro：提交测评并进入执行任务"
+    },
+    {
       "file": "images/mmmu-04-running.png",
       "caption": "LLM · MMMU-Pro：测评执行中（任务详情进度）"
     },
@@ -1407,7 +1415,7 @@
         ]
       },
       "preflight": {
-        "job_id": "349194cd-20dc-4d15-b42a-2492db7912e7",
+        "job_id": "845790b5-824b-4f54-9c63-7b8bb4e87b53",
         "state": "completed",
         "execution_ready": true,
         "blocking_reasons": [],
@@ -1456,9 +1464,9 @@
           }
         ]
       },
-      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tGPQA\t预检通过\t1716631e5cc6\t10:30:02 | 环境检查记录 | 查看环境检查详情 | ",
-      "run_id": "d0815786-f58d-4cab-b387-dc1b62441bc0",
-      "submitted_at": "2026-12-24T10:32:41.670858",
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tGPQA\t预检通过\t1315b4113016\t15:30:01 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "230cd61c-1732-4d2b-bef9-94beaff39059",
+      "submitted_at": "2026-12-24T15:30:25.297494",
       "final_state": "completed",
       "outcome": {
         "state": "completed",
@@ -1466,7 +1474,7 @@
         "case_error_count": 0
       },
       "dataset_report": {
-        "run_id": "d0815786-f58d-4cab-b387-dc1b62441bc0",
+        "run_id": "230cd61c-1732-4d2b-bef9-94beaff39059",
         "summary": {
           "accuracy": 100.0,
           "validity": "complete",
@@ -1494,7 +1502,7 @@
             "known_attempts": 1,
             "total_attempts": 1,
             "input_tokens_known_sum": 102,
-            "output_tokens_known_sum": 34
+            "output_tokens_known_sum": 59
           },
           "dataset_samples": 2,
           "missing_samples": 0,
@@ -1508,7 +1516,7 @@
         },
         "datasets": [
           {
-            "id": "4d7d50e1-c733-4d2a-a9aa-58125bc6a1db",
+            "id": "05856a4b-640e-4de5-bec5-b5525768edbb",
             "state": "succeeded",
             "dataset": "GPQA",
             "summary": {
@@ -1538,7 +1546,7 @@
                 "known_attempts": 1,
                 "total_attempts": 1,
                 "input_tokens_known_sum": 102,
-                "output_tokens_known_sum": 34
+                "output_tokens_known_sum": 59
               },
               "dataset_samples": 2,
               "missing_samples": 0,
@@ -1551,39 +1559,56 @@
               "confirmed_not_dispatched": []
             },
             "task_id": "GPQA",
-            "started_at": "2026-12-24T02:30:09.036994+00:00",
-            "finished_at": "2026-12-24T02:32:51.515332+00:00",
-            "actual_duration_sec": 162.478338
+            "started_at": "2026-12-24T07:30:08.077461+00:00",
+            "finished_at": "2026-12-24T07:32:50.969139+00:00",
+            "actual_duration_sec": 162.891678
           }
         ],
         "estimate": null,
         "validity": "complete",
         "gate_status": "not_applicable",
         "schema_version": "planned-report.v1",
-        "snapshot_sha256": "311a26d2c3961571e91a1fa6fa632647fcd426709725287f343cc9c56661d5aa",
+        "snapshot_sha256": "3788c1100b5224c309a8f2aedb5a0b991ce89b289917210607c004354ffded4f",
         "execution_origin": "real",
-        "actual_duration_sec": 162.478338
+        "actual_duration_sec": 162.891678
       },
       "job_environments": [
         {
           "round": 1,
-          "job_id": "4d7d50e1-c733-4d2a-a9aa-58125bc6a1db",
+          "job_id": "05856a4b-640e-4de5-bec5-b5525768edbb",
           "dataset": "GPQA",
           "environment": {
             "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
             "host": "179.214.5.2",
             "tool": "aisbench",
             "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
-            "container_id": "418db5081229",
+            "container_id": "97e5e9667315",
             "state": "cleaned",
-            "host_output_path": "/data/autoeval/outputs/d0815786-f58d-4cab-b387-dc1b62441bc0/4d7d50e1-c733-4d2a-a9aa-58125bc6a1db"
+            "host_output_path": "/data/autoeval/outputs/230cd61c-1732-4d2b-bef9-94beaff39059/05856a4b-640e-4de5-bec5-b5525768edbb"
           }
         }
       ],
-      "finished_at": "2026-12-24T02:32:53.251277+00:00",
+      "finished_at": "2026-12-24T15:33:16.097677",
       "monitor_snapshots": [
         {
-          "at": "2026-12-24T02:33:12.644780+00:00",
+          "at": "2026-12-24T15:30:35.063358",
+          "state": "running",
+          "monitor": {
+            "source": "executor_lifecycle",
+            "tool_status": "pending",
+            "platform_state": "running",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": null,
+            "total_count": 1,
+            "cases": null,
+            "progress_description": "监控已启用，等待远程作业启动",
+            "diagnostics": null
+          }
+        },
+        {
+          "at": "2026-12-24T15:33:16.097677",
           "state": "completed",
           "monitor": {
             "source": "aisbench_native_predictions",
@@ -1668,6 +1693,10 @@
             "value": ""
           },
           {
+            "text": "2026-RP0-alpha5 · DeepSeek-V4.1-Flash-1017",
+            "value": "0845eb1a-9623-4d4a-9701-3144e1ba477c"
+          },
+          {
             "text": "快照 · 2026-RP0-alpha5 · 8c064b39",
             "value": "snapshot:8c064b39-c547-4f53-a0ee-d916328113ee"
           }
@@ -1688,7 +1717,7 @@
         ]
       },
       "preflight": {
-        "job_id": "790ed5f5-0cd6-4248-82ac-24e8a70b3193",
+        "job_id": "b6a6b3e9-558e-425f-b9b2-c157c83eda07",
         "state": "completed",
         "execution_ready": true,
         "blocking_reasons": [],
@@ -1745,12 +1774,12 @@
           }
         ]
       },
-      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tMMMU-Pro\t预检通过\tc422d7b505c6\t10:33:13 | 环境检查记录 | 查看环境检查详情 | ",
-      "run_id": "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
-      "submitted_at": "2026-12-24T10:35:24.285607",
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tMMMU-Pro\t预检通过\t60ff0b0bf866\t15:33:46 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+      "submitted_at": "2026-12-24T15:34:11.666731",
       "monitor_snapshots": [
         {
-          "at": "2026-12-24T10:35:33.616342",
+          "at": "2026-12-24T15:34:24.950155",
           "state": "running",
           "monitor": {
             "source": "aisbench_native_predictions",
@@ -1769,7 +1798,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:36:31.257990",
+          "at": "2026-12-24T15:36:56.734960",
           "state": "completed",
           "monitor": {
             "source": "aisbench_native_predictions",
@@ -1795,10 +1824,10 @@
         "case_error_count": 0
       },
       "dataset_report": {
-        "run_id": "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+        "run_id": "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
         "datasets": [
           {
-            "id": "ed4b1109-cddc-42b5-ba8d-8e9ee4850e48",
+            "id": "5273f7fb-f356-4b22-bc86-7547098b74d8",
             "state": "succeeded",
             "dataset": "MMMU-Pro",
             "summary": {
@@ -1828,7 +1857,7 @@
                 "known_attempts": 1,
                 "total_attempts": 1,
                 "input_tokens_known_sum": 259,
-                "output_tokens_known_sum": 842
+                "output_tokens_known_sum": 79
               },
               "dataset_samples": 2,
               "missing_samples": 0,
@@ -1841,34 +1870,34 @@
               "confirmed_not_dispatched": []
             },
             "task_id": "MMMU_Pro",
-            "started_at": "2026-12-24T02:33:19.427722+00:00",
-            "finished_at": "2026-12-24T02:36:04.838291+00:00",
-            "actual_duration_sec": 165.410569
+            "started_at": "2026-12-24T07:33:53.450480+00:00",
+            "finished_at": "2026-12-24T07:36:32.330600+00:00",
+            "actual_duration_sec": 158.88012
           }
         ],
         "estimate": null,
         "gate_status": "not_applicable",
         "schema_version": "planned-report.v1",
         "execution_origin": "real",
-        "actual_duration_sec": 165.410569
+        "actual_duration_sec": 158.88012
       },
       "job_environments": [
         {
           "round": 1,
-          "job_id": "ed4b1109-cddc-42b5-ba8d-8e9ee4850e48",
+          "job_id": "5273f7fb-f356-4b22-bc86-7547098b74d8",
           "dataset": "MMMU-Pro",
           "environment": {
             "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
             "host": "179.214.5.2",
             "tool": "aisbench",
             "revision": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
-            "container_id": "68fd0d4d01bd",
+            "container_id": "37b68aec7e23",
             "state": "cleaned",
-            "host_output_path": "/data/autoeval/outputs/f1afc693-8d5d-415e-a68c-9cf498c39e5b/ed4b1109-cddc-42b5-ba8d-8e9ee4850e48"
+            "host_output_path": "/data/autoeval/outputs/04a1bd93-168a-4538-a2f3-46ceb55d81d3/5273f7fb-f356-4b22-bc86-7547098b74d8"
           }
         }
       ],
-      "finished_at": "2026-12-24T10:36:31.257990",
+      "finished_at": "2026-12-24T15:36:56.734960",
       "frozen_templates": [
         {
           "dataset": "MMMU-Pro",
@@ -1996,7 +2025,7 @@
         ]
       },
       "preflight": {
-        "job_id": "27577226-f484-4587-a6f1-1d2c938d63d9",
+        "job_id": "e3182969-82ef-4548-acb2-c6188bf72036",
         "state": "completed",
         "execution_ready": true,
         "blocking_reasons": [],
@@ -2063,11 +2092,11 @@
           }
         ]
       },
-      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\tc1c3a80bd3bd\t10:42:48 | 环境检查记录 | 查看环境检查详情 | ",
-      "run_id": "d5bafb3c-d864-484d-b816-cb035b4eefa5",
-      "submitted_at": "2026-12-24T10:43:14.726589",
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\t60bce2806795\t15:37:16 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "99c463a2-85e2-40d9-8a4e-ffe6367878f0",
+      "submitted_at": "2026-12-24T15:37:42.299887",
       "live_score_snapshot": {
-        "at": "2026-12-24T10:57:28.491257",
+        "at": "2026-12-24T15:55:22.977262",
         "state": "completed",
         "monitor": {
           "source": "harbor_result_files",
@@ -2093,7 +2122,7 @@
       },
       "monitor_snapshots": [
         {
-          "at": "2026-12-24T10:43:23.911468",
+          "at": "2026-12-24T15:37:51.988734",
           "state": "running",
           "monitor": {
             "source": "executor_lifecycle",
@@ -2110,7 +2139,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:05.248972",
+          "at": "2026-12-24T15:54:39.320749",
           "state": "running",
           "monitor": {
             "source": "harbor_result_files",
@@ -2135,7 +2164,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:12.229040",
+          "at": "2026-12-24T15:54:46.096570",
           "state": "running",
           "monitor": {
             "source": "harbor_result_files",
@@ -2160,7 +2189,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:16.296342",
+          "at": "2026-12-24T15:54:50.170652",
           "state": "running",
           "monitor": {
             "source": "harbor_result_files",
@@ -2185,7 +2214,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:20.355050",
+          "at": "2026-12-24T15:54:54.250567",
           "state": "running",
           "monitor": {
             "source": "harbor_result_files",
@@ -2210,7 +2239,7 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:24.421468",
+          "at": "2026-12-24T15:54:58.336310",
           "state": "running",
           "monitor": {
             "source": "harbor_result_files",
@@ -2235,7 +2264,132 @@
           }
         },
         {
-          "at": "2026-12-24T10:57:28.491257",
+          "at": "2026-12-24T15:55:02.406277",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T15:55:06.475231",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T15:55:10.607668",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T15:55:14.690091",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T15:55:18.810602",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T15:55:22.977262",
           "state": "completed",
           "monitor": {
             "source": "harbor_result_files",
@@ -2267,10 +2421,10 @@
         "case_error_count": 0
       },
       "dataset_report": {
-        "run_id": "d5bafb3c-d864-484d-b816-cb035b4eefa5",
+        "run_id": "99c463a2-85e2-40d9-8a4e-ffe6367878f0",
         "datasets": [
           {
-            "id": "aef4607b-9b53-459d-a853-cc656fa58946",
+            "id": "67e6b610-c197-4e79-86d2-33b30271ccb6",
             "state": "succeeded",
             "dataset": "DeepSWE",
             "summary": {
@@ -2298,8 +2452,8 @@
               "token_coverage": {
                 "known_attempts": 1,
                 "total_attempts": 1,
-                "input_tokens_known_sum": 5120302,
-                "output_tokens_known_sum": 95462
+                "input_tokens_known_sum": 9073896,
+                "output_tokens_known_sum": 111992
               },
               "dataset_samples": 113,
               "missing_samples": 0,
@@ -2312,34 +2466,34 @@
               "verifier_apply_failed_attempts": 0
             },
             "task_id": "DeepSWE",
-            "started_at": "2026-12-24T02:42:55.680259+00:00",
-            "finished_at": "2026-12-24T02:57:02.708360+00:00",
-            "actual_duration_sec": 847.028101
+            "started_at": "2026-12-24T07:37:23.971384+00:00",
+            "finished_at": "2026-12-24T07:54:56.041234+00:00",
+            "actual_duration_sec": 1052.06985
           }
         ],
         "estimate": null,
         "gate_status": "not_applicable",
         "schema_version": "planned-report.v1",
         "execution_origin": "real",
-        "actual_duration_sec": 847.028101
+        "actual_duration_sec": 1052.06985
       },
       "job_environments": [
         {
           "round": 1,
-          "job_id": "aef4607b-9b53-459d-a853-cc656fa58946",
+          "job_id": "67e6b610-c197-4e79-86d2-33b30271ccb6",
           "dataset": "DeepSWE",
           "environment": {
             "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
             "host": "179.214.5.2",
             "tool": "harbor",
             "revision": "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c",
-            "container_id": "a0826f46728c",
+            "container_id": "e8cfe48a1eca",
             "state": "cleaned",
-            "host_output_path": "/data/autoeval/outputs/d5bafb3c-d864-484d-b816-cb035b4eefa5/aef4607b-9b53-459d-a853-cc656fa58946"
+            "host_output_path": "/data/autoeval/outputs/99c463a2-85e2-40d9-8a4e-ffe6367878f0/67e6b610-c197-4e79-86d2-33b30271ccb6"
           }
         }
       ],
-      "finished_at": "2026-12-24T10:57:28.496014",
+      "finished_at": "2026-12-24T15:55:22.983795",
       "frozen_templates": [
         {
           "dataset": "DeepSWE",
@@ -2462,7 +2616,7 @@
         ]
       },
       "preflight": {
-        "job_id": "ca24f9c6-0636-43c4-9be3-cadd07401b2a",
+        "job_id": "a6876584-eb85-46e1-9739-cc7ebe87408e",
         "state": "completed",
         "execution_ready": true,
         "blocking_reasons": [],
@@ -2513,11 +2667,11 @@
           }
         ]
       },
-      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\t3ca495ec2cce\t11:00:24 | 环境检查记录 | 查看环境检查详情 | ",
-      "run_id": "a1a54717-fce1-4f91-bb9e-22bae8744fa3",
-      "submitted_at": "2026-12-24T11:00:49.078600",
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\td600c5ea8de6\t15:55:29 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "703aec9b-301a-45b7-922e-1104c02f86c1",
+      "submitted_at": "2026-12-24T15:55:53.743037",
       "live_score_snapshot": {
-        "at": "2026-12-24T11:15:10.169814",
+        "at": "2026-12-24T16:09:57.355716",
         "state": "completed",
         "monitor": {
           "source": "pier_result_files",
@@ -2543,26 +2697,24 @@
       },
       "monitor_snapshots": [
         {
-          "at": "2026-12-24T11:00:58.898678",
+          "at": "2026-12-24T15:56:03.197027",
           "state": "running",
           "monitor": {
-            "source": "pier_result_files",
-            "tool_status": "running",
+            "source": "executor_lifecycle",
+            "tool_status": "pending",
             "platform_state": "running",
             "score_count": null,
             "score_sum": null,
             "average_score": null,
-            "finish_count": 0,
+            "finish_count": null,
             "total_count": 1,
-            "cases": [],
-            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
-            "diagnostics": [
-              "observed_at_in_future"
-            ]
+            "cases": null,
+            "progress_description": "监控已启用，等待远程作业启动",
+            "diagnostics": null
           }
         },
         {
-          "at": "2026-12-24T11:14:34.481363",
+          "at": "2026-12-24T16:09:34.284558",
           "state": "running",
           "monitor": {
             "source": "pier_result_files",
@@ -2587,7 +2739,7 @@
           }
         },
         {
-          "at": "2026-12-24T11:14:45.739543",
+          "at": "2026-12-24T16:09:41.044752",
           "state": "running",
           "monitor": {
             "source": "pier_result_files",
@@ -2612,7 +2764,7 @@
           }
         },
         {
-          "at": "2026-12-24T11:14:49.821372",
+          "at": "2026-12-24T16:09:45.146931",
           "state": "running",
           "monitor": {
             "source": "pier_result_files",
@@ -2637,7 +2789,7 @@
           }
         },
         {
-          "at": "2026-12-24T11:14:53.886838",
+          "at": "2026-12-24T16:09:49.209446",
           "state": "running",
           "monitor": {
             "source": "pier_result_files",
@@ -2662,7 +2814,7 @@
           }
         },
         {
-          "at": "2026-12-24T11:14:57.951494",
+          "at": "2026-12-24T16:09:53.285412",
           "state": "running",
           "monitor": {
             "source": "pier_result_files",
@@ -2687,57 +2839,7 @@
           }
         },
         {
-          "at": "2026-12-24T11:15:02.028679",
-          "state": "running",
-          "monitor": {
-            "source": "pier_result_files",
-            "tool_status": "running",
-            "platform_state": "running",
-            "score_count": 1,
-            "score_sum": 1.0,
-            "average_score": 1.0,
-            "finish_count": 1,
-            "total_count": 1,
-            "cases": [
-              {
-                "score": 1.0,
-                "state": "succeeded",
-                "sample_id": "abs-module-cache-flags"
-              }
-            ],
-            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
-            "diagnostics": [
-              "observed_at_in_future"
-            ]
-          }
-        },
-        {
-          "at": "2026-12-24T11:15:06.090365",
-          "state": "running",
-          "monitor": {
-            "source": "pier_result_files",
-            "tool_status": "running",
-            "platform_state": "running",
-            "score_count": 1,
-            "score_sum": 1.0,
-            "average_score": 1.0,
-            "finish_count": 1,
-            "total_count": 1,
-            "cases": [
-              {
-                "score": 1.0,
-                "state": "succeeded",
-                "sample_id": "abs-module-cache-flags"
-              }
-            ],
-            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
-            "diagnostics": [
-              "observed_at_in_future"
-            ]
-          }
-        },
-        {
-          "at": "2026-12-24T11:15:10.169814",
+          "at": "2026-12-24T16:09:57.355716",
           "state": "completed",
           "monitor": {
             "source": "pier_result_files",
@@ -2769,10 +2871,10 @@
         "case_error_count": 0
       },
       "dataset_report": {
-        "run_id": "a1a54717-fce1-4f91-bb9e-22bae8744fa3",
+        "run_id": "703aec9b-301a-45b7-922e-1104c02f86c1",
         "datasets": [
           {
-            "id": "878ed966-d383-420b-b72e-1668bfd40f9c",
+            "id": "c0b3040a-f90e-436f-991d-fd768d16a535",
             "state": "succeeded",
             "dataset": "DeepSWE",
             "summary": {
@@ -2800,8 +2902,8 @@
               "token_coverage": {
                 "known_attempts": 1,
                 "total_attempts": 1,
-                "input_tokens_known_sum": 9222254,
-                "output_tokens_known_sum": 126466
+                "input_tokens_known_sum": 8851267,
+                "output_tokens_known_sum": 121540
               },
               "dataset_samples": 113,
               "missing_samples": 0,
@@ -2814,34 +2916,34 @@
               "verifier_apply_failed_attempts": 0
             },
             "task_id": "DeepSWE",
-            "started_at": "2026-12-24T03:00:27.904487+00:00",
-            "finished_at": "2026-12-24T03:14:46.062909+00:00",
-            "actual_duration_sec": 858.158422
+            "started_at": "2026-12-24T07:55:36.291272+00:00",
+            "finished_at": "2026-12-24T08:09:31.985676+00:00",
+            "actual_duration_sec": 835.694404
           }
         ],
         "estimate": null,
         "gate_status": "not_applicable",
         "schema_version": "planned-report.v1",
         "execution_origin": "real",
-        "actual_duration_sec": 858.158422
+        "actual_duration_sec": 835.694404
       },
       "job_environments": [
         {
           "round": 1,
-          "job_id": "878ed966-d383-420b-b72e-1668bfd40f9c",
+          "job_id": "c0b3040a-f90e-436f-991d-fd768d16a535",
           "dataset": "DeepSWE",
           "environment": {
             "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
             "host": "179.214.5.2",
             "tool": "pier",
             "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
-            "container_id": "be4cbb24e821",
+            "container_id": "407b03fcf37a",
             "state": "cleaned",
-            "host_output_path": "/data/autoeval/outputs/a1a54717-fce1-4f91-bb9e-22bae8744fa3/878ed966-d383-420b-b72e-1668bfd40f9c"
+            "host_output_path": "/data/autoeval/outputs/703aec9b-301a-45b7-922e-1104c02f86c1/c0b3040a-f90e-436f-991d-fd768d16a535"
           }
         }
       ],
-      "finished_at": "2026-12-24T11:15:10.176359",
+      "finished_at": "2026-12-24T16:09:57.361771",
       "frozen_templates": [
         {
           "dataset": "DeepSWE",
