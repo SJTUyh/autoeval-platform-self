@@ -1380,6 +1380,10 @@
     {
       "file": "images/pier-fix-04-completed.png",
       "caption": "Pier Agent：修复后 DeepSWE 数据集资产安装到 pier_agent 路径：部署完成结果（平台页面）"
+    },
+    {
+      "file": "images/incremental-b09ba72-options-preflight.png",
+      "caption": "b09ba72 增量验证：GPQA 与 MMMU-Pro 样本范围仅显示部署绑定清单（全量 2 / Lite 1），环境检查均预检通过"
     }
   ],
   "runs": {
@@ -3252,6 +3256,46 @@
         ],
         "contains_full": true,
         "contains_lite": true
+      }
+    },
+    "review_fixes_b09ba72": {
+      "commit": "b09ba72",
+      "previous_commit": "4e773ed",
+      "backend_tests": "329 passed, 52 skipped",
+      "ruff": "All checks passed",
+      "deployed_to": "https://179.181.1.2:24443/",
+      "browser_smoke": {
+        "datasets": {
+          "GPQA": {
+            "manifest_options": [
+              "全量 · 2 个样本",
+              "Lite · 1 个样本"
+            ],
+            "preflight": "预检通过"
+          },
+          "MMMU-Pro": {
+            "manifest_options": [
+              "全量 · 2 个样本",
+              "Lite · 1 个样本"
+            ],
+            "preflight": "预检通过"
+          }
+        },
+        "submit_enabled": true,
+        "screenshot": "images/incremental-b09ba72-options-preflight.png"
+      },
+      "handled": {
+        "fixed": [
+          "options 测试 Profile 过滤",
+          "数据集资产键/别名统一",
+          "无 image_identity 节点部署回执",
+          "实时得分负奖励与 AutomationBench accuracy"
+        ],
+        "rejected": [
+          "多节点异构清单交集（执行机均 x86 同构）",
+          "模型探活走代理/关闭开关（#26 直连设计）",
+          "附加绑定挂载点迁移发布索引/未知绑定报错（保持兼容）"
+        ]
       }
     }
   }
