@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR #38 / Issue #37 检视修复与浏览器验证报告</title>
+<style>
+:root{--ink:#172033;--muted:#5b677b;--line:#dfe6f0;--bg:#f5f7fb;--card:#fff;--ok:#0b7a53;--warn:#8a4b00;--brand:#3346d3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 56px}
+header.hero{background:linear-gradient(135deg,#2d235e,#5a3aa6);color:#fff;border-radius:16px;padding:26px 30px;margin-bottom:18px}
+header.hero h1{margin:0 0 8px;font-size:26px}header.hero p{margin:4px 0;color:#ece7ff}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;background:#c9f3df;color:#075f41;margin:8px 8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:19px;font-weight:800;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa;color:#334155}code{background:#f1f4fa;border-radius:4px;padding:1px 5px;font-size:13px}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.muted{color:var(--muted)}
+.note{border-left:4px solid #d48b00;background:#fff5e6;padding:10px 14px;border-radius:8px;margin:12px 0}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:10px 12px;font-size:13px;color:#334155}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>PR #38 / Issue #37 检视修复与浏览器验证报告</h1>
+  <p>仓库：AISBench/autoeval-platform · PR：<a href="https://github.com/AISBench/autoeval-platform/pull/38" style="color:#fff">#38</a> · 分支：<code>fix/issue-37-failed-case-zero-score</code> @ 32f3250</p>
+  <p>验证日期：2026-12-24 · 方式：本地 Vite + Chrome 真实渲染（模拟 API 夹具）</p>
+  <span class="badge">7 条检视意见全部处理并 resolved</span>
+  <span class="badge">CI 通过</span>
+  <span class="badge">PR mergeable=true</span>
+  <span class="badge">全量浏览器回归 26 passed</span>
+</header>
+
+<div class="grid">
+  <div class="stat"><div class="label">检视意见</div><div class="value ok">7 / 7 已处理</div></div>
+  <div class="stat"><div class="label">后端测试</div><div class="value ok">299 passed</div></div>
+  <div class="stat"><div class="label">浏览器全量回归</div><div class="value ok">26 passed</div></div>
+  <div class="stat"><div class="label">跳过项</div><div class="value">54 后端 / 2 浏览器</div></div>
+</div>
+
+<section class="card">
+  <h2>一、检视意见处理</h2>
+  <table>
+    <tr><th>检视意见</th><th>处理结果</th></tr>
+    <tr><td>全失败（validity=failed）被漏掉（task_reports.py:286）</td><td><span class="ok">已修复</span>：补零判定放宽到 <code>validity in {partial, failed}</code>，全部样本已观测且失败按 0 分计入并保留 failed 状态；按清单完整性、单次尝试与 apply_failed 判断；新增全失败与混合 repeat 用例。</td></tr>
+    <tr><td>完整性校验信任缺少归档的 partial 分组 / 新标记允许顶层 null（report_integrity.py:151）</td><td><span class="ok">已修复</span>：总分仅由带归档且重放成功的分组参与（<code>aggregate_accuracy</code> 要求 archive）；新计分格式顶层 null 被拒绝；旧报告按历史格式兼容空分；新增缺归档改写、总分/top null/标记篡改回归。</td></tr>
+    <tr><td>详情总览多行分支不展示加权总分（ReportCharts.tsx:37）</td><td><span class="ok">已修复</span>：单数据集多 repeat 且证据核验时展示“任务加权总分”及计分说明；新增浏览器用例核对列表与详情一致为 66.67% / 失败样本按 0 分计入。</td></tr>
+    <tr><td>llm_accuracy 同一样本多次尝试被折叠后进入补零（task_reports.py:285）</td><td><span class="ok">已修复</span>：补零前对所有工具要求 <code>task.attempts=1</code>、<code>attempt_count=expected_cases</code> 且每个样本 <code>attempt_no=1</code>；新增 LLM 同一样本 attempt 1+2 用例。</td></tr>
+    <tr><td>旧报告无修订重投幂等性被新口径破坏（task_reports.py:587）</td><td><span class="ok">已修复</span>：无修订重投按旧报告分组与顶层口径重放，相同输入直接返回原报告；新增升级前顶层 accuracy=null 报告幂等与完整性回归。</td></tr>
+    <tr><td>挂载恢复调用方受 allow_failed_as_zero 默认值影响（mounted_results.py:80）</td><td><span class="ok">确认有意行为</span>：DeepSWE 挂载恢复沿用统一 scored_summary 计分口径；新增 DeepSWE 部分执行失败按失败 0 分（78/113 = 69.03%）的回归用例，文档补充边界说明；validity=failed、缺测与 apply_failed 仍拒绝。</td></tr>
+    <tr><td>顶层 accuracy 生效范围大于 #37 临时补丁（follow_up_reports.py:82）</td><td><span class="ok">已处理</span>：保留单数据集（含完整/续跑报告）按预期样本数加权输出顶层总分；在任务详情“判分准确率”和报告“数据集结果”表补充加权/失败计零/原生总分说明与页面用例，并更新文档。</td></tr>
+  </table>
+  <div class="note">以上 7 条 review thread 已全部回复并标记 resolved；修复提交 32f3250、be5ae40 及本轮提交。未发现需要拒绝或偏离设计意图的检视意见。</div>
+</section>
+
+<section class="card">
+  <h2>二、冲突与提交状态</h2>
+  <table>
+    <tr><th>主分支同步</th><td><code>upstream/main</code> = 25acfec（当前分支基线），无需合并或解决冲突</td></tr>
+    <tr><th>PR 状态</th><td><code>mergeable=true</code>，<code>mergeable_state=clean</code>，head <code>32f3250</code></td></tr>
+    <tr><th>GitHub CI</th><td>Backend (Ruff and pytest)：success；Frontend (boundaries and build)：success</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>三、验证结果</h2>
+  <table>
+    <tr><th>后端静态检查</th><td><span class="ok">通过</span>：<code>uv run ruff check .</code>（backend）</td></tr>
+    <tr><th>后端全量测试</th><td><span class="ok">299 passed, 54 skipped</span>：<code>uv run pytest -q</code>；跳过项为 PostgreSQL / S3 / 浏览器 / 外部服务等前置条件用例</td></tr>
+    <tr><th>报告专项测试</th><td><span class="ok">38 passed, 5 skipped</span>：<code>tests/reporting/test_task_reports.py</code>、<code>test_report_integrity.py</code>、<code>test_unified_outputs.py</code>、<code>test_repeat_evidence.py</code>、<code>tests/recovery/test_case_execution_outcomes.py</code></td></tr>
+    <tr><th>前端边界与构建</th><td><span class="ok">通过</span>：<code>npm run check:boundaries</code>（94 files）、<code>npm run build</code>（tsc --noEmit + vite build）</td></tr>
+    <tr><th>浏览器全量回归</th><td><span class="ok">26 passed, 2 skipped</span>：<code>AE_BROWSER_TEST=1 AE_BROWSER_URL=http://127.0.0.1:5173 AE_CHROME_PATH=... uv run pytest -q -rs tests/browser_checks</code>；跳过 2 项为显式诊断提交与真实只读本地 API 开关</td></tr>
+    <tr><th>新增页面用例</th><td><span class="ok">2 passed</span>：同一份多 repeat 报告在列表与详情均展示 66.67%；详情数据集结果表显示失败样本按 0 分计入；任务详情“判分准确率”显示加权与失败样本计零说明</td></tr>
+  </table>
+  <p class="muted">浏览器截图已刷新至仓库 <code>.screenshots/browser-checks/</code>（48 张），并归档下列两张关键截图到本报告目录。</p>
+  <div class="shots">
+    <figure class="shot"><a href="images/report-catalog-weighted-total.png" target="_blank"><img src="images/report-catalog-weighted-total.png" alt="报告列表展示多 repeat 加权总分 66.67%"></a><figcaption>报告列表：多 repeat 报告顶层加权总分 66.67%，标注“失败样本按 0 分计入”<br><span class="muted">images/report-catalog-weighted-total.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/weighted-total.png" target="_blank"><img src="images/weighted-total.png" alt="报告详情总览展示任务加权总分与计分说明"></a><figcaption>报告详情总览：展示任务加权总分 66.67%、加权计分说明与各次测评明细<br><span class="muted">images/weighted-total.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/report-dataset-accuracy-note.png" target="_blank"><img src="images/report-dataset-accuracy-note.png" alt="报告详情数据集结果表显示失败样本按 0 分计入"></a><figcaption>报告详情“数据集结果”：第 2 次测评 50.00% 下方展示“失败样本按 0 分计入”说明<br><span class="muted">images/report-dataset-accuracy-note.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/task-weighted-accuracy-note.png" target="_blank"><img src="images/task-weighted-accuracy-note.png" alt="任务详情判分准确率显示加权与失败样本计零说明"></a><figcaption>任务详情：判分准确率 66.67% 及“按各次测评预期样本数加权；失败样本按 0 分计入”说明<br><span class="muted">images/task-weighted-accuracy-note.png</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="card">
+  <h2>四、口径边界与说明</h2>
+  <ul>
+    <li>已观测失败样本在预期样本完整且所有工具均为单次尝试（每个样本恰好一条 attempt=1）时按 0 分计入，含全部失败场景。</li>
+    <li>缺测样本不补零；多 trial、同一样本多次尝试、attempt-group 与 DeepSWE apply_failed 保持原口径。</li>
+    <li>单数据集（含完整与续跑报告）顶层均按各 repeat 预期样本数加权输出总分；任务详情与报告数据集结果表展示计分说明。</li>
+    <li>DeepSWE 挂载恢复沿用统一 scored_summary 口径，无缺测的部分执行失败按 0 分计入；validity=failed、缺测或 apply_failed 仍拒绝。</li>
+    <li>报告证据完整性校验只信任带归档且重放成功的分组，新计分格式顶层禁止空分，旧报告按历史格式兼容。</li>
+    <li>本轮为本地代码修复、单元/回归测试与本地浏览器模拟夹具验证，未部署服务器、未运行真实模型测评。</li>
+  </ul>
+</section>
+</div>
+</body>
+</html>
