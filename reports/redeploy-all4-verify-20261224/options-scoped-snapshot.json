@@ -1,0 +1,1174 @@
+{
+ "compilations": [
+  {
+   "tool_revisions": [
+    "031a79318a350732af1ac86b8c58f6ceabc08bd7",
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "2026-RP0-alpha5",
+   "id": "8c064b39-c547-4f53-a0ee-d916328113ee",
+   "dataset": "MMMU-Pro",
+   "label": "DeepSeek-V4.1-Flash-1017 / MMMU-Pro / auto.v2.47c34756e6afdbd6",
+   "sha256": "95ea5e777410e7a7dd432e09485c48d4b39741c08cec6fc40c6af5735ff212d3",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+     "e51b4084-3f7d-438e-999e-73cbecca9316"
+    ]
+   },
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com",
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "model": "deepseek-flash",
+     "datasets": [
+      "mmmu_pro_options10_base64_gen"
+     ],
+     "work_dir": "/work/autoeval/inputs/7c6741c7e203dde534c3a47e9845903b",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": "Pier 副本 · 评审回归 20261222",
+   "standard_revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+   "standard_version_name": "2026-RP0-alpha7",
+   "id": "b7a86b93-af19-4cee-8c0e-4c0ff339b162",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "e51eaa12a4745099f6cae043d4886ed4abbb2d055d80523bc04caf6e6074fb8b",
+   "adaptor_revision": "e5fc4f8f8f08bc06c933b2d0b95c34db02f26e32",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/45058a1695fb125c416de4d6de8f18c8",
+     "agent_env": {
+      "MINISWE_MAX_TOKENS": "384000",
+      "MINISWE_STEP_LIMIT": "500",
+      "MINISWE_MODEL_KWARGS": "{\"temperature\":1.0,\"top_p\":1.0,\"extra_body\":{\"reasoning_effort\":\"max\",\"thinking\":{\"type\":\"enabled\"}}}"
+     },
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+   "standard_version_name": "2026-RP0-alpha7",
+   "id": "6b41d92a-408d-4dd9-95c4-51677098644f",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "01258579099bcf1e2bdbde13d1e92f38bb3afeb852de38017518b93e84be3117",
+   "adaptor_revision": "e5fc4f8f8f08bc06c933b2d0b95c34db02f26e32",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e095b160-517d-4134-8b76-b1bfb33ecacf",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/29d166cb01044a1d1b2f3c6062f783c5",
+     "agent_env": {
+      "MINISWE_MAX_TOKENS": "384000",
+      "MINISWE_STEP_LIMIT": "500",
+      "MINISWE_MODEL_KWARGS": "{\"temperature\":1.0,\"top_p\":1.0,\"extra_body\":{\"reasoning_effort\":\"max\",\"thinking\":{\"type\":\"enabled\"}}}"
+     },
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "2026-RP0-alpha5",
+   "id": "613b709f-e3d1-41e5-8e5e-b925ffc090ab",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "e9a3fa5f05604bd2e3ac0028c2021d495097dff37561c23a9b346c2f681a07f2",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com",
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "model": "deepseek-flash",
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/802b3681697930741cfd94d97a9818ad",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+   "standard_version_name": "2026-RP0-alpha7",
+   "id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "90bb59be7edcb68abfb703854b5c4800eba262a6a2244f01f789ffe3a58d6de1",
+   "adaptor_revision": "e5fc4f8f8f08bc06c933b2d0b95c34db02f26e32",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/895b972453cf0c0cc8f0e18c248b4396",
+     "agent_env": {
+      "MINISWE_MAX_TOKENS": "384000",
+      "MINISWE_STEP_LIMIT": "500",
+      "MINISWE_MODEL_KWARGS": "{\"temperature\":1.0,\"top_p\":1.0,\"extra_body\":{\"reasoning_effort\":\"max\",\"thinking\":{\"type\":\"enabled\"}}}"
+     },
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "3f71c37a46f7a8bc99a4b593a92dc3961b95626e"
+   ],
+   "display_name": null,
+   "standard_revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+   "standard_version_name": "2026-RP0-alpha7",
+   "id": "0a0c44b1-7b95-4d4d-a610-6807c08669c9",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "284eca51b265426e54b38f38629e93a042eda216dd1dc1bf6d6025c309119dc6",
+   "adaptor_revision": "e5fc4f8f8f08bc06c933b2d0b95c34db02f26e32",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/f5c1350484a1f96a2eca1104c7acfdb9",
+     "agent_env": {
+      "MINISWE_MAX_TOKENS": "384000",
+      "MINISWE_STEP_LIMIT": "500",
+      "MINISWE_MODEL_KWARGS": "{\"temperature\":1.0,\"top_p\":1.0,\"extra_body\":{\"reasoning_effort\":\"max\",\"thinking\":{\"type\":\"enabled\"}}}"
+     },
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "ba1734af9a33f1b0ea2e9a29d8d91fe50852c803"
+   ],
+   "display_name": null,
+   "standard_revision": "ba1734af9a33f1b0ea2e9a29d8d91fe50852c803",
+   "standard_version_name": "2026-RP0-alpha6",
+   "id": "07752b58-5a00-4336-9f1d-11b1630bc50d",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "e26c46c8409d02fd1c856a2e10b98ab34eaf44d0645310539d0b220f88c150c5",
+   "adaptor_revision": "e5fc4f8f8f08bc06c933b2d0b95c34db02f26e32",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/94fb0e792ee12b1b007b19bebde4a77f",
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "0c802fc067a425345b24d1c69411aa98acf61a1d"
+   ],
+   "display_name": null,
+   "standard_revision": "0c802fc067a425345b24d1c69411aa98acf61a1d",
+   "standard_version_name": "0c802fc067a4",
+   "id": "627a31bb-8cea-44cc-be99-a9eb5d64fa0d",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "94b8533085bee37ffa8a75e4f82cd4459448e4d4d1144f8913b1b1201cb8d4e2",
+   "adaptor_revision": "889c977b3be4c9a580784857948ca23e0b370ab5",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/3e9aab6f79eb0e654abe0ac680465247",
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "0c802fc067a425345b24d1c69411aa98acf61a1d"
+   ],
+   "display_name": null,
+   "standard_revision": "0c802fc067a425345b24d1c69411aa98acf61a1d",
+   "standard_version_name": "0c802fc067a4",
+   "id": "9c0be41b-475e-43d7-bff3-7cd52af4765c",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash / DeepSWE / auto.v2.42bf0f6090e092dc",
+   "sha256": "528c5b6b53e589a59d3bbbcb4f428cc8ac886b99d4d52ec5a4527e5cafcbd918",
+   "adaptor_revision": "66fed3eec3098c391bdd5b0ae253b0fc7822194f",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/8e92d478b07afdf49c16b55ff2318cb6",
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "0c802fc067a425345b24d1c69411aa98acf61a1d"
+   ],
+   "display_name": null,
+   "standard_revision": "0c802fc067a425345b24d1c69411aa98acf61a1d",
+   "standard_version_name": "0c802fc067a4",
+   "id": "ca335794-b9be-4815-8724-95073090b5ef",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash / DeepSWE / auto.v2.4616b094e5cafd3e",
+   "sha256": "9e559bd961bcca4247bf41ec03bd69b43aefc57db6c853360689ff1ffad6a0da",
+   "adaptor_revision": "66fed3eec3098c391bdd5b0ae253b0fc7822194f",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "pier",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+     "timeout": 21600,
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/15e7578eb444fd98c204bc07e2257a11",
+     "n_attempts": 1,
+     "max_retries": 0,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "n_concurrent": 1,
+     "max_num_workers": 1,
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ]
+    },
+    "subcommand": "pier_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "2026-RP0-alpha5",
+   "id": "a94da9f9-6045-4aa3-a632-985e96545755",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.92a4ece0d24aaaa0",
+   "sha256": "3289205d789fdf7aebd2832e6aac8df883be374a8d0184ea5d4e249c19c4241d",
+   "adaptor_revision": "db6bf10c61d28d37da32b1b122ba2c216bc8c3b7",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "abbr": "e095b160-517d-4134-8b76-b1bfb33ecacf",
+     "path": "/data/deep-swe/tasks",
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/27c719a832088ef9a93c220aaaaa630b",
+     "deps_path": "/opt/autoeval/mini-swe-agent.tar.gz",
+     "agent_name": "mini-swe-agent",
+     "llm_kwargs": {
+      "max_tokens": 384000
+     },
+     "model_info": {
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 384000,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+     },
+     "n_attempts": 1,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "agent_kwargs": {
+      "config": {
+       "agent": {
+        "step_limit": 500
+       },
+       "model": {
+        "model_class": "litellm",
+        "model_kwargs": {
+         "top_p": 1.0,
+         "extra_body": {
+          "thinking": {
+           "type": "enabled"
+          },
+          "reasoning_effort": "max"
+         },
+         "temperature": 1.0
+        }
+       }
+      },
+      "runtime_constraints": "deepseek-v4.1-flash+deepswe"
+     },
+     "dataset_abbr": "harbor_deepswe-v1.1",
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "environment_type": "docker",
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ],
+     "n_concurrent_trials": 1,
+     "override_timeout_sec": 21600
+    },
+    "subcommand": "harbor_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "031a79318a350732af1ac86b8c58f6ceabc08bd7",
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "2026-RP0-alpha5",
+   "id": "b5c80c22-96e3-44fe-8793-9dc6a186b29b",
+   "dataset": "MMMU-Pro",
+   "label": "DeepSeek-V4.1-Flash-1017 / MMMU-Pro / auto.v2.47c34756e6afdbd6",
+   "sha256": "4eda027308f254bf61cb27891fa3fe9d7ec4f07df13472926de5b455f2ababa8",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+     "e51b4084-3f7d-438e-999e-73cbecca9316"
+    ]
+   },
+   "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com",
+     "abbr": "e095b160-517d-4134-8b76-b1bfb33ecacf",
+     "model": "deepseek-flash",
+     "datasets": [
+      "mmmu_pro_options10_base64_gen"
+     ],
+     "work_dir": "/work/autoeval/inputs/d63d8dde74e8d10603bac4265395e991",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "2026-RP0-alpha5",
+   "id": "25910380-7186-4f61-b163-10bfaf86bafd",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "01ad2b26539fe827249b6a4fe03d8e996f42af4dfae6d713cd67736c4b897644",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com",
+     "abbr": "e095b160-517d-4134-8b76-b1bfb33ecacf",
+     "model": "deepseek-flash",
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/0a2d5f010849d17145f5b1068f4941cf",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "179d900a-ee85-4a17-b3bc-c3a3e88dda2b",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "95f4133cd367c3cf46fda0bd00f5f64a0bab5d1a8a7a74f7a4a4c60b96440649",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com",
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "model": "deepseek-flash",
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/60771862f3965d473fe61745662882c5",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "5941fcaf-13ca-469d-938d-ce47914f2043",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.92a4ece0d24aaaa0",
+   "sha256": "f67637ff03003b3d3167bc146b331648971d319cf32b8ac0957e195436df6194",
+   "adaptor_revision": "db6bf10c61d28d37da32b1b122ba2c216bc8c3b7",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "path": "/data/deep-swe/tasks",
+     "api_base": "https://api.deepseek.com/v1",
+     "work_dir": "/work/autoeval/inputs/98d8a1a236fa2f9136f4641c2ba361b2",
+     "deps_path": "/opt/autoeval/mini-swe-agent.tar.gz",
+     "agent_name": "mini-swe-agent",
+     "llm_kwargs": {
+      "max_tokens": 384000
+     },
+     "model_info": {
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 384000,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+     },
+     "n_attempts": 1,
+     "model_names": [
+      "deepseek-flash"
+     ],
+     "agent_kwargs": {
+      "config": {
+       "agent": {
+        "step_limit": 500
+       },
+       "model": {
+        "model_class": "litellm",
+        "model_kwargs": {
+         "top_p": 1.0,
+         "extra_body": {
+          "thinking": {
+           "type": "enabled"
+          },
+          "reasoning_effort": "max"
+         },
+         "temperature": 1.0
+        }
+       }
+      },
+      "runtime_constraints": "deepseek-v4.1-flash+deepswe"
+     },
+     "dataset_abbr": "harbor_deepswe-v1.1",
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "environment_type": "docker",
+     "extra_allowed_hosts": [
+      "api.deepseek.com"
+     ],
+     "n_concurrent_trials": 1,
+     "override_timeout_sec": 21600
+    },
+    "subcommand": "harbor_agent"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "aa4c1ecb-18e8-4911-b6c7-5574b7720ab5",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "12cc0aa4ddf72867b7a2d13583f52f8ed435a318e04b67d08f9b94b2d4aaa657",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com/v1",
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "model": "deepseek-flash",
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/60771862f3965d473fe61745662882c5",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "0e6dd919-8741-49a3-99c3-2495639abb0e",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "29d91e1033ed2e4e14c247838e6393a91799d9423d6875a4911d38789aab13e4",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": null,
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/7a436695d750969ea0dd94682a5d80e9",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": false
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "a83bd3aa-1dc4-4dcb-8f9d-154a345bb3c2",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.92a4ece0d24aaaa0",
+   "sha256": "644678f1281eeabb120c373afd1699e40a6ea6c42017ed6a34ec68b52af30038",
+   "adaptor_revision": "db6bf10c61d28d37da32b1b122ba2c216bc8c3b7",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": null,
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "path": "/data/deep-swe/tasks",
+     "work_dir": "/work/autoeval/inputs/fca40aa5e4250ed9f21729956eb9457b",
+     "deps_path": "/opt/autoeval/mini-swe-agent.tar.gz",
+     "agent_name": "mini-swe-agent",
+     "llm_kwargs": {
+      "max_tokens": 384000
+     },
+     "model_info": {
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 384000,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+     },
+     "n_attempts": 1,
+     "agent_kwargs": {
+      "config": {
+       "agent": {
+        "step_limit": 500
+       },
+       "model": {
+        "model_class": "litellm",
+        "model_kwargs": {
+         "top_p": 1.0,
+         "extra_body": {
+          "thinking": {
+           "type": "enabled"
+          },
+          "reasoning_effort": "max"
+         },
+         "temperature": 1.0
+        }
+       }
+      },
+      "runtime_constraints": "deepseek-v4.1-flash+deepswe"
+     },
+     "dataset_abbr": "harbor_deepswe-v1.1",
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "environment_type": "docker",
+     "n_concurrent_trials": 1,
+     "override_timeout_sec": 21600
+    },
+    "subcommand": "harbor_agent"
+   },
+   "input_ready": false
+  },
+  {
+   "tool_revisions": [
+    "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+    "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "9198cd21-b4e3-4c69-8703-af393c940a25",
+   "dataset": "DeepSWE",
+   "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.92a4ece0d24aaaa0",
+   "sha256": "674249aa42a3dfeece9c6cd8353a42ebff67ac57e5a30264505a7659cbe22679",
+   "adaptor_revision": "db6bf10c61d28d37da32b1b122ba2c216bc8c3b7",
+   "runtime_config": {
+    "execution": "docker",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "46d82a31-3f06-42c5-88ce-967098d013ad",
+     "47003721-985d-4574-8840-2acf0e8cebe8",
+     "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+    ]
+   },
+   "target_id": null,
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "path": "/data/deep-swe/tasks",
+     "work_dir": "/work/autoeval/inputs/ba19c34a5681b2e11e82fde19a43e757",
+     "deps_path": "/opt/autoeval/mini-swe-agent.tar.gz",
+     "agent_name": "mini-swe-agent",
+     "llm_kwargs": {
+      "max_tokens": 384000
+     },
+     "model_info": {
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 384000,
+      "input_cost_per_token": 0.0,
+      "output_cost_per_token": 0.0
+     },
+     "n_attempts": 1,
+     "agent_kwargs": {
+      "config": {
+       "agent": {
+        "step_limit": 500
+       },
+       "model": {
+        "model_class": "litellm",
+        "model_kwargs": {
+         "top_p": 1.0,
+         "extra_body": {
+          "thinking": {
+           "type": "enabled"
+          },
+          "reasoning_effort": "max"
+         },
+         "temperature": 1.0
+        }
+       }
+      },
+      "runtime_constraints": "deepseek-v4.1-flash+deepswe"
+     },
+     "dataset_abbr": "harbor_deepswe-v1.1",
+     "max_num_workers": 1,
+     "environment_type": "docker",
+     "n_concurrent_trials": 1,
+     "override_timeout_sec": 21600
+    },
+    "subcommand": "harbor_agent"
+   },
+   "input_ready": false
+  },
+  {
+   "tool_revisions": [
+    "525ed1779f50a8ac068b8638771f633a151e769f"
+   ],
+   "display_name": null,
+   "standard_revision": "87ce00512fd838cc6e6cd279d6e3a8fe45401463",
+   "standard_version_name": "87ce00512fd8",
+   "id": "ee9b50d4-21cc-4d6d-94b9-985323647a37",
+   "dataset": "GPQA",
+   "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+   "sha256": "8e3031e553df4329895dc08742fcb81b660523786a10ede4d440422ff007abcf",
+   "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+   "runtime_config": {
+    "execution": "docker",
+    "datasets_dir": "/benchmark/ais_bench/datasets/gpqa",
+    "resource_ids": [
+     "381f33f2-098d-48ee-beb5-b65b4410af13"
+    ],
+    "manifest_ids": [
+     "89401b09-2dec-405f-acd7-76e62d8d5b54",
+     "e584a848-4106-412f-92af-20a5f3d95111"
+    ]
+   },
+   "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+   "config": {
+    "tool": "ais_bench",
+    "params": {
+     "url": "https://api.deepseek.com/v1",
+     "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+     "model": "deepseek-flash",
+     "datasets": [
+      "gpqa_gen_0_shot_cot_chat_prompt"
+     ],
+     "work_dir": "/work/autoeval/inputs/d3de3d26c966d1e8769c609f325c27a2",
+     "batch_size": 1,
+     "model_type": "vllm_api_general_chat",
+     "max_out_len": 262144,
+     "ais_bench_root": "/benchmark",
+     "max_num_workers": 1,
+     "generation_kwargs": {
+      "top_p": 1.0,
+      "temperature": 1.0,
+      "reasoning_effort": "max"
+     }
+    },
+    "subcommand": "llm_accuracy"
+   },
+   "input_ready": true
+  }
+ ],
+ "manifests": [
+  {
+   "id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+   "scope": "full",
+   "sample_count": 113,
+   "sha256": "ef920eb33c77328b776fe90ddce9e9a3c1b66b5e51090103ad463788a3a2b073",
+   "dataset": "DeepSWE"
+  },
+  {
+   "id": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13",
+   "scope": "lite",
+   "sample_count": 1,
+   "sha256": "627548cf4d60fbc2e737da304fc1faa87eee562b55793b63fd720b1b8b987ffc",
+   "dataset": "DeepSWE"
+  },
+  {
+   "id": "47003721-985d-4574-8840-2acf0e8cebe8",
+   "scope": "lite",
+   "sample_count": 5,
+   "sha256": "831976e011dd22f2e2c8852a3a92c2bff457616a9f04752b1e4d88f6c8513ce8",
+   "dataset": "DeepSWE"
+  },
+  {
+   "id": "89401b09-2dec-405f-acd7-76e62d8d5b54",
+   "scope": "full",
+   "sample_count": 2,
+   "sha256": "5ab49a3673e37ce728353b002c36cfda873226479397ae0d14d5a1794457b1da",
+   "dataset": "GPQA"
+  },
+  {
+   "id": "e584a848-4106-412f-92af-20a5f3d95111",
+   "scope": "lite",
+   "sample_count": 1,
+   "sha256": "ce0d0d8920dac5665a16840a2c93f4039b73ad8f58d661af7718b05da4e3453f",
+   "dataset": "GPQA"
+  },
+  {
+   "id": "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+   "scope": "full",
+   "sample_count": 2,
+   "sha256": "5644e693f09d665d324b7124cfbace8126d385d0ed0423d6908d95f33f51dd3c",
+   "dataset": "MMMU-Pro"
+  },
+  {
+   "id": "e51b4084-3f7d-438e-999e-73cbecca9316",
+   "scope": "lite",
+   "sample_count": 1,
+   "sha256": "400dbb1dbeb0d641b60bf921602b1f104ebd0e4f5b4702abb5e0d292a30cbfc2",
+   "dataset": "MMMU-Pro"
+  }
+ ],
+ "curves": [
+  {
+   "id": "2276957b-4ac1-4e03-973a-32e7ce0efa40",
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+   "resource_kind": "customer_ssh",
+   "measured_at": "2026-12-23T03:30:26.054530+00:00"
+  },
+  {
+   "id": "11bf7671-dea4-4276-a41d-c911b6149acd",
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+   "resource_kind": "customer_ssh",
+   "measured_at": "2026-12-22T07:21:22.473526+00:00"
+  },
+  {
+   "id": "f8bafb81-22ba-47d9-938d-d90d5a0d1491",
+   "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+   "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+   "resource_kind": "customer_ssh",
+   "measured_at": "2026-12-22T01:32:31.825339+00:00"
+  },
+  {
+   "id": "c1cb6c9e-a934-4c8a-88ac-2fa0ab6c1516",
+   "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+   "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+   "resource_kind": "customer_ssh",
+   "measured_at": "2026-12-14T07:15:45.269139+00:00"
+  }
+ ]
+}

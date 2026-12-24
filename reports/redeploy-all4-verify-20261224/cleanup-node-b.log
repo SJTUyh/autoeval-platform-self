@@ -1,0 +1,289 @@
+autoeval-ais-bench-harbor-agent
+autoeval-pr11-deepseek-probe
+removing image autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64
+Untagged: autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64
+Deleted: sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592
+removing image autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-openeuler24.03-py311-x86_64
+Untagged: autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-openeuler24.03-py311-x86_64
+Deleted: sha256:5eec879d1a2dae170a6fd560d1b4a24b9638a188cdb2dd96a94948970f2fafc8
+removing image autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64
+Untagged: autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64
+Deleted: sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb
+Deleted: sha256:a9ff7227312de666c20ef05bd36939b286c8724aeb0c49ebca5262f0afc7cd11
+Deleted: sha256:7e76f747f0b85457ca9f75d3380488f64b4884150b4b56885650254fd01a59de
+Deleted: sha256:c22336e456e3c76f857daa6a683ff8a21c1791292380f0ce23782170e0c02782
+Deleted: sha256:5eec879d1a2dae170a6fd560d1b4a24b9638a188cdb2dd96a94948970f2fafc8
+removing image autoeval/harbor-kernel-probe:alpine-3.23.4
+Untagged: autoeval/harbor-kernel-probe:alpine-3.23.4
+Deleted: sha256:e975be9f70c4528cc72fbf04e2f01a4618fca41c167c84ea94a6a717df59de3a
+removing image autoeval/harbor-runner:main-f4d0ea9
+Untagged: autoeval/harbor-runner:main-f4d0ea9
+Deleted: sha256:9973a33b589e9db0d33941e69f0699ca8330131125d8c94cf18d31887f452246
+removing image autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64
+Untagged: autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64
+Deleted: sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7
+removing image autoeval/pier-pier_agent:clean-0f5ea05
+Untagged: autoeval/pier-pier_agent:clean-0f5ea05
+Deleted: sha256:e4889cbd8555d49e018a263b7b95b511621047d726b69f25389c355de95aadf8
+removing image autoeval/pr11-aisbench:525ed17-runtime
+Untagged: autoeval/pr11-aisbench:525ed17-runtime
+Deleted: sha256:53063e9bf6c4b963f6ee06d8b409d661c251a58390db7b5ca9b8ca6939a49523
+removing image autoeval/pr11-aisbench:525ed17-uid1001
+Untagged: autoeval/pr11-aisbench:525ed17-uid1001
+Deleted: sha256:ffa7b1a51468390cfd2c0c96fab62eee2764a951793bd259284e34647256d03b
+removing image autoeval/pr11-aisbench:525ed17-uid1001-bfcl
+Untagged: autoeval/pr11-aisbench:525ed17-uid1001-bfcl
+Deleted: sha256:3d2e1af1a59c87cff0696d6b1c3eedf3eafcb35d1a5c5100944efa6248bed8af
+removing image autoeval/pr17-clean-harbor_agent:924bca3
+Untagged: autoeval/pr17-clean-harbor_agent:924bca3
+Deleted: sha256:688f839a874ac9836d1e7164c4cc5e719b49ff3fced09be9db9559d877381d91
+removing image autoeval/pr17-clean-llm_accuracy:924bca3
+Untagged: autoeval/pr17-clean-llm_accuracy:924bca3
+Deleted: sha256:6bff210cdcbaf27323a70bc663730dca096b0e73cea11a3756d7f21d8e3f6bf4
+removing image autoeval/r13-aisbench:525ed17-locked
+Untagged: autoeval/r13-aisbench:525ed17-locked
+Deleted: sha256:7b0e04a21828abd5d2f9899fa1caeaf735fca0e1b510caf0143c63336af16309
+rm: cannot remove '/data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279/.jobs/38d46625-37ee-4228-948d-c0ea1b69be78/compose-projects': Permission denied
+rm: cannot remove '/data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279/.jobs/38d46625-37ee-4228-948d-c0ea1b69be78/config-compatibility': Permission denied
+rm: cannot remove '/data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279/.jobs/38d46625-37ee-4228-948d-c0ea1b69be78/compose-bin': Permission denied
+rm: cannot remove '/data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279/38d46625-37ee-4228-948d-c0ea1b69be78/.adaptor': Permission denied
+rm: cannot remove '/data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279/38d46625-37ee-4228-948d-c0ea1b69be78/20261215_115523': Permission denied
+=== AFTER CLEANUP ===
+autoeval images: 0
+autoeval containers:
+workdir:
+total 8
+drwxrwxr-x  2 yanhe yanhe 4096 Dec 24 10:07 .
+drwxr-x--- 36 yanhe yanhe 4096 Dec 24 10:07 ..
+agent-deps exists: no
+assets exists: no
+runtime-build exists: yes
+outputs count: 1
+
+---STDERR---
++ docker rm -f autoeval-ais-bench-harbor-agent autoeval-pr11-deepseek-probe
+++ docker images --format '{{.Repository}}:{{.Tag}}'
+++ grep '^autoeval/'
+++ sort -u
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64'
++ docker rmi autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-openeuler24.03-py311-x86_64'
++ docker rmi autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-openeuler24.03-py311-x86_64
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64'
++ docker rmi autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/harbor-kernel-probe:alpine-3.23.4'
++ docker rmi autoeval/harbor-kernel-probe:alpine-3.23.4
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/harbor-runner:main-f4d0ea9'
++ docker rmi autoeval/harbor-runner:main-f4d0ea9
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64'
++ docker rmi autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pier-pier_agent:clean-0f5ea05'
++ docker rmi autoeval/pier-pier_agent:clean-0f5ea05
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pr11-aisbench:525ed17-runtime'
++ docker rmi autoeval/pr11-aisbench:525ed17-runtime
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pr11-aisbench:525ed17-uid1001'
++ docker rmi autoeval/pr11-aisbench:525ed17-uid1001
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pr11-aisbench:525ed17-uid1001-bfcl'
++ docker rmi autoeval/pr11-aisbench:525ed17-uid1001-bfcl
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pr17-clean-harbor_agent:924bca3'
++ docker rmi autoeval/pr17-clean-harbor_agent:924bca3
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/pr17-clean-llm_accuracy:924bca3'
++ docker rmi autoeval/pr17-clean-llm_accuracy:924bca3
++ for img in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^autoeval/' | sort -u)
++ echo 'removing image autoeval/r13-aisbench:525ed17-locked'
++ docker rmi autoeval/r13-aisbench:525ed17-locked
++ rm -rf /home/yanhe/agent-deps /home/yanhe/autoeval-gpqa /home/yanhe/autoeval-mmmu-patch /home/yanhe/runtime-build /home/yanhe/autoeval-build /home/yanhe/pier-ops /home/yanhe/adaptor /home/yanhe/autoeval-exec/assets /home/yanhe/autoeval-exec/.autoeval
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/.adaptor/ais_bench_llm_accuracy_20261215_020600_412.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/configs/20261215_020601_413.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/logs/eval/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/logs/infer/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/summary/summary_20261215_020601.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/summary/summary_20261215_020601.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/20261215_020601/summary/summary_20261215_020601.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/mmmu/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/.adaptor/ais_bench_llm_accuracy_20261215_020436_12.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/configs/20261215_020437_13.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/logs/eval/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/logs/infer/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/summary/summary_20261215_020437.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/summary/summary_20261215_020437.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/20261215_020437/summary/summary_20261215_020437.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out/gpqa/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/.adaptor/ais_bench_harbor_agent_20261215_024519_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext/details/justext__L4sFwgq': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/configs/20261215_024520_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial2-out-104518/20261215_024520/summary/summary_20261215_024520.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/abs-module-cache-flags__WjCP92Q/verifier/reports/base-ctrf.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/abs-module-cache-flags__WjCP92Q/verifier/reports/new-ctrf.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/results/deepswe-smoke/harbor_deepswe-v1.1.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/configs/20261215_031618_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/20261215_031618/summary/summary_20261215_031618.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial7-out-111423/.adaptor/ais_bench_harbor_agent_20261215_031617_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/adaptor-fixed/src': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/.adaptor/ais_bench_harbor_agent_20261215_025831_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext/details/justext__XkkTnyQ': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/configs/20261215_025832_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial3-out-105830/20261215_025832/summary/summary_20261215_025832.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/.adaptor/ais_bench_harbor_agent_20261215_024253_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext/details/justext__2JRtqru': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/configs/20261215_024253_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial-out-104251/20261215_024253/summary/summary_20261215_024253.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/.adaptor/ais_bench_harbor_agent_20261215_030814_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/results/deepswe-smoke/harbor_justext/details/justext__cfr8RUj': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial5-out-110813/20261215_030815/configs/20261215_030815_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/.adaptor/ais_bench_harbor_agent_20261215_031329_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/results/deepswe-smoke/harbor_justext/details/justext__MhG3soe': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial6-out-111323/20261215_031329/configs/20261215_031329_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/.adaptor/ais_bench_harbor_agent_20261215_030309_1.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext/details/result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext/details/lock.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext/details/justext__Cz46BJX': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext/details/job.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/results/deepswe-smoke/harbor_justext/details/config.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/configs/20261215_030310_7.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/deepswe/trial4-out-110308/20261215_030310/summary/summary_20261215_030310.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/.adaptor/ais_bench_llm_accuracy_20261215_021329_12.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/20261215_021330/configs/20261215_021330_13.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/20261215_021330/summary/summary_20261215_021330.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/20261215_021330/summary/summary_20261215_021330.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/20261215_021330/summary/summary_20261215_021330.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug4-out/gpqa-debug/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug-out/mock.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/.adaptor/ais_bench_llm_accuracy_20261215_021131_15.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/20261215_021132/configs/20261215_021132_16.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/20261215_021132/summary/summary_20261215_021132.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/20261215_021132/summary/summary_20261215_021132.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/20261215_021132/summary/summary_20261215_021132.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug2-out/gpqa-debug/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/.adaptor/ais_bench_llm_accuracy_20261215_020924_412.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/configs/20261215_020924_413.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/logs/eval/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/logs/infer/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/summary/summary_20261215_020924.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/summary/summary_20261215_020924.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/20261215_020924/summary/summary_20261215_020924.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/mmmu/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/.adaptor/ais_bench_llm_accuracy_20261215_020800_12.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/configs/20261215_020801_13.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/logs/eval/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/logs/infer/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/summary/summary_20261215_020801.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/summary/summary_20261215_020801.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/20261215_020801/summary/summary_20261215_020801.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/smoke-out-100758/gpqa/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/results/smoke/GPQA_diamond.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/configs/20261215_021608_12.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/logs/eval/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/logs/infer/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/summary/summary_20261215_021608.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/summary/summary_20261215_021608.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/summary/summary_20261215_021608.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/20261215_021608/predictions/smoke/GPQA_diamond.jsonl': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/.adaptor/ais_bench_llm_accuracy_20261215_021607_11.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/debug6-out/gpqa/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/.adaptor/ais_bench_llm_accuracy_20261215_021921_425.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/results/smoke/mmmu_pro.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/configs/20261215_021922_426.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/logs/eval/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/logs/infer/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/summary/summary_20261215_021922.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/summary/summary_20261215_021922.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/summary/summary_20261215_021922.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/20261215_021922/predictions/smoke/mmmu_pro.jsonl': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/mmmu/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/.adaptor/ais_bench_llm_accuracy_20261215_021756_14.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/results/smoke/GPQA_diamond.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/configs/20261215_021756_15.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/logs/eval/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/logs/infer/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/summary/summary_20261215_021756.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/summary/summary_20261215_021756.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/summary/summary_20261215_021756.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/20261215_021756/predictions/smoke/GPQA_diamond.jsonl': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-101753/gpqa/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/.adaptor/ais_bench_llm_accuracy_20261215_022341_425.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/results/smoke/mmmu_pro.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/configs/20261215_022341_426.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/logs/eval/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/logs/infer/smoke/mmmu_pro.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/summary/summary_20261215_022341.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/summary/summary_20261215_022341.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/summary/summary_20261215_022341.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/20261215_022341/predictions/smoke/mmmu_pro.jsonl': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/mmmu/adaptor.log': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/adaptor_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/.adaptor/ais_bench_llm_accuracy_20261215_022215_14.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/results/smoke/GPQA_diamond.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/configs/20261215_022216_15.py': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/logs/eval/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/logs/infer/smoke/GPQA_diamond.out': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/summary/summary_20261215_022216.md': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/summary/summary_20261215_022216.txt': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/summary/summary_20261215_022216.csv': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/20261215_022216/predictions/smoke/GPQA_diamond.jsonl': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/unified_result.json': Permission denied
+rm: cannot remove '/home/yanhe/runtime-build/build01-fixed-102212/gpqa/adaptor.log': Permission denied
++ rm -rf /data/autoeval/outputs/0a77234b-e950-4bb0-8c33-8315f4d4b279 /data/autoeval/outputs/0bdef5b6-0fac-43a0-b8e9-78b73672c305 /data/autoeval/outputs/0d1618b8-afaf-45a0-9fda-10784f496a1d /data/autoeval/outputs/1adb6042-f433-4ee0-bed7-c712fcafddf3 /data/autoeval/outputs/1b47bfb7-df81-47b5-8d6e-67c411db3ecc /data/autoeval/outputs/1eb65937-d4df-49c3-83be-127b55e165a9 /data/autoeval/outputs/2139890a-6b54-49c1-b11d-d2a83dfc7952 /data/autoeval/outputs/21e77ebe-58f5-4683-9977-2b268012d811 /data/autoeval/outputs/25f0d551-df5b-4b7c-b3d4-3b7f0b3e50d2 /data/autoeval/outputs/274a4cf4-d2c4-443c-8ccc-336cc6fe28a4 /data/autoeval/outputs/382353cf-aa4a-40a2-bcb4-6c43261e3660 /data/autoeval/outputs/3bfc0932-b69e-4556-a83a-e21f306e9777 /data/autoeval/outputs/3d594f5b-6f6e-4907-a968-232ee191800f /data/autoeval/outputs/4fae1028-5372-4961-905e-8c5f8401345e /data/autoeval/outputs/525e8428-80e7-4f0f-94aa-e0a424d0cfa4 /data/autoeval/outputs/56b86a16-b062-42a1-be30-b3d0458c460f /data/autoeval/outputs/59ff706d-9835-49c4-a120-5e26b88d0c00 /data/autoeval/outputs/5f9e1b51-9a91-449a-baac-4bd86cb937f9 /data/autoeval/outputs/65138cf1-4c66-4f7d-b783-f275b1c92e0b /data/autoeval/outputs/73334af8-d489-4a84-b8a5-75493cad158d /data/autoeval/outputs/74e085c2-1c85-4d28-9d34-85550cee99a8 /data/autoeval/outputs/80dcaeee-cbe2-4f6f-a039-186487d7ed1c /data/autoeval/outputs/81fa9d0b-7859-47b6-a9a2-c8e1edf2a309 /data/autoeval/outputs/86fbb5e1-8ed3-4423-9461-2ec2e069eec9 /data/autoeval/outputs/8a82b39c-45ac-4624-9788-27bd95e59790 /data/autoeval/outputs/998454e7-e235-4f95-8300-3f610de13891 /data/autoeval/outputs/a43e0202-fe1f-4dfa-b3d5-ea3ee5d91263 /data/autoeval/outputs/b00f386d-725c-4cc7-82c7-c17dbb18c517 /data/autoeval/outputs/b6464065-6e5f-4cba-bfe2-a2c23c212a71 /data/autoeval/outputs/b8f132a4-45f0-43dc-af81-023ecbd5473e /data/autoeval/outputs/befe5b7d-70cd-4fba-8d00-35cdcbbf2e34 /data/autoeval/outputs/c161adb1-ba41-4671-ab2a-62bb324cf7ea /data/autoeval/outputs/c458cc35-ecb6-4db7-8d4a-09d2320b76cc /data/autoeval/outputs/d14e8de8-2220-41c7-bae4-9b5e72eb82a3 /data/autoeval/outputs/d94c7092-655a-490a-995f-ef4a3c397a2a /data/autoeval/outputs/da0c1d75-e866-44cb-8318-7da7ab9ca4b1 /data/autoeval/outputs/dd0ae042-c183-4bca-a17c-e584fcbf6ee8 /data/autoeval/outputs/dd0e8bc4-df28-418a-bc7d-908047fa9fb2 /data/autoeval/outputs/dedaff52-ca05-4841-9777-02dea1ced0d1 /data/autoeval/outputs/ecabbefb-128a-465a-9bdc-12409248c509 /data/autoeval/outputs/f1821fbe-58f1-4cda-9474-b118d5f77349 /data/autoeval/outputs/f2953e9d-8b8a-41cc-b0a0-766c4f64684d /data/autoeval/outputs/f3502c82-b696-443c-b3ca-1de51ea68f6c /data/autoeval/outputs/f6ca3f31-5041-4d65-b887-ef72611d8361 /data/autoeval/outputs/fe300dd2-e944-4f5e-ac0e-7b2717bfcf35
++ true
++ mkdir -p /home/yanhe/autoeval-exec /data/autoeval/outputs
++ set +x

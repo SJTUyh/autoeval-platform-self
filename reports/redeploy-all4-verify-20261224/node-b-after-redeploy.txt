@@ -1,0 +1,34 @@
+=== docker images (autoeval) ===
+autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64 8dba7b0e129b 7.45GB
+autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64 c2e8ce405e97 11.1GB
+autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64 b1cc13a63445 7.16GB
+=== assets ===
+/home/yanhe/autoeval-exec/assets
+/home/yanhe/autoeval-exec/assets/harbor_agent
+/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe
+/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb
+/home/yanhe/autoeval-exec/assets/llm_accuracy
+/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa
+/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1
+/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro
+/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1
+/home/yanhe/autoeval-exec/assets/pier_agent
+/home/yanhe/autoeval-exec/assets/pier_agent/deepswe
+/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb
+=== agent-deps ===
+total 507048
+drwxrwxr-x 2 yanhe yanhe      4096 Dec 24 10:18 .
+drwxrwxr-x 3 yanhe yanhe      4096 Dec 24 10:18 ..
+-rw------- 1 yanhe yanhe       180 Dec 24 10:18 .autoeval-host-asset.json
+-rw-rw-r-- 1 yanhe yanhe 519197076 Nov 11 14:53 mini-swe-agent-debian-12-x86_64.tar.gz
+=== workdir staging count ===
+/home/yanhe/autoeval-exec/.autoeval
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/5ea4ed06-0e35-432e-b9e1-f6d042665da8
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/efb4ed0b-fa0a-4538-94dc-0f666a3ba08f
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/465aa983-7fa6-457c-a26f-8abcdfb060fa
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/654a7144-6ee6-4aa7-a2c0-af40f374aaca
+/home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/a28382ba-41e2-4353-8b0f-e22a32a1bcd4
+
+--- EXIT 0 ---

@@ -1,0 +1,3156 @@
+{
+  "deployments": {
+    "llm": {
+      "label": "LLM 精度（GPQA / MMMU-Pro）",
+      "deployment_id": "efb4ed0b-fa0a-4538-94dc-0f666a3ba08f",
+      "created": {
+        "deployment_id": "efb4ed0b-fa0a-4538-94dc-0f666a3ba08f",
+        "status": "running",
+        "components": [
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "gpqa",
+            "dataset_version": "smoke-v1",
+            "manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+            "bindings": {
+              "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "mmmu_pro",
+            "dataset_version": "smoke-v1",
+            "manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+            "bindings": {
+              "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+              "images": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          }
+        ]
+      },
+      "request_url": "https://179.181.1.2:24443/api/autoeval/v1/ssh-resources/381f33f2-098d-48ee-beb5-b65b4410af13/deployments?tool=ais_bench&scenario=llm_accuracy",
+      "components": [],
+      "final": {
+        "deployment_id": "efb4ed0b-fa0a-4538-94dc-0f666a3ba08f",
+        "ssh_resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "tool": "ais_bench",
+        "scenario": "llm_accuracy",
+        "runtime_version": "v3.1-20261207-master-r2",
+        "arch": "x86_64",
+        "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+        "download_mode": "direct",
+        "status": "succeeded",
+        "created_by": "local:local-operator",
+        "components": [
+          {
+            "component_kind": "dataset",
+            "component_key": "gpqa",
+            "dataset_version": "smoke-v1",
+            "manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+            "bindings": {
+              "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+            "transferred_bytes": 477,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+              "marker": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1/.autoeval-asset.json",
+              "bindings": {
+                "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1"
+              },
+              "cache_hit": false,
+              "dataset_key": "gpqa",
+              "resumed_from": 0,
+              "cases_verified": 0,
+              "files_verified": 1,
+              "dataset_version": "smoke-v1",
+              "manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09",
+              "archives_installed": 1,
+              "directories_verified": 0
+            }
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "mmmu_pro",
+            "dataset_version": "smoke-v1",
+            "manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+            "bindings": {
+              "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+              "images": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+            "transferred_bytes": 929,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+              "marker": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/.autoeval-asset.json",
+              "bindings": {
+                "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+                "images": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img"
+              },
+              "cache_hit": false,
+              "dataset_key": "mmmu_pro",
+              "resumed_from": 0,
+              "cases_verified": 0,
+              "files_verified": 3,
+              "dataset_version": "smoke-v1",
+              "manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f",
+              "archives_installed": 2,
+              "directories_verified": 0
+            }
+          },
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "bindings": null,
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "18a9adaa61d74406941a9ac717234c2c",
+            "transferred_bytes": 986316828,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "runtime",
+              "image_id": "autoeval/ais_bench-llm_accuracy@sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "cache_hit": false,
+              "image_digest": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "resumed_from": 0,
+              "object_sha256": "8a7dd9438daed26b31ec517caa37d40104df92362792ab010cd97a119eb99b6e",
+              "image_content_id": "sha256:348581c19068353523363fd63ca4f074fffaa38d983a690b5422ab881dd811a8",
+              "loaded_reference": "autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64",
+              "identity_verified_by": "image_content_id"
+            }
+          }
+        ]
+      },
+      "logs": [
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 gpqa@smoke-v1 于 /home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1\n",
+          "sha256": "45429f0fa399a47ee6e6ffb68f8c144615f555b0fadafa14f599a45dcc9857c0",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:30.341943+00:00"
+        },
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 2,
+          "content": "[downloading] data.tar.zst: 已下载 477 字节\n",
+          "sha256": "cc704f8d68989f96d955f83217b28a1c8f8fa01396de1dfd88fa83795e58b040",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:30.923232+00:00"
+        },
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 3,
+          "content": "[transferring] 已传输 data.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/efb4ed0b-fa0a-4538-94dc-0f666a3ba08f/e170cce583b5750d-data.tar.zst\n",
+          "sha256": "bd261f1c0e1a7e0437e510ce5720a43aebf06c459191480084d2dab7b0aa074c",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:31.511867+00:00"
+        },
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 4,
+          "content": "[installing] 解包 data.tar.zst → /home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1.autoeval-staging-6ba6b208638c/root（待复验后切换）\n",
+          "sha256": "80dbf83ce6b598824dd3a4506d2c99cb6905822653bc45d9d15ec49b60970070",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:32.664569+00:00"
+        },
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 5,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1/.autoeval-asset.json\n",
+          "sha256": "ba4ecb9074654bed2c786f39941d7c35e90f63bf49605f00694e7cee3b94936f",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:34.695714+00:00"
+        },
+        {
+          "component_key": "gpqa",
+          "attempt_id": "cd81486fb83b4c9896c6bbf57d232eaa",
+          "seq": 6,
+          "content": "[verifying] 资产核对完成：1 个文件、0 个目录、0 个 case 镜像\n",
+          "sha256": "6491cc33f93cced374d40a90a11fbbb45d5a3d730efb3c28bcb1b78408ab24ce",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:34.703009+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 mmmu_pro@smoke-v1 于 /home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1\n",
+          "sha256": "8f024f0d3377b3b883d1d637d3483c278214af3872dcf91ec8c548f571047a24",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:34.717028+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 2,
+          "content": "[downloading] root.tar.zst: 已下载 717 字节\n",
+          "sha256": "ec7203150733b11d685a4fc7d31d4790ead9aa1f6710af491b240ce265f25e28",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:35.232858+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 3,
+          "content": "[transferring] 已传输 root.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/efb4ed0b-fa0a-4538-94dc-0f666a3ba08f/4fb820b26bcf6e09-root.tar.zst\n",
+          "sha256": "a7d5a25357528b232f8e091be078c112c315005bb35985a11de9a6736247356a",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:35.760289+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 4,
+          "content": "[installing] 解包 root.tar.zst → /home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1.autoeval-staging-af8720873fb6/root（待复验后切换）\n",
+          "sha256": "7e3a397c55223f866d74ea9f10549529c34823a6f0fab62fb37ba7a04291e783",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:36.946141+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 5,
+          "content": "[downloading] images.tar.zst: 已下载 212 字节\n",
+          "sha256": "e79045bd6f7d89051d0df2abcd9ee371ce560987ced8c6681d0240ed43d96494",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:37.159924+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 6,
+          "content": "[transferring] 已传输 images.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/efb4ed0b-fa0a-4538-94dc-0f666a3ba08f/d79106c02c56d06d-images.tar.zst\n",
+          "sha256": "a3fce37c892d5f70c86cd455f11e69da0bcd2dbe7ce421e4a620841a99b93777",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:37.753242+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 7,
+          "content": "[installing] 解包 images.tar.zst → /home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1.autoeval-staging-af8720873fb6/images（待复验后切换）\n",
+          "sha256": "335b52660daaa98f7bd6e58a509036bf8f395eb72fd36b9711982636fe1a483f",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:38.917028+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 8,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/.autoeval-asset.json\n",
+          "sha256": "ec3a10f8d5b3876ab479d3a3a2b9fcc67fbae99d35e52a159446116223609b10",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:43.039499+00:00"
+        },
+        {
+          "component_key": "mmmu_pro",
+          "attempt_id": "489998b221bd48e1bb2c1d97e71bbc56",
+          "seq": 9,
+          "content": "[verifying] 资产核对完成：3 个文件、0 个目录、0 个 case 镜像\n",
+          "sha256": "e4f764acafe2c066c12b5ac295ab6395215bc0eeeb255bc2e13309d8dfef8ea3",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:43.048904+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "18a9adaa61d74406941a9ac717234c2c",
+          "seq": 1,
+          "content": "[checking] 核对目标机镜像身份 autoeval/ais_bench-llm_accuracy@sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb\n",
+          "sha256": "4cde6142f7601f781e3d28412897d75daecd32141ba2474d42584c0bc24a1ad3",
+          "complete": true,
+          "created_at": "2026-12-24T02:11:18.833362+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "18a9adaa61d74406941a9ac717234c2c",
+          "seq": 2,
+          "content": "[downloading] image.docker.tar.zst: 已下载 986316828 字节\n",
+          "sha256": "1baa93da6879a2e27f9e01fc1c915bc4a001029990b3ef8bfdfc30e378d33a2a",
+          "complete": true,
+          "created_at": "2026-12-24T02:11:46.157500+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "18a9adaa61d74406941a9ac717234c2c",
+          "seq": 3,
+          "content": "[transferring] 已传输到目标机 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/efb4ed0b-fa0a-4538-94dc-0f666a3ba08f/8a7dd9438daed26b-image.docker.tar.zst（986316828 字节）\n",
+          "sha256": "4cb038cb11d31e5563d00501ecfb3ef0d50e10eb2c4c00baa4a0400f5c8b28e2",
+          "complete": true,
+          "created_at": "2026-12-24T02:11:57.384952+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "18a9adaa61d74406941a9ac717234c2c",
+          "seq": 4,
+          "content": "[installing] docker load 完成，复核导入后镜像身份\n",
+          "sha256": "b52a648ea3f049293ab081ade809ebb61dfd1637a3526a7bf10283cd581d0f70",
+          "complete": true,
+          "created_at": "2026-12-24T02:13:29.491471+00:00"
+        }
+      ]
+    },
+    "harbor": {
+      "label": "Harbor Agent（离线 agent-deps）",
+      "deployment_id": "a28382ba-41e2-4353-8b0f-e22a32a1bcd4",
+      "created": {
+        "deployment_id": "a28382ba-41e2-4353-8b0f-e22a32a1bcd4",
+        "status": "running",
+        "components": [
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "host_asset",
+            "component_key": "mini-swe-agent",
+            "dataset_version": "debian-12-x86_64",
+            "manifest_sha256": "55dd0b09f4bd040eef10e2c1adda4100ce11d58b34233c8a76e745fa62fb6c68",
+            "object_name": "host-assets.tar.zst",
+            "target_dir": "/home/yanhe/agent-deps/mini-swe-agent",
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          }
+        ]
+      },
+      "request_url": "https://179.181.1.2:24443/api/autoeval/v1/ssh-resources/381f33f2-098d-48ee-beb5-b65b4410af13/deployments?tool=ais_bench&scenario=harbor_agent",
+      "final": {
+        "deployment_id": "a28382ba-41e2-4353-8b0f-e22a32a1bcd4",
+        "ssh_resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "tool": "ais_bench",
+        "scenario": "harbor_agent",
+        "runtime_version": "v3.1-20261119-master-r2",
+        "arch": "x86_64",
+        "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+        "download_mode": "direct",
+        "status": "succeeded",
+        "created_by": "local:local-operator",
+        "components": [
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+            "transferred_bytes": 3039890,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+              "marker": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json",
+              "bindings": {
+                "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+              },
+              "cache_hit": false,
+              "dataset_key": "deepswe",
+              "resumed_from": 0,
+              "cases_verified": 113,
+              "files_verified": 0,
+              "dataset_version": "0b9fabb",
+              "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+              "archives_installed": 1,
+              "directories_verified": 1
+            }
+          },
+          {
+            "component_kind": "host_asset",
+            "component_key": "mini-swe-agent",
+            "dataset_version": "debian-12-x86_64",
+            "manifest_sha256": "55dd0b09f4bd040eef10e2c1adda4100ce11d58b34233c8a76e745fa62fb6c68",
+            "object_name": "host-assets.tar.zst",
+            "target_dir": "/home/yanhe/agent-deps/mini-swe-agent",
+            "bindings": null,
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "f4d4c494eebd409ab32241ef30f0d124",
+            "transferred_bytes": 512420680,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "host_asset",
+              "path": "/home/yanhe/agent-deps/mini-swe-agent",
+              "object": "host-assets.tar.zst",
+              "sha256": "55dd0b09f4bd040eef10e2c1adda4100ce11d58b34233c8a76e745fa62fb6c68",
+              "asset_key": "mini-swe-agent",
+              "cache_hit": false,
+              "resumed_from": 0,
+              "asset_version": "debian-12-x86_64"
+            }
+          },
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "bindings": null,
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "d7ce9150ba944da488670792b2bb9cc8",
+            "transferred_bytes": 944020639,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "runtime",
+              "image_id": "autoeval/ais_bench-harbor_agent@sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "cache_hit": false,
+              "image_digest": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "resumed_from": 0,
+              "object_sha256": "9294943b22c6299e29821df69974fed148e6ab8bf471ecd434c3cd21b8ae9a86",
+              "image_content_id": "sha256:9cacb9f35dae9259f51ac31bb79a8954f81d864cb669392a9f4677bc06167346",
+              "loaded_reference": "autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64",
+              "identity_verified_by": "image_identity"
+            }
+          }
+        ]
+      },
+      "logs": [
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 deepswe@0b9fabb 于 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks\n",
+          "sha256": "0c00d3c5d76ad3e4e1d6ccd3ba9b3ae87db57115296fa35d25982ab84c138871",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:44.164547+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 2,
+          "content": "[downloading] data.tar.zst: 已下载 3039890 字节\n",
+          "sha256": "6f067823face6f97f4598ad34e61e9898b0884fc8c4af1e31d77523c020ba6aa",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:44.917919+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 3,
+          "content": "[transferring] 已传输 data.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/a28382ba-41e2-4353-8b0f-e22a32a1bcd4/33bd8f06c917dc4e-data.tar.zst\n",
+          "sha256": "aa06cff9518da747149d824a9cc2d62f09a4e252ed79db8f94672af5fc55a8e7",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:45.658848+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 4,
+          "content": "[installing] 解包 data.tar.zst → /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks.autoeval-staging-34cd7a2eb5af/tasks（待复验后切换）\n",
+          "sha256": "1c99d25beaccacd09f1b9dbcac8d766489040fd1beded53fdb50f2b0bc00f906",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:46.880256+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 5,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json\n",
+          "sha256": "017969500cfcdbcc6c163c30b832dadf2589befa321f1f3ffd275e4abe315f58",
+          "complete": true,
+          "created_at": "2026-12-24T02:18:04.858717+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "35ee6da800b446ea92c33ef22f5e720b",
+          "seq": 6,
+          "content": "[verifying] 资产核对完成：0 个文件、1 个目录、113 个 case 镜像\n",
+          "sha256": "bff4ac337b89b7238d53ba873d371507c683b1836494dbca66c5ee9246e4d5b7",
+          "complete": true,
+          "created_at": "2026-12-24T02:18:04.873193+00:00"
+        },
+        {
+          "component_key": "mini-swe-agent",
+          "attempt_id": "f4d4c494eebd409ab32241ef30f0d124",
+          "seq": 1,
+          "content": "[checking] 核对宿主机辅助资产 mini-swe-agent@debian-12-x86_64\n",
+          "sha256": "9633cf80bf407e60f3cf0073b9d3c26e77cbe28f75d47beb9fbf040e8682ef66",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:21.034279+00:00"
+        },
+        {
+          "component_key": "mini-swe-agent",
+          "attempt_id": "f4d4c494eebd409ab32241ef30f0d124",
+          "seq": 2,
+          "content": "[downloading] host-assets.tar.zst: 已下载 512420680 字节\n",
+          "sha256": "b93a5898d36ca6d299cbab2178a9fdc4e9b11a5f8b501e276acd089bdee2711a",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:32.731006+00:00"
+        },
+        {
+          "component_key": "mini-swe-agent",
+          "attempt_id": "f4d4c494eebd409ab32241ef30f0d124",
+          "seq": 3,
+          "content": "[transferring] 已传输到目标机 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/a28382ba-41e2-4353-8b0f-e22a32a1bcd4/55dd0b09f4bd040e-host-assets.tar.zst（512420680 字节）\n",
+          "sha256": "82a0844b5c18a5a03572dd6a547148e1842c7ebf9db2f099a7d0d54cf4e90245",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:38.661722+00:00"
+        },
+        {
+          "component_key": "mini-swe-agent",
+          "attempt_id": "f4d4c494eebd409ab32241ef30f0d124",
+          "seq": 4,
+          "content": "[installing] 解包到 /home/yanhe/agent-deps/mini-swe-agent\n",
+          "sha256": "8aca113e8d86b4dca93c36de47c293c3b4073da2e11c80cbe13b6e59d8170a3e",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:43.156742+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "d7ce9150ba944da488670792b2bb9cc8",
+          "seq": 1,
+          "content": "[checking] 核对目标机镜像身份 autoeval/ais_bench-harbor_agent@sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592\n",
+          "sha256": "66e8fe451f2b0bf37f1550e5fd2cafb6337cf00761afb0f190620aa9f37a7409",
+          "complete": true,
+          "created_at": "2026-12-24T02:15:10.079031+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "d7ce9150ba944da488670792b2bb9cc8",
+          "seq": 2,
+          "content": "[downloading] image.docker.tar.zst: 已下载 944020639 字节\n",
+          "sha256": "4ca6fa07654281adbf54df09ec58e882478bff0cd6a1f89fdd1d5f669b93f712",
+          "complete": true,
+          "created_at": "2026-12-24T02:15:39.081054+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "d7ce9150ba944da488670792b2bb9cc8",
+          "seq": 3,
+          "content": "[transferring] 已传输到目标机 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/a28382ba-41e2-4353-8b0f-e22a32a1bcd4/9294943b22c6299e-image.docker.tar.zst（944020639 字节）\n",
+          "sha256": "08728ddd9d7c01718b689d1e6423d3a11fd5a685f0dab8391fce643fdd787926",
+          "complete": true,
+          "created_at": "2026-12-24T02:15:50.116701+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "d7ce9150ba944da488670792b2bb9cc8",
+          "seq": 4,
+          "content": "[installing] docker load 完成，复核导入后镜像身份\n",
+          "sha256": "b52a648ea3f049293ab081ade809ebb61dfd1637a3526a7bf10283cd581d0f70",
+          "complete": true,
+          "created_at": "2026-12-24T02:17:20.041394+00:00"
+        }
+      ]
+    },
+    "pier": {
+      "label": "Pier Agent（内置 mini-swe-agent）",
+      "deployment_id": "5ea4ed06-0e35-432e-b9e1-f6d042665da8",
+      "created": {
+        "deployment_id": "5ea4ed06-0e35-432e-b9e1-f6d042665da8",
+        "status": "running",
+        "components": [
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          }
+        ]
+      },
+      "request_url": "https://179.181.1.2:24443/api/autoeval/v1/ssh-resources/381f33f2-098d-48ee-beb5-b65b4410af13/deployments?tool=pier&scenario=pier_agent",
+      "final": {
+        "deployment_id": "5ea4ed06-0e35-432e-b9e1-f6d042665da8",
+        "ssh_resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "tool": "pier",
+        "scenario": "pier_agent",
+        "runtime_version": "0.3.1-ds41-patch",
+        "arch": "x86_64",
+        "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+        "download_mode": "direct",
+        "status": "succeeded",
+        "created_by": "local:local-operator",
+        "components": [
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "3915011552af466e99e016448a255acd",
+            "transferred_bytes": 0,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+              "marker": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json",
+              "bindings": {
+                "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+              },
+              "cache_hit": false,
+              "dataset_key": "deepswe",
+              "resumed_from": 0,
+              "cases_verified": 113,
+              "files_verified": 0,
+              "dataset_version": "0b9fabb",
+              "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+              "archives_installed": 1,
+              "directories_verified": 1
+            }
+          },
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "bindings": null,
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "ec4381406bd24e9ab076718f4c81e960",
+            "transferred_bytes": 1951953163,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "runtime",
+              "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "cache_hit": false,
+              "image_digest": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "resumed_from": 0,
+              "object_sha256": "301c99c6cce16cb42c48928a788cf865ea4b286ac5fddc2f3797ca2137dd0387",
+              "image_content_id": "sha256:89d126aabd748815fb2cd23e2929e2bb1eac03494d578df201cd21c7f0e56f75",
+              "loaded_reference": "autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64",
+              "identity_verified_by": "image_identity"
+            }
+          }
+        ]
+      },
+      "logs": [
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 deepswe@0b9fabb 于 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks\n",
+          "sha256": "0c00d3c5d76ad3e4e1d6ccd3ba9b3ae87db57115296fa35d25982ab84c138871",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:21.280246+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 2,
+          "content": "[downloading] data.tar.zst: 缓存命中，零下载\n",
+          "sha256": "dda1d5d893bba1e971b4d6052a4b25cb0397efd65330d1b25286d74d8ecf1b40",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:21.531788+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 3,
+          "content": "[transferring] 已传输 data.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/5ea4ed06-0e35-432e-b9e1-f6d042665da8/33bd8f06c917dc4e-data.tar.zst\n",
+          "sha256": "c58b09aae1f629428dbdc2ff0dd976773ed94bb2ffab181486d159ff4fd19e35",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:22.139567+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 4,
+          "content": "[installing] 解包 data.tar.zst → /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks.autoeval-staging-d6d6a7cd0793/tasks（待复验后切换）\n",
+          "sha256": "a5edf167e779da5ae0ac71602d4d16b5291aa47e13789903eeb8e3e7aec3456f",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:23.377583+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 5,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json\n",
+          "sha256": "017969500cfcdbcc6c163c30b832dadf2589befa321f1f3ffd275e4abe315f58",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:41.838422+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "3915011552af466e99e016448a255acd",
+          "seq": 6,
+          "content": "[verifying] 资产核对完成：0 个文件、1 个目录、113 个 case 镜像\n",
+          "sha256": "bff4ac337b89b7238d53ba873d371507c683b1836494dbca66c5ee9246e4d5b7",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:41.848469+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "ec4381406bd24e9ab076718f4c81e960",
+          "seq": 1,
+          "content": "[checking] 核对目标机镜像身份 sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7\n",
+          "sha256": "f0c5a9f5522a8e2f812d39f6ce0fc536d1d583f549d3bd28152c1445460f2fc8",
+          "complete": true,
+          "created_at": "2026-12-24T02:18:23.475959+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "ec4381406bd24e9ab076718f4c81e960",
+          "seq": 2,
+          "content": "[downloading] image.docker.tar.zst: 已下载 1951953163 字节\n",
+          "sha256": "f1020cec8e5130be92fc72dd1dd83ce2e9b0f983d372cf97614e009a05bd01f5",
+          "complete": true,
+          "created_at": "2026-12-24T02:19:04.366999+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "ec4381406bd24e9ab076718f4c81e960",
+          "seq": 3,
+          "content": "[transferring] 已传输到目标机 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/5ea4ed06-0e35-432e-b9e1-f6d042665da8/301c99c6cce16cb4-image.docker.tar.zst（1951953163 字节）\n",
+          "sha256": "680abf7d899c7c563432ee006e4b1f4470c3038c41d64c30c884640240ace90a",
+          "complete": true,
+          "created_at": "2026-12-24T02:19:25.586266+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "ec4381406bd24e9ab076718f4c81e960",
+          "seq": 4,
+          "content": "[installing] docker load 完成，复核导入后镜像身份\n",
+          "sha256": "b52a648ea3f049293ab081ade809ebb61dfd1637a3526a7bf10283cd581d0f70",
+          "complete": true,
+          "created_at": "2026-12-24T02:22:20.185870+00:00"
+        }
+      ]
+    },
+    "harbor-fix": {
+      "ui_bindings": [
+        "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+      ],
+      "deployment_id": "465aa983-7fa6-457c-a26f-8abcdfb060fa",
+      "label": "Harbor Agent：恢复 DeepSWE 数据集资产到 harbor_agent 路径",
+      "created": {
+        "deployment_id": "465aa983-7fa6-457c-a26f-8abcdfb060fa",
+        "status": "running",
+        "components": [
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          }
+        ]
+      },
+      "request_url": "https://179.181.1.2:24443/api/autoeval/v1/ssh-resources/381f33f2-098d-48ee-beb5-b65b4410af13/deployments?tool=ais_bench&scenario=harbor_agent",
+      "final": {
+        "deployment_id": "465aa983-7fa6-457c-a26f-8abcdfb060fa",
+        "ssh_resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "tool": "ais_bench",
+        "scenario": "harbor_agent",
+        "runtime_version": "v3.1-20261119-master-r2",
+        "arch": "x86_64",
+        "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+        "download_mode": "direct",
+        "status": "succeeded",
+        "created_by": "local:local-operator",
+        "components": [
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+            "transferred_bytes": 0,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+              "marker": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json",
+              "bindings": {
+                "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+              },
+              "cache_hit": false,
+              "dataset_key": "deepswe",
+              "resumed_from": 0,
+              "cases_verified": 113,
+              "files_verified": 0,
+              "dataset_version": "0b9fabb",
+              "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a",
+              "archives_installed": 1,
+              "directories_verified": 1
+            }
+          },
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "bindings": null,
+            "force": false,
+            "state": "skipped",
+            "stage": "verifying",
+            "attempt_id": "882eca72b4534f4f860d8bb5fadc9cd6",
+            "transferred_bytes": 0,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "runtime",
+              "image_id": "autoeval/ais_bench-harbor_agent@sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "cache_hit": true,
+              "image_digest": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "resumed_from": 0,
+              "object_sha256": "9294943b22c6299e29821df69974fed148e6ab8bf471ecd434c3cd21b8ae9a86",
+              "image_content_id": null,
+              "identity_verified_by": "image_identity"
+            }
+          }
+        ]
+      },
+      "logs": [
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 deepswe@0b9fabb 于 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks\n",
+          "sha256": "0c00d3c5d76ad3e4e1d6ccd3ba9b3ae87db57115296fa35d25982ab84c138871",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:56.911867+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 2,
+          "content": "[downloading] data.tar.zst: 缓存命中，零下载\n",
+          "sha256": "dda1d5d893bba1e971b4d6052a4b25cb0397efd65330d1b25286d74d8ecf1b40",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:57.221084+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 3,
+          "content": "[transferring] 已传输 data.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/465aa983-7fa6-457c-a26f-8abcdfb060fa/33bd8f06c917dc4e-data.tar.zst\n",
+          "sha256": "f462a037b484638394da964b2dba49fc83da6f2c8555fff855a62ae84f5ed520",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:57.852226+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 4,
+          "content": "[installing] 解包 data.tar.zst → /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks.autoeval-staging-201d5cf6a65e/tasks（待复验后切换）\n",
+          "sha256": "0127268ec7a34eb0dc32b3cfb1d4def98ffadd15be36e2b3a5e82cf38149b1e2",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:59.141744+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 5,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json\n",
+          "sha256": "017969500cfcdbcc6c163c30b832dadf2589befa321f1f3ffd275e4abe315f58",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:16.436506+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "8d199d87be2044e0a713d8739be654f6",
+          "seq": 6,
+          "content": "[verifying] 资产核对完成：0 个文件、1 个目录、113 个 case 镜像\n",
+          "sha256": "bff4ac337b89b7238d53ba873d371507c683b1836494dbca66c5ee9246e4d5b7",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:16.446031+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "882eca72b4534f4f860d8bb5fadc9cd6",
+          "seq": 1,
+          "content": "[checking] 核对目标机镜像身份 autoeval/ais_bench-harbor_agent@sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592\n",
+          "sha256": "66e8fe451f2b0bf37f1550e5fd2cafb6337cf00761afb0f190620aa9f37a7409",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:56.447886+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "882eca72b4534f4f860d8bb5fadc9cd6",
+          "seq": 2,
+          "content": "[verifying] 目标机已存在同一镜像，跳过下载与导入\n",
+          "sha256": "4d9633340952f8b358c68800a8db630fd89b256d714e3c3e87c396db8e682562",
+          "complete": true,
+          "created_at": "2026-12-24T02:26:56.888277+00:00"
+        }
+      ]
+    },
+    "pier-fix": {
+      "ui_bindings": [
+        "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+      ],
+      "deployment_id": "654a7144-6ee6-4aa7-a2c0-af40f374aaca",
+      "label": "Pier Agent：修复后 DeepSWE 数据集资产安装到 pier_agent 路径",
+      "created": {
+        "deployment_id": "654a7144-6ee6-4aa7-a2c0-af40f374aaca",
+        "status": "running",
+        "components": [
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          },
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "queued",
+            "stage": "queued"
+          }
+        ]
+      },
+      "request_url": "https://179.181.1.2:24443/api/autoeval/v1/ssh-resources/381f33f2-098d-48ee-beb5-b65b4410af13/deployments?tool=pier&scenario=pier_agent",
+      "final": {
+        "deployment_id": "654a7144-6ee6-4aa7-a2c0-af40f374aaca",
+        "ssh_resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "tool": "pier",
+        "scenario": "pier_agent",
+        "runtime_version": "0.3.1-ds41-patch",
+        "arch": "x86_64",
+        "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+        "download_mode": "direct",
+        "status": "succeeded",
+        "created_by": "local:local-operator",
+        "components": [
+          {
+            "component_kind": "dataset",
+            "component_key": "deepswe",
+            "dataset_version": "0b9fabb",
+            "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+            "object_name": null,
+            "target_dir": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+            "bindings": {
+              "tasks": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+            },
+            "force": false,
+            "state": "succeeded",
+            "stage": "verifying",
+            "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+            "transferred_bytes": 0,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "dataset",
+              "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+              "marker": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json",
+              "bindings": {
+                "tasks": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+              },
+              "cache_hit": false,
+              "dataset_key": "deepswe",
+              "resumed_from": 0,
+              "cases_verified": 113,
+              "files_verified": 0,
+              "dataset_version": "0b9fabb",
+              "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512",
+              "archives_installed": 1,
+              "directories_verified": 1
+            }
+          },
+          {
+            "component_kind": "runtime",
+            "component_key": "runtime",
+            "dataset_version": null,
+            "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+            "object_name": "image.docker.tar.zst",
+            "target_dir": null,
+            "bindings": null,
+            "force": false,
+            "state": "skipped",
+            "stage": "verifying",
+            "attempt_id": "8aa8f5efe7964fa1853fdc4b3e103a11",
+            "transferred_bytes": 0,
+            "error_code": null,
+            "error_message": null,
+            "receipt": {
+              "kind": "runtime",
+              "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "cache_hit": true,
+              "image_digest": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "resumed_from": 0,
+              "object_sha256": "301c99c6cce16cb42c48928a788cf865ea4b286ac5fddc2f3797ca2137dd0387",
+              "image_content_id": null,
+              "identity_verified_by": "image_identity"
+            }
+          }
+        ]
+      },
+      "logs": [
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 1,
+          "content": "[checking] 核对数据集资产 deepswe@0b9fabb 于 /home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks\n",
+          "sha256": "ac6e90054413af73266593658b5327aee6317b581778f2cb8f6cd4ee0889ace7",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:31.104646+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 2,
+          "content": "[downloading] data.tar.zst: 缓存命中，零下载\n",
+          "sha256": "dda1d5d893bba1e971b4d6052a4b25cb0397efd65330d1b25286d74d8ecf1b40",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:31.415974+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 3,
+          "content": "[transferring] 已传输 data.tar.zst 到 /home/yanhe/autoeval-exec/.autoeval/381f33f2-098d-48ee-beb5-b65b4410af13/deployments/654a7144-6ee6-4aa7-a2c0-af40f374aaca/33bd8f06c917dc4e-data.tar.zst\n",
+          "sha256": "ac9140433ccd51d4808b9014ecd3e44adb6049d1141f987f8c6fcd42985a5fea",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:32.040803+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 4,
+          "content": "[installing] 解包 data.tar.zst → /home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks.autoeval-staging-24b09c31e816/tasks（待复验后切换）\n",
+          "sha256": "72f1dd42b59e0130ee898262ccfac1551c468b8a1c5dc071c4bc6f07b5a91c98",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:33.330314+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 5,
+          "content": "[installing] 写入资产标记 /home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks/.autoeval-asset.json\n",
+          "sha256": "82b11d20da7c494ef96ab333a433a36d768dd1d112458eb16e1a5c6aef167b49",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:51.255398+00:00"
+        },
+        {
+          "component_key": "deepswe",
+          "attempt_id": "410554f0a1894ad98fcec00401b840c4",
+          "seq": 6,
+          "content": "[verifying] 资产核对完成：0 个文件、1 个目录、113 个 case 镜像\n",
+          "sha256": "bff4ac337b89b7238d53ba873d371507c683b1836494dbca66c5ee9246e4d5b7",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:51.265693+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "8aa8f5efe7964fa1853fdc4b3e103a11",
+          "seq": 1,
+          "content": "[checking] 核对目标机镜像身份 sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7\n",
+          "sha256": "f0c5a9f5522a8e2f812d39f6ce0fc536d1d583f549d3bd28152c1445460f2fc8",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:30.627817+00:00"
+        },
+        {
+          "component_key": "runtime",
+          "attempt_id": "8aa8f5efe7964fa1853fdc4b3e103a11",
+          "seq": 2,
+          "content": "[verifying] 目标机已存在同一镜像，跳过下载与导入\n",
+          "sha256": "4d9633340952f8b358c68800a8db630fd89b256d714e3c3e87c396db8e682562",
+          "complete": true,
+          "created_at": "2026-12-24T02:27:31.085998+00:00"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "images/01-clean-state-deploy-panel.png",
+      "caption": "清理节点并重置部署库存后，平台部署面板全部版本显示“未安装”"
+    },
+    {
+      "file": "images/gpqa-01-scoped-selection.png",
+      "caption": "LLM · GPQA：控制台选择部署作用域内的执行配置与 Lite 样本清单"
+    },
+    {
+      "file": "images/gpqa-02-env-check.png",
+      "caption": "LLM · GPQA：环境检查通过（含部署资源镜像与模型服务可达性检查）"
+    },
+    {
+      "file": "images/gpqa-04-running.png",
+      "caption": "LLM · GPQA：测评执行中（任务详情进度）"
+    },
+    {
+      "file": "images/gpqa-06-completed.png",
+      "caption": "LLM · GPQA：任务完成详情与判分结果"
+    },
+    {
+      "file": "images/harbor-01-scoped-selection.png",
+      "caption": "Harbor · DeepSWE：控制台选择部署作用域内的执行配置与 Lite 样本清单"
+    },
+    {
+      "file": "images/harbor-01-selection.png",
+      "caption": "Harbor Agent（离线 agent-deps）：勾选 Runtime、可选依赖与数据集资产"
+    },
+    {
+      "file": "images/harbor-02-env-check.png",
+      "caption": "Harbor · DeepSWE：环境检查通过（含部署资源镜像与模型服务可达性检查）"
+    },
+    {
+      "file": "images/harbor-02-started.png",
+      "caption": "Harbor Agent（离线 agent-deps）：部署任务已创建并开始执行"
+    },
+    {
+      "file": "images/harbor-03-submitted.png",
+      "caption": "Harbor · DeepSWE：提交测评并进入执行任务"
+    },
+    {
+      "file": "images/harbor-04-completed.png",
+      "caption": "Harbor Agent（离线 agent-deps）：部署完成结果（平台页面）"
+    },
+    {
+      "file": "images/harbor-04-running.png",
+      "caption": "Harbor · DeepSWE：测评执行中（任务详情进度）"
+    },
+    {
+      "file": "images/harbor-05-realtime-score.png",
+      "caption": "Harbor · DeepSWE：运行中/判分后任务详情显示实时得分"
+    },
+    {
+      "file": "images/harbor-06-completed.png",
+      "caption": "Harbor · DeepSWE：任务完成详情与判分结果"
+    },
+    {
+      "file": "images/harbor-fix-01-selection.png",
+      "caption": "Harbor Agent：恢复 DeepSWE 数据集资产到 harbor_agent 路径：修复后页面按当前场景回填数据集绑定路径"
+    },
+    {
+      "file": "images/harbor-fix-02-started.png",
+      "caption": "Harbor Agent：恢复 DeepSWE 数据集资产到 harbor_agent 路径：部署任务创建并执行"
+    },
+    {
+      "file": "images/harbor-fix-04-completed.png",
+      "caption": "Harbor Agent：恢复 DeepSWE 数据集资产到 harbor_agent 路径：部署完成结果（平台页面）"
+    },
+    {
+      "file": "images/issue26-gpqa-01-config.png",
+      "caption": "LLM · GPQA：选择临时不可达模型服务与对应执行配置/清单"
+    },
+    {
+      "file": "images/issue26-gpqa-02-blocked.png",
+      "caption": "LLM · GPQA：预检阻断（评测执行环境无法访问被测模型服务）"
+    },
+    {
+      "file": "images/issue26-harbor-01-config.png",
+      "caption": "Harbor · DeepSWE：选择临时不可达模型服务与对应执行配置/清单"
+    },
+    {
+      "file": "images/issue26-harbor-02-blocked.png",
+      "caption": "Harbor · DeepSWE：预检阻断（评测执行环境无法访问被测模型服务）"
+    },
+    {
+      "file": "images/issue26-mmmu-01-config.png",
+      "caption": "LLM · MMMU-Pro：选择临时不可达模型服务与对应执行配置/清单"
+    },
+    {
+      "file": "images/issue26-mmmu-02-blocked.png",
+      "caption": "LLM · MMMU-Pro：预检阻断（评测执行环境无法访问被测模型服务）"
+    },
+    {
+      "file": "images/issue26-pier-01-config.png",
+      "caption": "Pier · DeepSWE：选择临时不可达模型服务与对应执行配置/清单"
+    },
+    {
+      "file": "images/issue26-pier-02-blocked.png",
+      "caption": "Pier · DeepSWE：预检阻断（评测执行环境无法访问被测模型服务）"
+    },
+    {
+      "file": "images/llm-01-selection.png",
+      "caption": "LLM 精度（GPQA / MMMU-Pro）：勾选 Runtime、可选依赖与数据集资产"
+    },
+    {
+      "file": "images/llm-02-started.png",
+      "caption": "LLM 精度（GPQA / MMMU-Pro）：部署任务已创建并开始执行"
+    },
+    {
+      "file": "images/llm-04-completed.png",
+      "caption": "LLM 精度 r2 与 GPQA/MMMU-Pro smoke-v1 资产部署完成后，平台部署面板状态"
+    },
+    {
+      "file": "images/mmmu-01-scoped-selection.png",
+      "caption": "LLM · MMMU-Pro：控制台选择部署作用域内的执行配置与 Lite 样本清单"
+    },
+    {
+      "file": "images/mmmu-02-env-check.png",
+      "caption": "LLM · MMMU-Pro：环境检查通过（含部署资源镜像与模型服务可达性检查）"
+    },
+    {
+      "file": "images/mmmu-04-running.png",
+      "caption": "LLM · MMMU-Pro：测评执行中（任务详情进度）"
+    },
+    {
+      "file": "images/mmmu-06-completed.png",
+      "caption": "LLM · MMMU-Pro：任务完成详情与判分结果"
+    },
+    {
+      "file": "images/pier-01-scoped-selection.png",
+      "caption": "Pier · DeepSWE：控制台选择部署作用域内的执行配置与 Lite 样本清单"
+    },
+    {
+      "file": "images/pier-01-selection.png",
+      "caption": "Pier Agent（内置 mini-swe-agent）：勾选 Runtime、可选依赖与数据集资产"
+    },
+    {
+      "file": "images/pier-02-env-check.png",
+      "caption": "Pier · DeepSWE：环境检查通过（含部署资源镜像与模型服务可达性检查）"
+    },
+    {
+      "file": "images/pier-02-started.png",
+      "caption": "Pier Agent（内置 mini-swe-agent）：部署任务已创建并开始执行"
+    },
+    {
+      "file": "images/pier-03-submitted.png",
+      "caption": "Pier · DeepSWE：提交测评并进入执行任务"
+    },
+    {
+      "file": "images/pier-04-completed.png",
+      "caption": "Pier Agent（内置 mini-swe-agent）：部署完成结果（平台页面）"
+    },
+    {
+      "file": "images/pier-04-running.png",
+      "caption": "Pier · DeepSWE：测评执行中（任务详情进度）"
+    },
+    {
+      "file": "images/pier-05-realtime-score.png",
+      "caption": "Pier · DeepSWE：运行中/判分后任务详情显示实时得分"
+    },
+    {
+      "file": "images/pier-06-completed.png",
+      "caption": "Pier · DeepSWE：任务完成详情与判分结果"
+    },
+    {
+      "file": "images/pier-fix-01-selection.png",
+      "caption": "Pier Agent：修复后 DeepSWE 数据集资产安装到 pier_agent 路径：修复后页面按当前场景回填数据集绑定路径"
+    },
+    {
+      "file": "images/pier-fix-02-started.png",
+      "caption": "Pier Agent：修复后 DeepSWE 数据集资产安装到 pier_agent 路径：部署任务创建并执行"
+    },
+    {
+      "file": "images/pier-fix-04-completed.png",
+      "caption": "Pier Agent：修复后 DeepSWE 数据集资产安装到 pier_agent 路径：部署完成结果（平台页面）"
+    }
+  ],
+  "runs": {
+    "gpqa": {
+      "ui_options": {
+        "GPQA 执行配置": [
+          {
+            "text": "自动使用最新标准",
+            "value": ""
+          },
+          {
+            "text": "2026-RP0-alpha5 · DeepSeek-V4.1-Flash-1017",
+            "value": "53425c1c-e66b-40ea-b9e4-e41998ece51a"
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha5 · 613b709f",
+            "value": "snapshot:613b709f-e3d1-41e5-8e5e-b925ffc090ab"
+          }
+        ],
+        "GPQA 样本范围": [
+          {
+            "text": "请选择已绑定清单",
+            "value": ""
+          },
+          {
+            "text": "全量 · 2 个样本",
+            "value": "89401b09-2dec-405f-acd7-76e62d8d5b54"
+          },
+          {
+            "text": "Lite · 1 个样本",
+            "value": "e584a848-4106-412f-92af-20a5f3d95111"
+          }
+        ]
+      },
+      "preflight": {
+        "job_id": "349194cd-20dc-4d15-b42a-2492db7912e7",
+        "state": "completed",
+        "execution_ready": true,
+        "blocking_reasons": [],
+        "execution_templates": {
+          "GPQA": {
+            "family": "aisbench",
+            "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
+            "environment": {
+              "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+              "AE_VALIDATED_DATASETS": "GPQA"
+            },
+            "host_assets": [],
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+                "target": "/benchmark/ais_bench/datasets/gpqa"
+              }
+            ],
+            "deployed_runtime": {
+              "arch": "x86_64",
+              "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+              "dataset_key": "gpqa",
+              "resolved_from": "default",
+              "dataset_version": "smoke-v1",
+              "image_reference": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+              "runtime_version": "v3.1-20261207-master-r2",
+              "asset_manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09"
+            }
+          }
+        },
+        "checks": [
+          {
+            "dataset": "GPQA",
+            "task_id": "GPQA",
+            "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "tool_revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+                "target": "/benchmark/ais_bench/datasets/gpqa"
+              }
+            ],
+            "blocking_reasons": []
+          }
+        ]
+      },
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tGPQA\t预检通过\t1716631e5cc6\t10:30:02 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "d0815786-f58d-4cab-b387-dc1b62441bc0",
+      "submitted_at": "2026-12-24T10:32:41.670858",
+      "final_state": "completed",
+      "outcome": {
+        "state": "completed",
+        "expected_cases": 1,
+        "case_error_count": 0
+      },
+      "dataset_report": {
+        "run_id": "d0815786-f58d-4cab-b387-dc1b62441bc0",
+        "summary": {
+          "accuracy": 100.0,
+          "validity": "complete",
+          "gate_status": "not_applicable",
+          "failed_cases": 0,
+          "metric_scope": "selected_manifest",
+          "score_source": "ais_bench_results_json",
+          "scored_cases": 1,
+          "subset_scope": "lite",
+          "attempt_count": 1,
+          "missing_cases": 0,
+          "tool_identity": {
+            "actual": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+            "expected": "525ed1779f50a8ac068b8638771f633a151e769f",
+            "warnings": [
+              "tool_version_differs",
+              "scorer_hash_differs"
+            ]
+          },
+          "expected_cases": 1,
+          "failed_samples": 0,
+          "observed_cases": 1,
+          "scoring_status": "succeeded",
+          "token_coverage": {
+            "known_attempts": 1,
+            "total_attempts": 1,
+            "input_tokens_known_sum": 102,
+            "output_tokens_known_sum": 34
+          },
+          "dataset_samples": 2,
+          "missing_samples": 0,
+          "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+          "expected_samples": 1,
+          "executed_attempts": 1,
+          "metric_conversion": "verified_native_accuracy",
+          "successful_samples": 1,
+          "upstream_total_score": 1.0,
+          "confirmed_not_dispatched": []
+        },
+        "datasets": [
+          {
+            "id": "4d7d50e1-c733-4d2a-a9aa-58125bc6a1db",
+            "state": "succeeded",
+            "dataset": "GPQA",
+            "summary": {
+              "accuracy": 100.0,
+              "validity": "complete",
+              "gate_status": "not_applicable",
+              "failed_cases": 0,
+              "metric_scope": "selected_manifest",
+              "score_source": "ais_bench_results_json",
+              "scored_cases": 1,
+              "subset_scope": "lite",
+              "attempt_count": 1,
+              "missing_cases": 0,
+              "tool_identity": {
+                "actual": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+                "expected": "525ed1779f50a8ac068b8638771f633a151e769f",
+                "warnings": [
+                  "tool_version_differs",
+                  "scorer_hash_differs"
+                ]
+              },
+              "expected_cases": 1,
+              "failed_samples": 0,
+              "observed_cases": 1,
+              "scoring_status": "succeeded",
+              "token_coverage": {
+                "known_attempts": 1,
+                "total_attempts": 1,
+                "input_tokens_known_sum": 102,
+                "output_tokens_known_sum": 34
+              },
+              "dataset_samples": 2,
+              "missing_samples": 0,
+              "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+              "expected_samples": 1,
+              "executed_attempts": 1,
+              "metric_conversion": "verified_native_accuracy",
+              "successful_samples": 1,
+              "upstream_total_score": 1.0,
+              "confirmed_not_dispatched": []
+            },
+            "task_id": "GPQA",
+            "started_at": "2026-12-24T02:30:09.036994+00:00",
+            "finished_at": "2026-12-24T02:32:51.515332+00:00",
+            "actual_duration_sec": 162.478338
+          }
+        ],
+        "estimate": null,
+        "validity": "complete",
+        "gate_status": "not_applicable",
+        "schema_version": "planned-report.v1",
+        "snapshot_sha256": "311a26d2c3961571e91a1fa6fa632647fcd426709725287f343cc9c56661d5aa",
+        "execution_origin": "real",
+        "actual_duration_sec": 162.478338
+      },
+      "job_environments": [
+        {
+          "round": 1,
+          "job_id": "4d7d50e1-c733-4d2a-a9aa-58125bc6a1db",
+          "dataset": "GPQA",
+          "environment": {
+            "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+            "host": "179.214.5.2",
+            "tool": "aisbench",
+            "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
+            "container_id": "418db5081229",
+            "state": "cleaned",
+            "host_output_path": "/data/autoeval/outputs/d0815786-f58d-4cab-b387-dc1b62441bc0/4d7d50e1-c733-4d2a-a9aa-58125bc6a1db"
+          }
+        }
+      ],
+      "finished_at": "2026-12-24T02:32:53.251277+00:00",
+      "monitor_snapshots": [
+        {
+          "at": "2026-12-24T02:33:12.644780+00:00",
+          "state": "completed",
+          "monitor": {
+            "source": "aisbench_native_predictions",
+            "tool_status": "completed",
+            "platform_state": "completed",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": null,
+            "progress_description": "已完成原生预测记录；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        }
+      ],
+      "frozen_templates": [
+        {
+          "dataset": "GPQA",
+          "task_id": "GPQA",
+          "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+          "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
+          "readonly_mounts": [
+            {
+              "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+              "target": "/benchmark/ais_bench/datasets/gpqa"
+            }
+          ],
+          "environment": {
+            "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+            "AE_VALIDATED_DATASETS": "GPQA"
+          },
+          "deployed_runtime": {
+            "arch": "x86_64",
+            "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+            "dataset_key": "gpqa",
+            "resolved_from": "default",
+            "dataset_version": "smoke-v1",
+            "image_reference": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+            "runtime_version": "v3.1-20261207-master-r2",
+            "asset_manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09"
+          },
+          "runtime_selection": {
+            "tool": "ais_bench",
+            "ready": true,
+            "runtime": {
+              "arch": "x86_64",
+              "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "is_default": true,
+              "resolved_from": "default",
+              "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+              "runtime_version": "v3.1-20261207-master-r2"
+            },
+            "blockers": [],
+            "datasets": [
+              {
+                "state": "ready",
+                "bindings": {
+                  "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1"
+                },
+                "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/gpqa/smoke-v1",
+                "dataset_key": "gpqa",
+                "dataset_version": "smoke-v1",
+                "manifest_sha256": "93fe2c0867cc1fca5e1dbd01351334fe9730f67833eda1b797dd1a643bfe6e09"
+              }
+            ],
+            "scenario": "llm_accuracy",
+            "warnings": [],
+            "resolved_from": "default"
+          }
+        }
+      ]
+    },
+    "mmmu": {
+      "ui_options": {
+        "MMMU-Pro 执行配置": [
+          {
+            "text": "自动使用最新标准",
+            "value": ""
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha5 · 8c064b39",
+            "value": "snapshot:8c064b39-c547-4f53-a0ee-d916328113ee"
+          }
+        ],
+        "MMMU-Pro 样本范围": [
+          {
+            "text": "请选择已绑定清单",
+            "value": ""
+          },
+          {
+            "text": "全量 · 2 个样本",
+            "value": "8ef15074-f7f1-41f2-850d-2bb07e11eca6"
+          },
+          {
+            "text": "Lite · 1 个样本",
+            "value": "e51b4084-3f7d-438e-999e-73cbecca9316"
+          }
+        ]
+      },
+      "preflight": {
+        "job_id": "790ed5f5-0cd6-4248-82ac-24e8a70b3193",
+        "state": "completed",
+        "execution_ready": true,
+        "blocking_reasons": [],
+        "execution_templates": {
+          "MMMU_Pro": {
+            "family": "aisbench",
+            "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "revision": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+            "environment": {
+              "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+              "AE_VALIDATED_DATASETS": "MMMU-Pro"
+            },
+            "host_assets": [],
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+                "target": "/benchmark/ais_bench/datasets/mmmu_pro"
+              },
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img",
+                "target": "/smoke/img"
+              }
+            ],
+            "deployed_runtime": {
+              "arch": "x86_64",
+              "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+              "dataset_key": "mmmu_pro",
+              "resolved_from": "default",
+              "dataset_version": "smoke-v1",
+              "image_reference": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+              "runtime_version": "v3.1-20261207-master-r2",
+              "asset_manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f"
+            }
+          }
+        },
+        "checks": [
+          {
+            "dataset": "MMMU-Pro",
+            "task_id": "MMMU_Pro",
+            "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "tool_revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+                "target": "/benchmark/ais_bench/datasets/mmmu_pro"
+              },
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img",
+                "target": "/smoke/img"
+              }
+            ],
+            "blocking_reasons": []
+          }
+        ]
+      },
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tMMMU-Pro\t预检通过\tc422d7b505c6\t10:33:13 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+      "submitted_at": "2026-12-24T10:35:24.285607",
+      "monitor_snapshots": [
+        {
+          "at": "2026-12-24T10:35:33.616342",
+          "state": "running",
+          "monitor": {
+            "source": "aisbench_native_predictions",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": 0,
+            "total_count": 1,
+            "cases": null,
+            "progress_description": "已完成原生预测记录；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:36:31.257990",
+          "state": "completed",
+          "monitor": {
+            "source": "aisbench_native_predictions",
+            "tool_status": "completed",
+            "platform_state": "completed",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": null,
+            "progress_description": "已完成原生预测记录；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        }
+      ],
+      "final_state": "completed",
+      "outcome": {
+        "state": "completed",
+        "expected_cases": 1,
+        "case_error_count": 0
+      },
+      "dataset_report": {
+        "run_id": "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+        "datasets": [
+          {
+            "id": "ed4b1109-cddc-42b5-ba8d-8e9ee4850e48",
+            "state": "succeeded",
+            "dataset": "MMMU-Pro",
+            "summary": {
+              "accuracy": 100.0,
+              "validity": "complete",
+              "gate_status": "not_applicable",
+              "failed_cases": 0,
+              "metric_scope": "selected_manifest",
+              "score_source": "ais_bench_results_json",
+              "scored_cases": 1,
+              "subset_scope": "lite",
+              "attempt_count": 1,
+              "missing_cases": 0,
+              "tool_identity": {
+                "actual": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+                "expected": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+                "warnings": [
+                  "tool_version_differs",
+                  "scorer_hash_differs"
+                ]
+              },
+              "expected_cases": 1,
+              "failed_samples": 0,
+              "observed_cases": 1,
+              "scoring_status": "succeeded",
+              "token_coverage": {
+                "known_attempts": 1,
+                "total_attempts": 1,
+                "input_tokens_known_sum": 259,
+                "output_tokens_known_sum": 842
+              },
+              "dataset_samples": 2,
+              "missing_samples": 0,
+              "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+              "expected_samples": 1,
+              "executed_attempts": 1,
+              "metric_conversion": "verified_case_accuracy",
+              "successful_samples": 1,
+              "upstream_total_score": 1.0,
+              "confirmed_not_dispatched": []
+            },
+            "task_id": "MMMU_Pro",
+            "started_at": "2026-12-24T02:33:19.427722+00:00",
+            "finished_at": "2026-12-24T02:36:04.838291+00:00",
+            "actual_duration_sec": 165.410569
+          }
+        ],
+        "estimate": null,
+        "gate_status": "not_applicable",
+        "schema_version": "planned-report.v1",
+        "execution_origin": "real",
+        "actual_duration_sec": 165.410569
+      },
+      "job_environments": [
+        {
+          "round": 1,
+          "job_id": "ed4b1109-cddc-42b5-ba8d-8e9ee4850e48",
+          "dataset": "MMMU-Pro",
+          "environment": {
+            "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+            "host": "179.214.5.2",
+            "tool": "aisbench",
+            "revision": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+            "container_id": "68fd0d4d01bd",
+            "state": "cleaned",
+            "host_output_path": "/data/autoeval/outputs/f1afc693-8d5d-415e-a68c-9cf498c39e5b/ed4b1109-cddc-42b5-ba8d-8e9ee4850e48"
+          }
+        }
+      ],
+      "finished_at": "2026-12-24T10:36:31.257990",
+      "frozen_templates": [
+        {
+          "dataset": "MMMU-Pro",
+          "task_id": "MMMU_Pro",
+          "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+          "revision": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+          "readonly_mounts": [
+            {
+              "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+              "target": "/benchmark/ais_bench/datasets/mmmu_pro"
+            },
+            {
+              "source": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img",
+              "target": "/smoke/img"
+            }
+          ],
+          "environment": {
+            "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+            "AE_VALIDATED_DATASETS": "MMMU-Pro"
+          },
+          "deployed_runtime": {
+            "arch": "x86_64",
+            "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+            "dataset_key": "mmmu_pro",
+            "resolved_from": "default",
+            "dataset_version": "smoke-v1",
+            "image_reference": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+            "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+            "runtime_version": "v3.1-20261207-master-r2",
+            "asset_manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f"
+          },
+          "runtime_selection": {
+            "tool": "ais_bench",
+            "ready": true,
+            "runtime": {
+              "arch": "x86_64",
+              "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+              "is_default": true,
+              "resolved_from": "default",
+              "manifest_sha256": "33912def520d813b1f540086897f30db8343f3e1849b7a28c5d9107b193347d0",
+              "runtime_version": "v3.1-20261207-master-r2"
+            },
+            "blockers": [],
+            "datasets": [
+              {
+                "state": "ready",
+                "bindings": {
+                  "root": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+                  "images": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/img"
+                },
+                "node_path": "/home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1",
+                "dataset_key": "mmmu_pro",
+                "dataset_version": "smoke-v1",
+                "manifest_sha256": "6d1f0dffc7ffe5ee8d668edefda9937600fe5243c91ebf9ecfd6b8de14a6d85f"
+              }
+            ],
+            "scenario": "llm_accuracy",
+            "warnings": [],
+            "resolved_from": "default"
+          }
+        }
+      ]
+    },
+    "harbor": {
+      "ui_options": {
+        "DeepSWE 执行配置": [
+          {
+            "text": "自动使用最新标准",
+            "value": ""
+          },
+          {
+            "text": "2026-RP0-alpha7 · DeepSeek-V4.1-Flash-1017",
+            "value": "6795dbc7-4a08-403a-90c7-252592506798"
+          },
+          {
+            "text": "2026-RP0-alpha6 · DeepSeek-V4.1-Flash-1017",
+            "value": "08b50759-1d4f-4cbc-a51f-02b59d2c83e0"
+          },
+          {
+            "text": "2026-RP0-alpha5 · DeepSeek-V4.1-Flash-1017",
+            "value": "06fc1154-8078-49be-8851-7175a419c2d2"
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha7 · 0a0c44b1",
+            "value": "snapshot:0a0c44b1-7b95-4d4d-a610-6807c08669c9"
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha6 · 07752b58",
+            "value": "snapshot:07752b58-5a00-4336-9f1d-11b1630bc50d"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · 627a31bb",
+            "value": "snapshot:627a31bb-8cea-44cc-be99-a9eb5d64fa0d"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · 9c0be41b",
+            "value": "snapshot:9c0be41b-475e-43d7-bff3-7cd52af4765c"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · ca335794",
+            "value": "snapshot:ca335794-b9be-4815-8724-95073090b5ef"
+          },
+          {
+            "text": "快照 · 87ce00512fd8 · 5941fcaf",
+            "value": "snapshot:5941fcaf-13ca-469d-938d-ce47914f2043"
+          }
+        ],
+        "DeepSWE 样本范围": [
+          {
+            "text": "请选择已绑定清单",
+            "value": ""
+          },
+          {
+            "text": "全量 · 113 个样本",
+            "value": "46d82a31-3f06-42c5-88ce-967098d013ad"
+          },
+          {
+            "text": "Lite · 1 个样本",
+            "value": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+          },
+          {
+            "text": "Lite · 5 个样本",
+            "value": "47003721-985d-4574-8840-2acf0e8cebe8"
+          }
+        ]
+      },
+      "preflight": {
+        "job_id": "27577226-f484-4587-a6f1-1d2c938d63d9",
+        "state": "completed",
+        "execution_ready": true,
+        "blocking_reasons": [],
+        "execution_templates": {
+          "DeepSWE": {
+            "family": "harbor",
+            "image_id": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+            "revision": "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c",
+            "environment": {
+              "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+              "AE_VALIDATED_DATASETS": "DeepSWE"
+            },
+            "host_assets": [
+              {
+                "sha256": "55dd0b09f4bd040eef10e2c1adda4100ce11d58b34233c8a76e745fa62fb6c68",
+                "target": "/opt/autoeval/agent-deps",
+                "asset_key": "mini-swe-agent",
+                "node_path": "/home/yanhe/agent-deps/mini-swe-agent",
+                "asset_version": "debian-12-x86_64"
+              }
+            ],
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+                "target": "/data/deep-swe/tasks"
+              },
+              {
+                "source": "/home/yanhe/agent-deps/mini-swe-agent",
+                "target": "/opt/autoeval/agent-deps"
+              }
+            ],
+            "deployed_runtime": {
+              "arch": "x86_64",
+              "node_path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+              "dataset_key": "deepswe",
+              "resolved_from": "default",
+              "dataset_version": "0b9fabb",
+              "image_reference": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+              "runtime_version": "v3.1-20261119-master-r2",
+              "asset_manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a"
+            },
+            "python_executable": "/opt/venvs/harbor/bin/python",
+            "host_docker_socket": true
+          }
+        },
+        "checks": [
+          {
+            "dataset": "DeepSWE",
+            "task_id": "DeepSWE",
+            "image_id": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+            "tool_revision": "093778bffdb8feff2a41ea5f9e4bad5e9df6ec14",
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+                "target": "/data/deep-swe/tasks"
+              },
+              {
+                "source": "/home/yanhe/agent-deps/mini-swe-agent",
+                "target": "/opt/autoeval/agent-deps"
+              }
+            ],
+            "blocking_reasons": []
+          }
+        ]
+      },
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\tc1c3a80bd3bd\t10:42:48 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "d5bafb3c-d864-484d-b816-cb035b4eefa5",
+      "submitted_at": "2026-12-24T10:43:14.726589",
+      "live_score_snapshot": {
+        "at": "2026-12-24T10:57:28.491257",
+        "state": "completed",
+        "monitor": {
+          "source": "harbor_result_files",
+          "tool_status": "running",
+          "platform_state": "completed",
+          "score_count": 1,
+          "score_sum": 1.0,
+          "average_score": 1.0,
+          "finish_count": 1,
+          "total_count": 1,
+          "cases": [
+            {
+              "score": 1.0,
+              "state": "succeeded",
+              "sample_id": "abs-module-cache-flags"
+            }
+          ],
+          "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+          "diagnostics": [
+            "observed_at_in_future"
+          ]
+        }
+      },
+      "monitor_snapshots": [
+        {
+          "at": "2026-12-24T10:43:23.911468",
+          "state": "running",
+          "monitor": {
+            "source": "executor_lifecycle",
+            "tool_status": "pending",
+            "platform_state": "running",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": null,
+            "total_count": 1,
+            "cases": null,
+            "progress_description": "监控已启用，等待远程作业启动",
+            "diagnostics": null
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:05.248972",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:12.229040",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:16.296342",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:20.355050",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:24.421468",
+          "state": "running",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T10:57:28.491257",
+          "state": "completed",
+          "monitor": {
+            "source": "harbor_result_files",
+            "tool_status": "running",
+            "platform_state": "completed",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Harbor 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        }
+      ],
+      "final_state": "completed",
+      "outcome": {
+        "state": "completed",
+        "expected_cases": 1,
+        "case_error_count": 0
+      },
+      "dataset_report": {
+        "run_id": "d5bafb3c-d864-484d-b816-cb035b4eefa5",
+        "datasets": [
+          {
+            "id": "aef4607b-9b53-459d-a853-cc656fa58946",
+            "state": "succeeded",
+            "dataset": "DeepSWE",
+            "summary": {
+              "accuracy": 100.0,
+              "validity": "complete",
+              "gate_status": "not_applicable",
+              "failed_cases": 0,
+              "metric_scope": "selected_manifest",
+              "score_source": "ais_bench_results_json",
+              "scored_cases": 1,
+              "subset_scope": "lite",
+              "attempt_count": 1,
+              "missing_cases": 0,
+              "tool_identity": {
+                "actual": "093778bffdb8feff2a41ea5f9e4bad5e9df6ec14",
+                "expected": "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c",
+                "warnings": [
+                  "harbor_version_differs"
+                ]
+              },
+              "expected_cases": 1,
+              "failed_samples": 0,
+              "observed_cases": 1,
+              "scoring_status": "succeeded",
+              "token_coverage": {
+                "known_attempts": 1,
+                "total_attempts": 1,
+                "input_tokens_known_sum": 5120302,
+                "output_tokens_known_sum": 95462
+              },
+              "dataset_samples": 113,
+              "missing_samples": 0,
+              "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+              "expected_samples": 1,
+              "executed_attempts": 1,
+              "metric_conversion": "verified_case_accuracy",
+              "successful_samples": 1,
+              "upstream_total_score": 1.0,
+              "verifier_apply_failed_attempts": 0
+            },
+            "task_id": "DeepSWE",
+            "started_at": "2026-12-24T02:42:55.680259+00:00",
+            "finished_at": "2026-12-24T02:57:02.708360+00:00",
+            "actual_duration_sec": 847.028101
+          }
+        ],
+        "estimate": null,
+        "gate_status": "not_applicable",
+        "schema_version": "planned-report.v1",
+        "execution_origin": "real",
+        "actual_duration_sec": 847.028101
+      },
+      "job_environments": [
+        {
+          "round": 1,
+          "job_id": "aef4607b-9b53-459d-a853-cc656fa58946",
+          "dataset": "DeepSWE",
+          "environment": {
+            "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+            "host": "179.214.5.2",
+            "tool": "harbor",
+            "revision": "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c",
+            "container_id": "a0826f46728c",
+            "state": "cleaned",
+            "host_output_path": "/data/autoeval/outputs/d5bafb3c-d864-484d-b816-cb035b4eefa5/aef4607b-9b53-459d-a853-cc656fa58946"
+          }
+        }
+      ],
+      "finished_at": "2026-12-24T10:57:28.496014",
+      "frozen_templates": [
+        {
+          "dataset": "DeepSWE",
+          "task_id": "DeepSWE",
+          "image_id": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+          "revision": "eb8e0522b50c33e4d6a7bb6e5482f0de7e2f562c",
+          "readonly_mounts": [
+            {
+              "source": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+              "target": "/data/deep-swe/tasks"
+            },
+            {
+              "source": "/home/yanhe/agent-deps/mini-swe-agent",
+              "target": "/opt/autoeval/agent-deps"
+            }
+          ],
+          "environment": {
+            "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+            "AE_VALIDATED_DATASETS": "DeepSWE"
+          },
+          "deployed_runtime": {
+            "arch": "x86_64",
+            "node_path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+            "dataset_key": "deepswe",
+            "resolved_from": "default",
+            "dataset_version": "0b9fabb",
+            "image_reference": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+            "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+            "runtime_version": "v3.1-20261119-master-r2",
+            "asset_manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a"
+          },
+          "runtime_selection": {
+            "tool": "ais_bench",
+            "ready": true,
+            "runtime": {
+              "arch": "x86_64",
+              "image_id": "sha256:b1cc13a63445dd8937ebd1b193ebee68b1f4fe3827699967d776ba22306c2592",
+              "is_default": true,
+              "resolved_from": "default",
+              "manifest_sha256": "72512a8e25fb3991bb4819efde740ef1a7804d63c0ad46d596af87bf7e517848",
+              "runtime_version": "v3.1-20261119-master-r2"
+            },
+            "blockers": [],
+            "datasets": [
+              {
+                "state": "ready",
+                "bindings": {
+                  "tasks": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks"
+                },
+                "node_path": "/home/yanhe/autoeval-exec/assets/harbor_agent/deepswe/0b9fabb/tasks",
+                "dataset_key": "deepswe",
+                "dataset_version": "0b9fabb",
+                "manifest_sha256": "9aa23f8c3e0f968b17654574d59016fdc1ede0bd0e47cf15b1ed1d5c9dc0084a"
+              }
+            ],
+            "scenario": "harbor_agent",
+            "warnings": [],
+            "resolved_from": "default"
+          }
+        }
+      ]
+    },
+    "pier": {
+      "ui_options": {
+        "DeepSWE 执行配置": [
+          {
+            "text": "自动使用最新标准",
+            "value": ""
+          },
+          {
+            "text": "2026-RP0-alpha7 · DeepSeek-V4.1-Flash-1017",
+            "value": "6795dbc7-4a08-403a-90c7-252592506798"
+          },
+          {
+            "text": "2026-RP0-alpha6 · DeepSeek-V4.1-Flash-1017",
+            "value": "08b50759-1d4f-4cbc-a51f-02b59d2c83e0"
+          },
+          {
+            "text": "2026-RP0-alpha5 · DeepSeek-V4.1-Flash-1017",
+            "value": "06fc1154-8078-49be-8851-7175a419c2d2"
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha7 · 0a0c44b1",
+            "value": "snapshot:0a0c44b1-7b95-4d4d-a610-6807c08669c9"
+          },
+          {
+            "text": "快照 · 2026-RP0-alpha6 · 07752b58",
+            "value": "snapshot:07752b58-5a00-4336-9f1d-11b1630bc50d"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · 627a31bb",
+            "value": "snapshot:627a31bb-8cea-44cc-be99-a9eb5d64fa0d"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · 9c0be41b",
+            "value": "snapshot:9c0be41b-475e-43d7-bff3-7cd52af4765c"
+          },
+          {
+            "text": "快照 · 0c802fc067a4 · ca335794",
+            "value": "snapshot:ca335794-b9be-4815-8724-95073090b5ef"
+          },
+          {
+            "text": "快照 · 87ce00512fd8 · 5941fcaf",
+            "value": "snapshot:5941fcaf-13ca-469d-938d-ce47914f2043"
+          }
+        ],
+        "DeepSWE 样本范围": [
+          {
+            "text": "请选择已绑定清单",
+            "value": ""
+          },
+          {
+            "text": "全量 · 113 个样本",
+            "value": "46d82a31-3f06-42c5-88ce-967098d013ad"
+          },
+          {
+            "text": "Lite · 1 个样本",
+            "value": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+          }
+        ]
+      },
+      "preflight": {
+        "job_id": "ca24f9c6-0636-43c4-9be3-cadd07401b2a",
+        "state": "completed",
+        "execution_ready": true,
+        "blocking_reasons": [],
+        "execution_templates": {
+          "DeepSWE": {
+            "family": "pier",
+            "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+            "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+            "environment": {
+              "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+              "AE_VALIDATED_DATASETS": "DeepSWE"
+            },
+            "host_assets": [],
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+                "target": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+              }
+            ],
+            "deployed_runtime": {
+              "arch": "x86_64",
+              "node_path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+              "dataset_key": "deepswe",
+              "resolved_from": "default",
+              "dataset_version": "0b9fabb",
+              "image_reference": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+              "runtime_version": "0.3.1-ds41-patch",
+              "asset_manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512"
+            },
+            "python_executable": "/opt/venvs/pier/bin/python",
+            "host_docker_socket": true
+          }
+        },
+        "checks": [
+          {
+            "dataset": "DeepSWE",
+            "task_id": "DeepSWE",
+            "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+            "tool_revision": "0.3.1",
+            "readonly_mounts": [
+              {
+                "source": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+                "target": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+              }
+            ],
+            "blocking_reasons": []
+          }
+        ]
+      },
+      "env_check_ui": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t预检通过\t3ca495ec2cce\t11:00:24 | 环境检查记录 | 查看环境检查详情 | ",
+      "run_id": "a1a54717-fce1-4f91-bb9e-22bae8744fa3",
+      "submitted_at": "2026-12-24T11:00:49.078600",
+      "live_score_snapshot": {
+        "at": "2026-12-24T11:15:10.169814",
+        "state": "completed",
+        "monitor": {
+          "source": "pier_result_files",
+          "tool_status": "running",
+          "platform_state": "completed",
+          "score_count": 1,
+          "score_sum": 1.0,
+          "average_score": 1.0,
+          "finish_count": 1,
+          "total_count": 1,
+          "cases": [
+            {
+              "score": 1.0,
+              "state": "succeeded",
+              "sample_id": "abs-module-cache-flags"
+            }
+          ],
+          "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+          "diagnostics": [
+            "observed_at_in_future"
+          ]
+        }
+      },
+      "monitor_snapshots": [
+        {
+          "at": "2026-12-24T11:00:58.898678",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": null,
+            "score_sum": null,
+            "average_score": null,
+            "finish_count": 0,
+            "total_count": 1,
+            "cases": [],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:14:34.481363",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:14:45.739543",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:14:49.821372",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:14:53.886838",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:14:57.951494",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:15:02.028679",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:15:06.090365",
+          "state": "running",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "running",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        },
+        {
+          "at": "2026-12-24T11:15:10.169814",
+          "state": "completed",
+          "monitor": {
+            "source": "pier_result_files",
+            "tool_status": "running",
+            "platform_state": "completed",
+            "score_count": 1,
+            "score_sum": 1.0,
+            "average_score": 1.0,
+            "finish_count": 1,
+            "total_count": 1,
+            "cases": [
+              {
+                "score": 1.0,
+                "state": "succeeded",
+                "sample_id": "abs-module-cache-flags"
+              }
+            ],
+            "progress_description": "Pier 已写出终态 trial；评分结果独立归档",
+            "diagnostics": [
+              "observed_at_in_future"
+            ]
+          }
+        }
+      ],
+      "final_state": "completed",
+      "outcome": {
+        "state": "completed",
+        "expected_cases": 1,
+        "case_error_count": 0
+      },
+      "dataset_report": {
+        "run_id": "a1a54717-fce1-4f91-bb9e-22bae8744fa3",
+        "datasets": [
+          {
+            "id": "878ed966-d383-420b-b72e-1668bfd40f9c",
+            "state": "succeeded",
+            "dataset": "DeepSWE",
+            "summary": {
+              "accuracy": 100.0,
+              "validity": "complete",
+              "gate_status": "not_applicable",
+              "failed_cases": 0,
+              "metric_scope": "selected_manifest",
+              "score_source": "pier_job_result",
+              "scored_cases": 1,
+              "subset_scope": "lite",
+              "attempt_count": 1,
+              "missing_cases": 0,
+              "tool_identity": {
+                "actual": "0.3.1",
+                "expected": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+                "warnings": [
+                  "pier_version_differs"
+                ]
+              },
+              "expected_cases": 1,
+              "failed_samples": 0,
+              "observed_cases": 1,
+              "scoring_status": "succeeded",
+              "token_coverage": {
+                "known_attempts": 1,
+                "total_attempts": 1,
+                "input_tokens_known_sum": 9222254,
+                "output_tokens_known_sum": 126466
+              },
+              "dataset_samples": 113,
+              "missing_samples": 0,
+              "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+              "expected_samples": 1,
+              "executed_attempts": 1,
+              "metric_conversion": "verified_case_accuracy",
+              "successful_samples": 1,
+              "upstream_total_score": 1.0,
+              "verifier_apply_failed_attempts": 0
+            },
+            "task_id": "DeepSWE",
+            "started_at": "2026-12-24T03:00:27.904487+00:00",
+            "finished_at": "2026-12-24T03:14:46.062909+00:00",
+            "actual_duration_sec": 858.158422
+          }
+        ],
+        "estimate": null,
+        "gate_status": "not_applicable",
+        "schema_version": "planned-report.v1",
+        "execution_origin": "real",
+        "actual_duration_sec": 858.158422
+      },
+      "job_environments": [
+        {
+          "round": 1,
+          "job_id": "878ed966-d383-420b-b72e-1668bfd40f9c",
+          "dataset": "DeepSWE",
+          "environment": {
+            "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+            "host": "179.214.5.2",
+            "tool": "pier",
+            "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+            "container_id": "be4cbb24e821",
+            "state": "cleaned",
+            "host_output_path": "/data/autoeval/outputs/a1a54717-fce1-4f91-bb9e-22bae8744fa3/878ed966-d383-420b-b72e-1668bfd40f9c"
+          }
+        }
+      ],
+      "finished_at": "2026-12-24T11:15:10.176359",
+      "frozen_templates": [
+        {
+          "dataset": "DeepSWE",
+          "task_id": "DeepSWE",
+          "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+          "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+          "readonly_mounts": [
+            {
+              "source": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+              "target": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+            }
+          ],
+          "environment": {
+            "BFCL_PROJECT_ROOT": "/tmp/autoeval-bfcl",
+            "AE_VALIDATED_DATASETS": "DeepSWE"
+          },
+          "deployed_runtime": {
+            "arch": "x86_64",
+            "node_path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+            "dataset_key": "deepswe",
+            "resolved_from": "default",
+            "dataset_version": "0b9fabb",
+            "image_reference": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+            "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+            "runtime_version": "0.3.1-ds41-patch",
+            "asset_manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512"
+          },
+          "runtime_selection": {
+            "tool": "pier",
+            "ready": true,
+            "runtime": {
+              "arch": "x86_64",
+              "image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+              "is_default": true,
+              "resolved_from": "default",
+              "manifest_sha256": "2a124f8359353df08a84118beb281938a6de5c202c8fcfe98f54228f63646b40",
+              "runtime_version": "0.3.1-ds41-patch"
+            },
+            "blockers": [],
+            "datasets": [
+              {
+                "state": "ready",
+                "bindings": {
+                  "tasks": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks"
+                },
+                "node_path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+                "dataset_key": "deepswe",
+                "dataset_version": "0b9fabb",
+                "manifest_sha256": "7073979ee29d2446be1098c3020e235e948b2f2da5d63c16b7025a99a9bf3512"
+              }
+            ],
+            "scenario": "pier_agent",
+            "warnings": [],
+            "resolved_from": "default"
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "issue26": {
+      "target_id": "6bf32626-58e4-4a7d-9258-329efdc3bfd2",
+      "base_url": "http://127.0.0.1:9/v1",
+      "datasets": {
+        "gpqa": {
+          "label": "LLM · GPQA",
+          "dataset": "GPQA",
+          "compilation_id": "a58d3d9c-a422-47ed-94f9-c1347ed6e4a5",
+          "job_id": "3ddf8a1a-2b4c-4dcb-87d1-36ae48cc9772",
+          "execution_ready": false,
+          "blocking_reasons": [
+            "no_supported_datasets"
+          ],
+          "blocking_details": [
+            {
+              "code": "model_endpoint_unreachable",
+              "title": "被测模型服务不可访问",
+              "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+              "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9：[Errno 111] Connection refused"
+            }
+          ],
+          "dataset_checks": [
+            {
+              "dataset": "GPQA",
+              "blocking_reasons": [
+                "model_endpoint_unreachable"
+              ],
+              "blocking_details": [
+                {
+                  "code": "model_endpoint_unreachable",
+                  "title": "被测模型服务不可访问",
+                  "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+                  "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9：[Errno 111] Connection refused"
+                }
+              ]
+            }
+          ],
+          "ui_text": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tGPQA\t存在阻塞\t2335e2d769c6\t10:38:00 | 环境检查记录 | 查看环境检查详情 | ",
+          "checked_at": "2026-12-24T10:38:28.122796"
+        },
+        "mmmu": {
+          "label": "LLM · MMMU-Pro",
+          "dataset": "MMMU-Pro",
+          "compilation_id": "cade78eb-7a10-46bf-a486-93db0883fa4e",
+          "job_id": "a38c46cc-b890-4a1e-bfdf-0858f07a9439",
+          "execution_ready": false,
+          "blocking_reasons": [
+            "no_supported_datasets"
+          ],
+          "blocking_details": [
+            {
+              "code": "model_endpoint_unreachable",
+              "title": "被测模型服务不可访问",
+              "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+              "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9：[Errno 111] Connection refused"
+            }
+          ],
+          "dataset_checks": [
+            {
+              "dataset": "MMMU-Pro",
+              "blocking_reasons": [
+                "model_endpoint_unreachable"
+              ],
+              "blocking_details": [
+                {
+                  "code": "model_endpoint_unreachable",
+                  "title": "被测模型服务不可访问",
+                  "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+                  "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9：[Errno 111] Connection refused"
+                }
+              ]
+            }
+          ],
+          "ui_text": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tMMMU-Pro\t存在阻塞\tc5f64f659877\t10:38:49 | 环境检查记录 | 查看环境检查详情 | ",
+          "checked_at": "2026-12-24T10:39:17.983962"
+        },
+        "harbor": {
+          "label": "Harbor · DeepSWE",
+          "dataset": "DeepSWE",
+          "compilation_id": "b1a50c6c-f43d-4a53-8a13-01493a62eee4",
+          "job_id": "d254ea4b-a54d-48ca-a64c-f10cad255a82",
+          "execution_ready": false,
+          "blocking_reasons": [
+            "no_supported_datasets"
+          ],
+          "blocking_details": [
+            {
+              "code": "model_endpoint_unreachable",
+              "title": "被测模型服务不可访问",
+              "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+              "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9/v1：[Errno 111] Connection refused"
+            }
+          ],
+          "dataset_checks": [
+            {
+              "dataset": "DeepSWE",
+              "blocking_reasons": [
+                "model_endpoint_unreachable"
+              ],
+              "blocking_details": [
+                {
+                  "code": "model_endpoint_unreachable",
+                  "title": "被测模型服务不可访问",
+                  "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+                  "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9/v1：[Errno 111] Connection refused"
+                }
+              ]
+            }
+          ],
+          "ui_text": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t存在阻塞\t80e08e366291\t10:39:26 | 环境检查记录 | 查看环境检查详情 | ",
+          "checked_at": "2026-12-24T10:39:51.768051"
+        },
+        "pier": {
+          "label": "Pier · DeepSWE",
+          "dataset": "DeepSWE",
+          "compilation_id": "e30e332e-abfe-40bb-ba97-aff589836d40",
+          "job_id": "a368332a-6492-408a-a6e1-8b790cf73540",
+          "execution_ready": false,
+          "blocking_reasons": [
+            "no_supported_datasets"
+          ],
+          "blocking_details": [
+            {
+              "code": "model_endpoint_unreachable",
+              "title": "被测模型服务不可访问",
+              "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+              "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9/v1：[Errno 111] Connection refused"
+            }
+          ],
+          "dataset_checks": [
+            {
+              "dataset": "DeepSWE",
+              "blocking_reasons": [
+                "model_endpoint_unreachable"
+              ],
+              "blocking_details": [
+                {
+                  "code": "model_endpoint_unreachable",
+                  "title": "被测模型服务不可访问",
+                  "action": "检查评测节点到模型服务的 DNS、网络、TLS 与代理配置，确认服务可用后重新预检。",
+                  "detail": "在评测执行环境中无法访问模型服务 http://127.0.0.1:9/v1：[Errno 111] Connection refused"
+                }
+              ]
+            }
+          ],
+          "ui_text": "3. 环境检查 | 重新检查 |  | 仅检查环境，不发起测评。 |  | 数据集执行节点 | SSH 主机\t执行节点（数据集）\t预检进度\t预检容器 ID\t更新时间 | server-b-pr11\tDeepSWE\t存在阻塞\t61d8d1a7a772\t10:41:02 | 环境检查记录 | 查看环境检查详情 | ",
+          "checked_at": "2026-12-24T10:41:29.530000"
+        }
+      }
+    },
+    "issue34": {
+      "gpqa": {
+        "dataset": "GPQA",
+        "compilation_id": "613b709f-e3d1-41e5-8e5e-b925ffc090ab",
+        "label": "DeepSeek-V4.1-Flash-1017 / GPQA_Diamond / auto.v2.47c34756e6afdbd6",
+        "manifest_ids": [
+          "89401b09-2dec-405f-acd7-76e62d8d5b54",
+          "e584a848-4106-412f-92af-20a5f3d95111"
+        ],
+        "manifests": [
+          {
+            "id": "89401b09-2dec-405f-acd7-76e62d8d5b54",
+            "scope": "full",
+            "sample_count": 2
+          },
+          {
+            "id": "e584a848-4106-412f-92af-20a5f3d95111",
+            "scope": "lite",
+            "sample_count": 1
+          }
+        ],
+        "contains_full": true,
+        "contains_lite": true
+      },
+      "mmmu": {
+        "dataset": "MMMU-Pro",
+        "compilation_id": "8c064b39-c547-4f53-a0ee-d916328113ee",
+        "label": "DeepSeek-V4.1-Flash-1017 / MMMU-Pro / auto.v2.47c34756e6afdbd6",
+        "manifest_ids": [
+          "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+          "e51b4084-3f7d-438e-999e-73cbecca9316"
+        ],
+        "manifests": [
+          {
+            "id": "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+            "scope": "full",
+            "sample_count": 2
+          },
+          {
+            "id": "e51b4084-3f7d-438e-999e-73cbecca9316",
+            "scope": "lite",
+            "sample_count": 1
+          }
+        ],
+        "contains_full": true,
+        "contains_lite": true
+      },
+      "harbor": {
+        "dataset": "DeepSWE",
+        "compilation_id": "5941fcaf-13ca-469d-938d-ce47914f2043",
+        "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.92a4ece0d24aaaa0",
+        "manifest_ids": [
+          "46d82a31-3f06-42c5-88ce-967098d013ad",
+          "47003721-985d-4574-8840-2acf0e8cebe8",
+          "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+        ],
+        "manifests": [
+          {
+            "id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "scope": "full",
+            "sample_count": 113
+          },
+          {
+            "id": "47003721-985d-4574-8840-2acf0e8cebe8",
+            "scope": "lite",
+            "sample_count": 5
+          },
+          {
+            "id": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13",
+            "scope": "lite",
+            "sample_count": 1
+          }
+        ],
+        "contains_full": true,
+        "contains_lite": true
+      },
+      "pier": {
+        "dataset": "DeepSWE",
+        "compilation_id": "0a0c44b1-7b95-4d4d-a610-6807c08669c9",
+        "label": "DeepSeek-V4.1-Flash-1017 / DeepSWE / auto.v2.42bf0f6090e092dc",
+        "manifest_ids": [
+          "46d82a31-3f06-42c5-88ce-967098d013ad",
+          "f0a87a78-c6fa-489b-b449-cd3ecde4ff13"
+        ],
+        "manifests": [
+          {
+            "id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "scope": "full",
+            "sample_count": 113
+          },
+          {
+            "id": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13",
+            "scope": "lite",
+            "sample_count": 1
+          }
+        ],
+        "contains_full": true,
+        "contains_lite": true
+      }
+    }
+  }
+}
