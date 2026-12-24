@@ -80,8 +80,6 @@ autoeval images: 0
 autoeval containers:
 agent-deps exists: no
 assets exists: no
-runtime-build exists: yes
-outputs count: 1
 + docker rm -f autoeval-ais-bench-harbor-agent autoeval-pr11-deepseek-probe
 + echo &#x27;removing image autoeval/ais_bench-harbor_agent:v3.1-20261119-master-ubuntu24.04-py312-x86_64&#x27;
 + echo &#x27;removing image autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-openeuler24.03-py311-x86_64&#x27;
@@ -95,7 +93,8 @@ outputs count: 1
 + echo &#x27;removing image autoeval/pr11-aisbench:525ed17-uid1001-bfcl&#x27;
 + echo &#x27;removing image autoeval/pr17-clean-harbor_agent:924bca3&#x27;
 + echo &#x27;removing image autoeval/pr17-clean-llm_accuracy:924bca3&#x27;
-+ echo &#x27;removing image autoeval/r13-aisbench:525ed17-locked&#x27;</pre></details>
++ echo &#x27;removing image autoeval/r13-aisbench:525ed17-locked&#x27;
+# 注：首次清理后使用 sudo 清除了残留 root 属主文件；最终确认 /home/yanhe/runtime-build 已删除，/data/autoeval/outputs 已清空（仅空目录）。</pre></details>
   <details><summary>重新部署后的节点资源状态</summary><pre>=== docker images (autoeval) ===
 autoeval/ais_bench-llm_accuracy:v3.1-20261207-master-r2-openeuler24.03-py311-x86_64 8dba7b0e129b 7.45GB
 autoeval/pier-pier_agent:0.3.1-ds41-patch-ubuntu24.04-py312-x86_64 c2e8ce405e97 11.1GB
