@@ -127,3 +127,37 @@ curl -sk --noproxy '*' \
 - `images/pr42-real-multi-subtask-filter.png`
 - `images/pr42-real-gpqa-history-summary.png`
 - `images/pr42-real-gpqa-history-detail.png`
+
+## 九、子任务粒度历史审核补充验证（`8aef1f3`）
+
+> 背景：历史有效历史的录入与读取已改为按子任务粒度（`evaluation_report.subtask_reviews`，键为 `dataset_key::repeat_index`），不再允许把多子任务报告作为一个整体大粒度任务一次性审核。
+
+### 9.1 自动化验证（提交 `8aef1f3`）
+
+- 后端：`uv run ruff check .` 通过；`uv run pytest -q` **343 passed, 55 skipped**。
+  - 新增回归：多子任务整体 revoke 返回 409；指定子任务 revoke/approve 只改变目标子任务；历史读取按子任务状态过滤（GPQA approved 参与、MMMU-Pro revoked 排除）；旧报告无子任务记录时回退报告级状态。
+- 前端：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 通过。
+- 浏览器：`AE_BROWSER_TEST=1` 运行 `backend/tests/browser_checks` **27 passed, 2 skipped**；新增子任务卡片“确认有效历史”点击与请求体 `{decision, dataset_key, repeat_index}` 断言。
+
+### 9.2 真实平台验证
+
+- 完成迁移 `0061_report_subtask_reviews` 并部署后端/前端到 `179.181.1.2:24443`。
+- 多子任务报告 `998454e7…`（report `ebb3f3af…`）无目标 revoke：返回 **409** `多子任务报告请按子任务审核（需要 dataset_key 和 repeat_index）`。
+- 指定 `MMMU-Pro` repeat 1 revoke：返回 200；对比接口子任务状态为 `GPQA-Diamond=pending`、`MMMU-Pro=revoked`、`DeepSWE=pending`，报告级聚合仍为 `pending`；验证后已还原测试数据。
+- 真实浏览器：报告头部显示“历史对比 · 按子任务审核（见 Badcase 分析）”；Badcase 页 3 张子任务卡片分别展示审核状态与“确认有效历史 / 排除历史对比”操作，点击 `MMMU-Pro` 卡片后子任务筛选联动为 `MMMU-Pro`。
+
+### 图 5：多子任务报告头部按子任务审核提示
+
+![报告头部按子任务审核](images/pr42-subtask-review-report-header.png)
+
+### 图 6：多子任务卡片逐项审核操作
+
+![子任务审核操作](images/pr42-subtask-review-actions.png)
+
+### 图 7：多子任务 Badcase 总览（含子任务审核状态与操作）
+
+![子任务审核总览](images/pr42-subtask-review-overview.png)
+
+### 图 8：点击子任务卡片筛选后明细
+
+![子任务筛选](images/pr42-subtask-review-filter.png)
