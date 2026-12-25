@@ -241,5 +241,30 @@
         "DeepSWE"
       ]
     }
+  },
+  "review_fix_27c6c6f": {
+    "commit": "27c6c6f",
+    "backend": "345 passed, 57 skipped",
+    "browser": "29 passed, 2 skipped",
+    "frontend": "typecheck / check:boundaries / build passed",
+    "real_api": {
+      "report_id": "ebb3f3af-289f-4430-a988-40180482988b",
+      "missing_repeat_index_status": 409,
+      "missing_dataset_key_status": 409,
+      "revoke_mmmu_repeat1_status": 200,
+      "subtask_statuses_after_revoke": {
+        "GPQA-Diamond": "pending",
+        "MMMU-Pro": "revoked",
+        "DeepSWE": "pending"
+      },
+      "aggregate_review_status_after_revoke": "pending",
+      "subtask_review_targets_count": 3,
+      "restored_after_test": true
+    },
+    "screenshots": [
+      "pr42-review-directory-history-eligibility.png",
+      "pr42-review-subtask-panel.png",
+      "pr42-review-badcase-pending-label.png"
+    ]
   }
 }

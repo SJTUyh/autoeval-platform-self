@@ -5,7 +5,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | PR | #42（`feat/badcase-history-compat` → `main`） |
-| 验证提交 | `3b62c04` feat(reporting): 兼容历史结果并增强多子任务 badcase 对比；`21f5b13` fix(reporting): 修复历史报告单 case 详情回退 |
+| 验证提交 | `3b62c04` 兼容历史结果并增强多子任务 badcase 对比；`21f5b13` 修复历史报告单 case 详情回退；`8aef1f3` 历史审核改为按子任务粒度；`27c6c6f` 修复 PR 检视意见 |
 | 验证日期 | 2026-12-25 |
 | 真实平台 | https://179.181.1.2:24443/（已部署本次提交，仅只读使用既有历史结果） |
 | 本地报告 | `reports/pr42-badcase-compat-20261225/`（含 evidence.json 与本报告截图） |
@@ -127,6 +127,9 @@ curl -sk --noproxy '*' \
 - `images/pr42-real-multi-subtask-filter.png`
 - `images/pr42-real-gpqa-history-summary.png`
 - `images/pr42-real-gpqa-history-detail.png`
+- `images/pr42-review-directory-history-eligibility.png`
+- `images/pr42-review-subtask-panel.png`
+- `images/pr42-review-badcase-pending-label.png`
 
 ## 九、子任务粒度历史审核补充验证（`8aef1f3`）
 
@@ -161,3 +164,51 @@ curl -sk --noproxy '*' \
 ### 图 8：点击子任务卡片筛选后明细
 
 ![子任务筛选](images/pr42-subtask-review-filter.png)
+
+## 十、PR 检视意见处理与补充验证（`27c6c6f`）
+
+> 处理范围：PR #42 新增 5 条行内检视意见与 1 条汇总检视意见。逐条评估后均为有效正确性/可用性问题，未偏离既有设计意图，也不需要引入破坏当前兼容性的新约束，全部按正常问题修复；无需征询或拒绝的检视意见。
+
+### 10.1 检视意见与处理结果
+
+| 检视意见 | 问题 | 处理 |
+| --- | --- | --- |
+| `r5053446025`（`badcases.py`） | 历史匹配未比较历史子任务 `repeat_index` 与当前子任务序号，缓存键未包含重复序号 | 历史匹配同时比较 `repeat_index`，缓存键改为 `(dataset_key, config_signature, repeat_index)`；回归覆盖历史 repeat1 revoked / repeat2 pending 时当前 repeat1 不命中、repeat2 命中 |
+| `r5053446031`（`BadcaseComparison.tsx`） | 独立页单子任务顶部审核后只更新 `report.review_status`，下方配置区 `item.review` 未同步 | 审核成功后按响应 `subtask.dataset_key/repeat_index` 同步匹配子任务；嵌入报告详情时通过 props 同步报告级与子任务级状态 |
+| `r5053446034`（`ReportView.tsx`） | 多子任务只能在 Badcase 页审核，归档不可读时无法撤销；目录没有撤销入口 | 报告详情基于 `subtask_review_targets`（来自摘要/快照，不依赖归档）提供逐子任务审核面板；撤销/排除不依赖归档，确认有效历史仍校验证据 |
+| `r5053446036`（`RealReports.tsx`） | pending 徽标对 partial 报告也写“参与历史”，与历史查询 `validity=complete` 冲突 | pending 仅显示“待审核”，另按真实/完整/证据条件显示“完整真实报告 · 符合历史参与条件”或“当前不满足历史参与条件”；多子任务仍显示“按子任务审核” |
+| `r5053747031`（`reports.py`） | 按 `repeat_index` 过滤后覆盖目标集合，导致只保存/聚合部分目标，旧报告多 repeat 报告级 approved 时局部撤销影响其他子任务 | 多子任务必须同时传 `dataset_key` 与 `repeat_index`，否则 409 且不写入；始终用完整目标集合保存和聚合状态，兄弟子任务不因局部撤销丢失原状态 |
+| 汇总 `6505880630` | 补多子任务缺定位字段拒绝与局部撤销不影响兄弟子任务的回归 | 新增 `test_history_matches_same_repeat_index_and_separates_cache`、`test_review_rejects_partial_multi_target_and_preserves_sibling_status` 等回归，并更新重复证据测试为新匹配语义 |
+
+### 10.2 自动化验证（提交 `27c6c6f`）
+
+- 后端：`uv run ruff check .` 通过；`uv run pytest -q` **345 passed, 57 skipped**。
+- 前端：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 全部通过。
+- 浏览器：`AE_BROWSER_TEST=1` 运行 `backend/tests/browser_checks` **29 passed, 2 skipped**（2 个跳过项仍为需要显式 opt-in 的 fixture 提交与 live 只读检查）。
+  - 新增 `test_badcase_review_flows.py`：单子任务确认有效历史后头部与 Badcase 配置区同步为“已审核有效历史”；多子任务归档不可读时详情仍展示逐子任务审核面板，撤销请求体包含 `dataset_key/repeat_index`，恢复参与历史因无证据禁用且兄弟子任务保持已审核。
+
+### 10.3 真实平台验证
+
+- 部署 `27c6c6f` 后端与前端到 `179.181.1.2:24443`（迁移保持 `0061_report_subtask_reviews`，无需新增迁移）。
+- 多子任务报告 `998454e7…`（report `ebb3f3af…`）审核 API：
+  - 仅传 `dataset_key=MMMU-Pro` 缺 `repeat_index`：返回 **409** `多子任务报告请按子任务审核（需要 dataset_key 和 repeat_index）`，未写入；
+  - 仅传 `repeat_index=1` 缺 `dataset_key`：返回 **409**，未写入；
+  - 同时传 `dataset_key=MMMU-Pro, repeat_index=1, decision=revoke`：返回 200，`subtask_reviews` 仅 `MMMU-Pro=revoked`，`GPQA-Diamond`、`DeepSWE` 仍为 `pending`，报告级聚合保持 `pending`；
+  - `GET /reports/{id}` 返回 `subtask_review_targets` 含 3 个子任务及有效状态（`source=subtask`），不依赖归档逐 case 读取；
+  - 验证后已通过数据库还原该报告 `subtask_reviews='{}'`、`review_status='pending'` 与审核时间字段。
+- 真实浏览器：
+  - 报告详情头部“历史对比 · 按子任务审核”面板逐个列出 `GPQA-Diamond / MMMU-Pro / DeepSWE` 的待审核状态与操作；该报告 `partial`，确认有效历史按规则禁用，排除历史对比可用；
+  - 报告目录中完整 pending 报告显示“待审核 / 完整真实报告 · 符合历史参与条件”，partial 报告显示“待审核 / 当前不满足历史参与条件”，多子任务报告显示“按子任务审核”；
+  - 单子任务 GPQA Badcase 页顶部显示“历史对比 · 待审核”，摘要卡显示“已审核 0 · 待审核 4”，与配置区状态一致。
+
+### 图 9：报告目录区分 pending 与历史参与条件
+
+![报告目录历史参与条件](images/pr42-review-directory-history-eligibility.png)
+
+### 图 10：多子任务报告详情逐子任务审核面板（不依赖归档可读）
+
+![多子任务审核面板](images/pr42-review-subtask-panel.png)
+
+### 图 11：单子任务 GPQA Badcase 页 pending 状态与配置区一致
+
+![GPQA pending 状态](images/pr42-review-badcase-pending-label.png)
