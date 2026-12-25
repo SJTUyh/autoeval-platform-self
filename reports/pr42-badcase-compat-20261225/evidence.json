@@ -266,5 +266,28 @@
       "pr42-review-subtask-panel.png",
       "pr42-review-badcase-pending-label.png"
     ]
+  },
+  "merge_upstream_main_1921d57": {
+    "upstream_commit": "6d2573f",
+    "conflict_file": "backend/src/autoeval/reporting/reports.py",
+    "resolution": "保留 use_cache=False 实时校验并继续使用 report_body 校验子任务目标",
+    "backend": "358 passed, 57 skipped",
+    "browser": "29 passed, 2 skipped",
+    "frontend": "typecheck / check:boundaries / build passed",
+    "ci": "Backend (Ruff and pytest) success; Frontend (boundaries and build) success",
+    "mergeable": true,
+    "real_api": {
+      "report_id": "ebb3f3af-289f-4430-a988-40180482988b",
+      "missing_repeat_index_status": 409,
+      "missing_dataset_key_status": 409,
+      "revoke_mmmu_repeat1_status": 200,
+      "subtask_statuses_after_revoke": {
+        "GPQA-Diamond": "pending",
+        "MMMU-Pro": "revoked",
+        "DeepSWE": "pending"
+      },
+      "restored_all_pending": true,
+      "badcase_comparison_status": 200
+    }
   }
 }

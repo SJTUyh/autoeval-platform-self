@@ -5,17 +5,18 @@
 | 项目 | 内容 |
 | --- | --- |
 | PR | #42（`feat/badcase-history-compat` → `main`） |
-| 验证提交 | `3b62c04` 兼容历史结果并增强多子任务 badcase 对比；`21f5b13` 修复历史报告单 case 详情回退；`8aef1f3` 历史审核改为按子任务粒度；`27c6c6f` 修复 PR 检视意见 |
+| 验证提交 | `3b62c04` 兼容历史结果并增强多子任务 badcase 对比；`21f5b13` 修复历史报告单 case 详情回退；`8aef1f3` 历史审核改为按子任务粒度；`27c6c6f` 修复 PR 检视意见；`1921d57` 合并上游 main 并解决冲突 |
 | 验证日期 | 2026-12-25 |
 | 真实平台 | https://179.181.1.2:24443/（已部署本次提交，仅只读使用既有历史结果） |
 | 本地报告 | `reports/pr42-badcase-compat-20261225/`（含 evidence.json 与本报告截图） |
 
 ## 一、验证结论
 
-- **后端**：`uv run ruff check .` 通过；最新提交 `27c6c6f` 全量 `uv run pytest -q` **345 passed, 57 skipped**（基础提交 `3b62c04` 为 341 passed, 55 skipped）。覆盖历史多子任务拆分、旧快照配置匹配、pending 历史参与、多子任务摘要/重复元数据、历史单 case 回退、待审核排除、多子任务导出目录与 manifest，以及本轮检视修复的同重复序号匹配、多目标缺定位字段拒绝与兄弟子任务状态保持。
+- **后端**：`uv run ruff check .` 通过；最新合并提交 `1921d57` 全量 `uv run pytest -q` **358 passed, 57 skipped**（`27c6c6f` 为 345 passed, 57 skipped；基础提交 `3b62c04` 为 341 passed, 55 skipped）。覆盖历史多子任务拆分、旧快照配置匹配、pending 历史参与、多子任务摘要/重复元数据、历史单 case 回退、待审核排除、多子任务导出目录与 manifest，以及本轮检视修复的同重复序号匹配、多目标缺定位字段拒绝与兄弟子任务状态保持；合并上游 main 后同时包含 PR #41 的报告校验性能与实时校验回归。
 - **前端**：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 全部通过；前端版本更新为 `1.2.2`。
 - **浏览器回归**：`AE_BROWSER_TEST=1` 执行 `backend/tests/browser_checks` 最新 **29 passed, 2 skipped**（基础提交为 27 passed, 2 skipped）；覆盖多子任务对比卡片、点击筛选、历史回答 diff、待审核历史标识、单子任务审核后头部与配置区同步、多子任务归档不可读时逐子任务撤销入口。
 - **PR 检视意见**：5 条行内检视意见与 1 条汇总意见均为有效正确性/可用性问题，未偏离设计意图且未引入破坏兼容性的新约束，已全部修复并完成回归（详见第十章）。
+- **PR 冲突处理**：已合并上游 main（含 PR #41），唯一冲突在 `reports.py` 的审核实时校验调用，已保留上游 `use_cache=False` 实时校验并继续使用返回的报告体校验子任务目标，无功能回退（详见第十一章）。
 - **真实平台历史兼容**：部署后 GPQA / MMMU-Pro / Harbor DeepSWE / Pier DeepSWE 四个数据集报告分别有效利用 **4 / 3 / 2 / 4** 份历史结果（历史报告均为 `pending`，`revoked` 不参与），每个样本历史覆盖均为 100%。
 - **真实平台多子任务**：历史多子任务报告 `998454e7…`（report `ebb3f3af…`）正确拆分为 **GPQA-Diamond / MMMU-Pro / DeepSWE** 3 个子任务，真实浏览器 Badcase 页展示子任务对比卡片、分布条与筛选联动。
 - **真实平台详情与导出**：历史 GPQA `badcase-case` 返回 200（包含 4 份 pending 历史推理内容）；`badcase-export` 返回包含 36 个文件的有效 ZIP；多子任务报告导出生成 27 个文件、3 个不冲突的 case 目录与 3 条 `manifest.subtasks`。
@@ -213,3 +214,25 @@ curl -sk --noproxy '*' \
 ### 图 11：单子任务 GPQA Badcase 页 pending 状态与配置区一致
 
 ![GPQA pending 状态](images/pr42-review-badcase-pending-label.png)
+
+## 十一、合并上游 main 与冲突解决验证（`1921d57`）
+
+### 11.1 冲突与解决方式
+
+- 上游 main 合入 PR #41（`6d2573f`，报告校验与读取性能优化）后，本 PR 与 main 在 `backend/src/autoeval/reporting/reports.py` 的审核接口产生 1 处内容冲突。
+- 上游改动将 `verified_report_body(...)` 调用改为 `use_cache=False` 并忽略返回报告体；本 PR 需要返回的报告体继续校验按子任务目标。
+- 解决结果：保留上游实时校验语义并接收报告体：
+  `status, report_body = await verified_report_body(request.app.state.settings, row, run, snapshot, use_cache=False)`。
+  既满足上游“审核路径不使用缓存、实时读取归档”的要求，也保留本 PR 多子任务目标校验、缺定位字段 409 与完整目标集合聚合逻辑；未引入新的兼容性约束。
+
+### 11.2 合并后重新验证
+
+- 后端：`uv run ruff check .` 通过；`uv run pytest -q` **358 passed, 57 skipped**（包含上游 PR #41 新增回归与 PR #42 全部回归）。
+- 前端：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 全部通过。
+- 浏览器回归：`AE_BROWSER_TEST=1` 运行 `backend/tests/browser_checks` **29 passed, 2 skipped**（首次冷启动 Vite 时 `test_accuracy_to_review` 出现 15s `page.goto` 超时，单独重跑通过，随后完整套件再次全部通过；非代码失败）。
+- CI：提交 `1921d57` 的 `Backend (Ruff and pytest)` 与 `Frontend (boundaries and build)` 均成功；PR mergeable 状态为可合并（无冲突）。
+- 真实平台：已部署 `1921d57` 后端与前端到 `179.181.1.2:24443` 并重新验证：
+  - 多子任务报告 `ebb3f3af…` 缺 `dataset_key` 或 `repeat_index` 审核返回 409；
+  - 传 `MMMU-Pro` + repeat 1 revoke 返回 200，仅 `MMMU-Pro=revoked`、`GPQA-Diamond/DeepSWE=pending`，报告级聚合 `pending`；
+  - `GET /reports/{id}` 返回 3 个 `subtask_review_targets`；
+  - `badcase-comparison` 对 GPQA 单子任务与多子任务报告均返回 200，恢复测试数据后三个子任务审核状态均为 `pending`。
