@@ -12,9 +12,10 @@
 
 ## 一、验证结论
 
-- **后端**：`uv run ruff check .` 通过；`uv run pytest -q` **341 passed, 55 skipped**。新增 `backend/tests/reporting/test_badcase_compatibility.py` 覆盖历史多子任务拆分、旧快照配置匹配、pending 历史参与、多子任务摘要/重复元数据、历史单 case 回退、待审核排除、多子任务导出目录与 manifest。
+- **后端**：`uv run ruff check .` 通过；最新提交 `27c6c6f` 全量 `uv run pytest -q` **345 passed, 57 skipped**（基础提交 `3b62c04` 为 341 passed, 55 skipped）。覆盖历史多子任务拆分、旧快照配置匹配、pending 历史参与、多子任务摘要/重复元数据、历史单 case 回退、待审核排除、多子任务导出目录与 manifest，以及本轮检视修复的同重复序号匹配、多目标缺定位字段拒绝与兄弟子任务状态保持。
 - **前端**：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 全部通过；前端版本更新为 `1.2.2`。
-- **浏览器回归**：`AE_BROWSER_TEST=1` 执行 `backend/tests/browser_checks` **27 passed, 2 skipped**；新增 `test_badcase_subtasks.py` 验证多子任务对比卡片、点击筛选、历史回答 diff 与待审核历史标识。
+- **浏览器回归**：`AE_BROWSER_TEST=1` 执行 `backend/tests/browser_checks` 最新 **29 passed, 2 skipped**（基础提交为 27 passed, 2 skipped）；覆盖多子任务对比卡片、点击筛选、历史回答 diff、待审核历史标识、单子任务审核后头部与配置区同步、多子任务归档不可读时逐子任务撤销入口。
+- **PR 检视意见**：5 条行内检视意见与 1 条汇总意见均为有效正确性/可用性问题，未偏离设计意图且未引入破坏兼容性的新约束，已全部修复并完成回归（详见第十章）。
 - **真实平台历史兼容**：部署后 GPQA / MMMU-Pro / Harbor DeepSWE / Pier DeepSWE 四个数据集报告分别有效利用 **4 / 3 / 2 / 4** 份历史结果（历史报告均为 `pending`，`revoked` 不参与），每个样本历史覆盖均为 100%。
 - **真实平台多子任务**：历史多子任务报告 `998454e7…`（report `ebb3f3af…`）正确拆分为 **GPQA-Diamond / MMMU-Pro / DeepSWE** 3 个子任务，真实浏览器 Badcase 页展示子任务对比卡片、分布条与筛选联动。
 - **真实平台详情与导出**：历史 GPQA `badcase-case` 返回 200（包含 4 份 pending 历史推理内容）；`badcase-export` 返回包含 36 个文件的有效 ZIP；多子任务报告导出生成 27 个文件、3 个不冲突的 case 目录与 3 条 `manifest.subtasks`。
@@ -25,7 +26,7 @@
 2. **多子任务可视化比较**：按子任务返回 `report_summary`、`history_coverage`、重复元数据与历史审核统计；前端提供子任务对比卡片（准确率/有效性/样本数/历史报告与待审核数/历史覆盖率/可疑度分布条）并支持点击筛选。
 3. **导出与详情兼容**：多子任务 case 目录带子任务前缀避免重名；`manifest.json` 增加 `subtasks`、`history_policy`；历史条目带 `review_status`；修复历史单 case 详情/导出回退 `KeyError: sample_id`。
 
-## 三、自动化验证
+## 三、自动化验证（基础提交 `3b62c04` / `21f5b13`）
 
 | 层级 | 命令 | 结果 |
 | --- | --- | --- |
