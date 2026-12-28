@@ -289,5 +289,18 @@
       "restored_all_pending": true,
       "badcase_comparison_status": 200
     }
+  },
+  "review_fix_63a09b0": {
+    "commit": "63a09b0",
+    "backend": "360 passed, 58 skipped",
+    "browser": "30 passed, 2 skipped",
+    "frontend": "typecheck / check:boundaries / build passed",
+    "new_regressions": [
+      "test_legacy_multi_subtask_repeat_index_without_repeat_count_matches_summary",
+      "test_legacy_task_context_only_copies_task_and_reuses_dataset_key",
+      "test_embedded_subtask_card_review_syncs_report_header"
+    ],
+    "platform_a": "connect timeout on SSH 22 and HTTPS 24443; latest commit not deployed",
+    "ci": "Backend (Ruff and pytest) success; Frontend (boundaries and build) success"
   }
 }
