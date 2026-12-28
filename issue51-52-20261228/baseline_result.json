@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-28T10:15:09+08:00",
+  "environment": {
+    "server": "179.181.1.2",
+    "database": "PostgreSQL temporary database autoeval_verify_51_52 (migrated to 0055_target_versions, dropped after verification)",
+    "storage": "real S3/MinIO bucket autoeval-pr11-6a9586b"
+  },
+  "results": {
+    "issue_51": {
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Unified result exceeds 16 MB"
+    },
+    "issue_52": {
+      "status": "failed",
+      "error_type": "ValueError",
+      "error": "Credential found in native evidence"
+    }
+  }
+}

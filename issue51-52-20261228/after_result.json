@@ -1,0 +1,34 @@
+{
+  "captured_at": "2026-12-28T10:24:00+08:00",
+  "environment": {
+    "server": "179.181.1.2",
+    "database": "PostgreSQL temporary database autoeval_verify_51_52 (migrated to 0055_target_versions, dropped after verification)",
+    "storage": "real S3/MinIO bucket autoeval-pr11-6a9586b"
+  },
+  "results": {
+    "issue_51": {
+      "status": "passed",
+      "constants": {
+        "MAX_UNIFIED_OUTPUT_BYTES": 67108864,
+        "MAX_MANIFEST_BYTES": 67108864
+      },
+      "read_raw_output_bytes": 17825792,
+      "parse_output_bytes": 17825970,
+      "combined_report_bytes": 17825990,
+      "combined_object_key": "reports/28d63488-edf0-4011-a2fe-3715992ebf78/datasets/d21b777372801d96c1bbb8e59993d64116069bed9be708a5137f716079da3eca.json",
+      "validity": "complete",
+      "accuracy": 100.0,
+      "expected_samples": 1
+    },
+    "issue_52": {
+      "status": "passed",
+      "short_secret": "abcd",
+      "short_secret_archive_succeeded": true,
+      "short_secret_metadata_preserved": true,
+      "long_secret_content_blocked": true,
+      "run_id": "ea784d54-85cb-44d5-9ee9-a61af70c1d84",
+      "child_id": "fc94cea2-d850-4dbf-aaf0-f89651dca121",
+      "object_key": "job-outputs/ea784d54-85cb-44d5-9ee9-a61af70c1d84/fc94cea2-d850-4dbf-aaf0-f89651dca121/46512be1d7f40fb6d69c8e53ddeebdb6462b981c70ae0a34fa9629517bb25040.json"
+    }
+  }
+}

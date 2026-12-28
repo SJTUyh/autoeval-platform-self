@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-28T10:26:00+08:00",
+  "services": [
+    "autoeval-taskplan-api-1",
+    "autoeval-taskplan-planning-1",
+    "autoeval-taskplan-planning-execution-1",
+    "autoeval-taskplan-result-1",
+    "autoeval-taskplan-workflow-1",
+    "autoeval-taskplan-dispatcher-1",
+    "autoeval-taskplan-reconciler-1",
+    "autoeval-taskplan-io-1",
+    "autoeval-taskplan-probe-1"
+  ],
+  "health": {
+    "live": {"status": "alive"},
+    "ready": {
+      "checks": {
+        "database": "ready",
+        "temporal": "ready",
+        "storage": "ready"
+      }
+    }
+  },
+  "containers": {
+    "autoeval-taskplan-api-1": "Up",
+    "autoeval-taskplan-planning-1": "Up",
+    "autoeval-taskplan-planning-execution-1": "Up",
+    "autoeval-taskplan-result-1": "Up",
+    "autoeval-taskplan-workflow-1": "Up",
+    "autoeval-taskplan-dispatcher-1": "Up",
+    "autoeval-taskplan-reconciler-1": "Up",
+    "autoeval-taskplan-io-1": "Up",
+    "autoeval-taskplan-probe-1": "Up",
+    "autoeval-taskplan-gateway-1": "Up 20 hours",
+    "autoeval-taskplan-postgres-1": "Up 5 days"
+  }
+}
