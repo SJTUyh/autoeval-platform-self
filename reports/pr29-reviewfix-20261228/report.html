@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Planner PR #29 检视意见处理与验证报告</title>
+<style>
+:root{--ink:#172033;--muted:#5b677b;--line:#dfe6f0;--bg:#f5f7fb;--card:#fff;--ok:#0b7a53;--warn:#8a4b00;--brand:#3346d3;}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1220px;margin:0 auto;padding:32px 24px 60px}
+header.hero{background:linear-gradient(135deg,#2d235e,#5a3aa6);color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:22px;box-shadow:0 10px 30px rgba(47,35,94,.16)}
+header.hero h1{margin:0 0 8px;font-size:28px} header.hero p{margin:5px 0;color:#ece7ff}
+.badge{display:inline-block;border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px;background:#c9f3df;color:#075f41}
+.hero .badge{margin-top:10px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .label{color:var(--muted);font-size:12px} .stat .value{font-size:19px;font-weight:800;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 1px 3px rgba(20,30,60,.04)}
+h2{font-size:21px;margin:0 0 12px} h3{font-size:16px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px} th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa;color:#334155;width:190px} code{background:#f1f4fa;border-radius:4px;padding:1px 5px;font-size:13px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+.ok{color:var(--ok);font-weight:700} .warn{color:var(--warn);font-weight:700} .muted{color:var(--muted)}
+.note{border-left:4px solid #d48b00;background:#fff5e6;padding:10px 14px;border-radius:8px;margin:12px 0}
+.good{border-left:4px solid #0b7a53;background:#e8f7f0;padding:10px 14px;border-radius:8px;margin:12px 0}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:12px} .shots.three{grid-template-columns:repeat(3,1fr)}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden} .shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.shot figcaption{padding:10px 12px;font-size:13px;color:#334155} .shot .path{color:#8a94a6;font-size:12px}
+details{margin:12px 0} summary{cursor:pointer;color:var(--brand);font-weight:600}
+.flow-no{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#ede9fe;color:#4c1d95;font-weight:800;margin-right:8px;font-size:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ul{margin:8px 0;padding-left:22px} @media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.shots,.shots.three{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="hero">
+  <h1>Task Planner PR #29 检视意见处理与验证报告</h1>
+  <p>平台入口：https://179.181.1.2:24443/ · 服务器 A 运行服务 · 服务器 B 评测机 · 模型服务 deepseek-flash</p>
+  <p>分支：feat/autoeval-task-planner @ 2d15d54（已合并 AISBench/autoeval-platform main 6d2573f） · 验证时间：2026-12-28T12:05:45.285335 ～ 2026-12-28T12:09:38.866930</p>
+  <span class="badge">5 个端到端场景全部通过</span><span class="badge">真实预检 + 真实模型探测 + 浏览器截图</span>
+</header>
+<div class="grid">
+  <div class="stat"><div class="label">验证场景</div><div class="value ok">5 / 5</div></div>
+  <div class="stat"><div class="label">截图证据</div><div class="value">17 张</div></div>
+  <div class="stat"><div class="label">自动应用最优方案</div><div class="value ok">2 次</div></div>
+  <div class="stat"><div class="label">自动探测成功 / 失败</div><div class="value">1 / 1</div></div>
+  <div class="stat"><div class="label">自动提交测评</div><div class="value ok">0 次</div></div>
+  <div class="stat"><div class="label">后端回归</div><div class="value ok">562 passed</div></div>
+</div>
+
+<section class="card">
+  <h2>一、本轮 PR 检视意见处理</h2>
+  <table>
+    <tr><th>检视意见</th><th>处理结果</th></tr>
+    <tr><td>importer.py:461 统一结果空 cases 仍写入 run/dataset/alias；importer.py:382 Harbor 空 trial 写入空数据集（P2）</td><td><span class="ok">已修复 2d15d54</span>：在 import_source 写库前统一剔除空数据集，全空时抛出明确 LibraryError（附带跳过/缺失告警）；补充统一结果空/全非法、Harbor 全缺失/损坏与混合数据集回归，断言不留下空 run/dataset/alias 且不覆盖已有别名。</td></tr>
+    <tr><td>importer.py:445 统一结果分支直接 int()/float()，非法 token/attempt/duration 中断导入或计入异常总量</td><td><span class="ok">已修复 2d15d54</span>：复用 `_parse_token_value` 校验 input/output token（缺失按 0，存在但非法计入 skipped），新增 `_parse_attempt`（缺失按 1，非正整数计入 skipped）与 `_parse_duration`（非法/负数按缺失并单次告警）；补充两条有效夹一条非法（N/A、-1、attempt=0/N/A）与非法耗时回归。</td></tr>
+    <tr><td>artifacts.py:84 matching_preflight_jobs 先 limit(20) 再按身份过滤，可能漏掉进行中预检（P3）</td><td><span class="ok">已修复 2d15d54</span>：将 resource_id/resource_kind/target_id 下推到 SQL 条件并移除先截断 20 条的限制，仍由 `preflight_matches` 做完整 selection_identity 比较；新增 PostgreSQL 回归：同节点同目标 25 条更新其它选择预检存在时仍匹配到较早的进行中作业。</td></tr>
+    <tr><td>TaskPlanning.tsx:758 自动寻优等待期间手动调整被静默覆盖且不标记（P3）</td><td><span class="ok">已修复 2d15d54</span>：记录手动编辑版本号，方案返回时若期间发生手动调整则保留当前顺序/作业并行/样本并发，标记「已手动调整」并提示「自动寻优完成前已手动调整参数，已保留当前设置」；新增浏览器回归断言样本并发保持 7、作业并行保持 2。</td></tr>
+    <tr><td>小项：uv.lock revision 5→3；PR head 落后 main 需同步并复跑回归</td><td><span class="ok">已处理 2d15d54</span>：恢复 uv.lock revision 为上游 main 的 5（`uv lock --check` 通过）；合并上游 main 6d2573f（含 PR #36/#38/#41；main 最新迁移仍为 0060，0061 属未合入的 PR #42 分支）无冲突，复跑回归全部通过。</td></tr>
+  </table>
+  <div class="note"><strong>环境说明：</strong>服务器 B 原长期锚定容器在 12/27 被清理，本轮按 evaluation-bootstrap 规范重新创建 autoeval-taskplan-planning-anchor（8b1c19c352ac...，镜像 sha256:c2e8ce405e97...），并把服务器 A planning-containers.json 的 container_id 更新为新容器 ID（保留既有 GPQA/MMMU executors 配置与只读挂载）；本轮 7 个规划/探测作业均在该锚定容器内执行。服务器 A 数据库当前 revision 0061_asset_scope_targets（来自其它部署分支），PR 分支基于 main 6d2573f 最新迁移为 0060，本轮无新增迁移故未执行 alembic。gateway 增加当前 VPN 出口 IP 1.2.3.224 放行并备份原配置。GPQA/MMMU smoke 资产预检沿用既有环境配置，端到端仍用可预检通过的 DeepSWE pier 资产覆盖 5 个场景。</div>
+  <table>
+    <tr><th>部署分支</th><td>feat/autoeval-task-planner @ 2d15d54（已合并 AISBench/autoeval-platform main 6d2573f；含 PR #29 本轮 5 条检视修复）</td></tr>
+    <tr><th>后端核对</th><td>容器内 /pr11/src/autoeval_planner 导入成功；规划回归与全量 pytest 通过；PR checks（Backend Ruff+pytest，含新 PostgreSQL 用例）success；健康检查 database/temporal/storage ready</td></tr>
+    <tr><th>前端构建</th><td>index-BIm9q7EX.js / index-C6XklXJP.css（与 PR 分支构建一致）</td></tr>
+    <tr><th>归一化开关</th><td>AE_PLANNING_NORMALIZED_SPECS 默认 false（浏览器验证走原始解析路径；归一化双路径由后端等价测试覆盖）</td></tr>
+    <tr><th>评测机资源</th><td>179.214.5.2 (评测机 SSH 资源 381f33f2-098d-48ee-beb5-b65b4410af13)</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2><span class="flow-no">1</span>已有吞吐曲线 + 重复执行自动寻优</h2><span class="badge ok">通过</span></div>
+  <p class="muted">选择模型服务 ca5a43e7，启用 DeepSWE（全量 113 样本）测评次数 3，选择已有吞吐曲线 <code>f8bafb81-22ba-47d9-938d-d90d5a0d1491</code>，点击「环境检查」。</p>
+  <div class="shots">
+    <figure class="shot"><a href="images/01-flow1-config-deepswe3.png" target="_blank"><img src="images/01-flow1-config-deepswe3.png" alt="图 1：DeepSWE 全量 113 样本×3 + 已有吞吐曲线"></a><figcaption>图 1：DeepSWE 全量 113 样本×3 + 已有吞吐曲线<br><span class="path">images/01-flow1-config-deepswe3.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/02-flow1-running.png" target="_blank"><img src="images/02-flow1-running.png" alt="图 2：环境检查与自动寻优运行中"></a><figcaption>图 2：环境检查与自动寻优运行中<br><span class="path">images/02-flow1-running.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/03-flow1-auto-applied.png" target="_blank"><img src="images/03-flow1-auto-applied.png" alt="图 3：自动应用最优 task plan（3 个作业、并行 3、样本并发 14）"></a><figcaption>图 3：自动应用最优 task plan（3 个作业、并行 3、样本并发 14）<br><span class="path">images/03-flow1-auto-applied.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/04-flow1-auto-applied-summary.png" target="_blank"><img src="images/04-flow1-auto-applied-summary.png" alt="图 4：任务摘要与自动方案详情"></a><figcaption>图 4：任务摘要与自动方案详情<br><span class="path">images/04-flow1-auto-applied-summary.png</span></figcaption></figure>
+  </div>
+  <table>
+    <tr><th>页面耗时</th><td>28.5 秒</td></tr>
+    <tr><th>环境检查</th><td><span class="ok">1 次请求，预检通过</span></td></tr>
+    <tr><th>自动寻优</th><td><span class="ok">1 次计划请求，页面显示「最优 task plan 已自动应用」</span></td></tr>
+    <tr><th>作业与并行</th><td>3 个作业；作业并行 3；DeepSWE 样本并发 14</td></tr>
+    <tr><th>重复任务行</th><td><span class="ok">DeepSWE 第 1–3 次全部显示</span></td></tr>
+    <tr><th>探测 / 自动提交测评</th><td>探测请求 0 次；测评提交 0 次</td></tr>
+    <tr><th>后端作业</th><td>预检 <code>6381a998-b76e-4a34-bd52-40315d0667db</code> completed；计划 <code>6ad7be73-c6dc-4aee-be9f-fc1acbca9a1f</code> completed（并行 3，样本并发 {&#x27;DeepSWE&#x27;: 14, &#x27;repeat_1_1&#x27;: 14, &#x27;repeat_1_2&#x27;: 14, &#x27;repeat_1_3&#x27;: 14}）</td></tr>
+    <tr><th>页面告警</th><td><span class="ok">无</span></td></tr>
+  </table>
+  <div class="good">校验结果：请求体包含 <code>repeat_count=3</code>、<code>recommend=true</code>、曲线 ID 正确；3 个展开作业全部生成，环境检查与规划均真实完成。</div>
+  <details><summary>查看流程 1 规划请求体</summary><pre>{
+  &quot;target_id&quot;: &quot;ca5a43e7-945f-4d59-99fa-4d5c1342dd61&quot;,
+  &quot;resource_id&quot;: &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;,
+  &quot;resource_kind&quot;: &quot;customer_ssh&quot;,
+  &quot;resource_ids&quot;: [
+    &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;
+  ],
+  &quot;throughput_profile_id&quot;: &quot;f8bafb81-22ba-47d9-938d-d90d5a0d1491&quot;,
+  &quot;dataset_concurrency&quot;: 2,
+  &quot;recommend&quot;: true,
+  &quot;tasks&quot;: [
+    {
+      &quot;repeat_count&quot;: 3,
+      &quot;task_id&quot;: &quot;DeepSWE&quot;,
+      &quot;dataset&quot;: &quot;DeepSWE&quot;,
+      &quot;concurrency&quot;: null,
+      &quot;compilation_id&quot;: &quot;67ea1baf-b8fd-4053-a17e-617dcd37979e&quot;,
+      &quot;manifest_id&quot;: &quot;46d82a31-3f06-42c5-88ce-967098d013ad&quot;,
+      &quot;online_badcase&quot;: false
+    }
+  ]
+}</pre></details>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2><span class="flow-no">2</span>修改测评次数复用预检并自动重算 + 手动调整保护</h2><span class="badge ok">通过</span></div>
+  <p class="muted">在流程 1 基础上将 DeepSWE 测评次数从 3 改为 1，验证复用预检自动重算并应用 1 个作业；随后手动修改 DeepSWE 样本并发为 4，验证不覆盖并标记「已手动调整」。</p>
+  <div class="shots three">
+    <figure class="shot"><a href="images/05-flow2-repeat1-recomputed.png" target="_blank"><img src="images/05-flow2-repeat1-recomputed.png" alt="图 5：测评次数 3→1 后复用预检自动重算（1 个作业）"></a><figcaption>图 5：测评次数 3→1 后复用预检自动重算（1 个作业）<br><span class="path">images/05-flow2-repeat1-recomputed.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/06-flow2-recomputed-summary.png" target="_blank"><img src="images/06-flow2-recomputed-summary.png" alt="图 6：重算后的任务摘要与自动方案"></a><figcaption>图 6：重算后的任务摘要与自动方案<br><span class="path">images/06-flow2-recomputed-summary.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/07-flow2-manual-adjust.png" target="_blank"><img src="images/07-flow2-manual-adjust.png" alt="图 7：手动修改后标记「已手动调整」且未覆盖用户值"></a><figcaption>图 7：手动修改后标记「已手动调整」且未覆盖用户值<br><span class="path">images/07-flow2-manual-adjust.png</span></figcaption></figure>
+  </div>
+  <table>
+    <tr><th>环境检查复用</th><td><span class="ok">预检请求数 1 → 1（未重复检查）</span></td></tr>
+    <tr><th>自动重算</th><td><span class="ok">计划请求累计 1 → 2；页面显示 1 个作业</span></td></tr>
+    <tr><th>重复次数变化</th><td>DeepSWE 测评次数 1；第 2/3 次任务行已消失</td></tr>
+    <tr><th>作业与并行</th><td>作业并行 1；DeepSWE 样本并发 14</td></tr>
+    <tr><th>手动调整保护</th><td><span class="ok">标题「最优 task plan 已自动应用（已手动调整）」；计划请求数保持 2 → 2；DeepSWE 样本并发 4</span></td></tr>
+    <tr><th>后端作业</th><td>重算计划 <code>721ea40c-24fe-46f2-a57a-8e92aff79d75</code> completed；<code>recommend=true</code>、并发 {&#x27;DeepSWE&#x27;: 14}</td></tr>
+  </table>
+  <div class="good">请求体核对：重算计划省略 <code>repeat_count</code>（恢复 1 次）；手动调整后没有新计划请求，未覆盖手动值。</div>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2><span class="flow-no">3</span>手动「重新估算」与「获取优化建议」入口保留</h2><span class="badge ok">通过</span></div>
+  <p class="muted">在流程 2 页面点击「重新估算」并点击「获取优化建议」，验证手动入口与未采纳提示仍可用。</p>
+  <div class="shots">
+    <figure class="shot"><a href="images/08-flow3-manual-estimate.png" target="_blank"><img src="images/08-flow3-manual-estimate.png" alt="图 8：手动「重新估算」返回预计总耗时"></a><figcaption>图 8：手动「重新估算」返回预计总耗时<br><span class="path">images/08-flow3-manual-estimate.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/09-flow3-manual-advice.png" target="_blank"><img src="images/09-flow3-manual-advice.png" alt="图 9：手动「获取优化建议」展示「优化建议（尚未采纳）」"></a><figcaption>图 9：手动「获取优化建议」展示「优化建议（尚未采纳）」<br><span class="path">images/09-flow3-manual-advice.png</span></figcaption></figure>
+  </div>
+  <table>
+    <tr><th>重新估算结果</th><td>预计总耗时：暂无可靠估算 → <span class="ok">4小时 22分 21秒</span></td></tr>
+    <tr><th>重新估算请求</th><td><code>recommend=false</code>；后端计划 <code>cc12b43e-0fbf-4595-9f5e-d5baa83de45d</code> completed</td></tr>
+    <tr><th>获取优化建议</th><td>页面显示「优化建议（尚未采纳）」；请求 <code>recommend=true</code>；后端计划 <code>b75137a8-a21e-4f5a-ac22-7b0b178616ed</code> completed</td></tr>
+  </table>
+  <div class="good">手动估算与自动寻优互不破坏，自动应用方案仍保留，建议未自动采纳。</div>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2><span class="flow-no">4</span>未选择吞吐曲线：自动探测成功并应用最优方案</h2><span class="badge ok">通过</span></div>
+  <p class="muted">新建页面，DeepSWE 全量×1，不选择吞吐来源，点击「环境检查」，验证自动探测并自动选用新曲线与最优方案。</p>
+  <div class="shots">
+    <figure class="shot"><a href="images/10-flow4-config-no-curve.png" target="_blank"><img src="images/10-flow4-config-no-curve.png" alt="图 10：未选择吞吐来源时的配置"></a><figcaption>图 10：未选择吞吐来源时的配置<br><span class="path">images/10-flow4-config-no-curve.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/11-flow4-auto-probe-running.png" target="_blank"><img src="images/11-flow4-auto-probe-running.png" alt="图 11：页面自动显示「正在自动探测吞吐曲线…」"></a><figcaption>图 11：页面自动显示「正在自动探测吞吐曲线…」<br><span class="path">images/11-flow4-auto-probe-running.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/12-flow4-auto-probe-applied.png" target="_blank"><img src="images/12-flow4-auto-probe-applied.png" alt="图 12：探测成功后自动选用新曲线并应用最优 task plan"></a><figcaption>图 12：探测成功后自动选用新曲线并应用最优 task plan<br><span class="path">images/12-flow4-auto-probe-applied.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/13-flow4-auto-probe-summary.png" target="_blank"><img src="images/13-flow4-auto-probe-summary.png" alt="图 13：自动探测成功后的任务摘要"></a><figcaption>图 13：自动探测成功后的任务摘要<br><span class="path">images/13-flow4-auto-probe-summary.png</span></figcaption></figure>
+  </div>
+  <table>
+    <tr><th>页面耗时</th><td>85.3 秒</td></tr>
+    <tr><th>请求统计</th><td>预检 1 次；自动探测 1 次；计划 1 次；自动提交测评 0 次</td></tr>
+    <tr><th>探测参数</th><td>{&quot;target_id&quot;: &quot;ca5a43e7-945f-4d59-99fa-4d5c1342dd61&quot;, &quot;resource_id&quot;: &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;, &quot;resource_kind&quot;: &quot;customer_ssh&quot;, &quot;concurrency&quot;: [1, 2, 4, 8], &quot;prompt_tokens&quot;: 512, &quot;max_tokens&quot;: 512}</td></tr>
+    <tr><th>探测结果</th><td><span class="ok">自动探测完成，生成新曲线 e37e41e0-16a3-44a9-900a-4f0f5c1c272f；页面提示「自动吞吐探测完成…」</span></td></tr>
+    <tr><th>自动方案</th><td><span class="ok">1 个作业；作业并行 1；DeepSWE 样本并发 14</span></td></tr>
+    <tr><th>后端作业</th><td>预检 <code>e8aaf5c8-a51d-4010-bf2a-aef532ff1c8e</code> completed；探测 <code>25138d8c-c1c4-4654-83f5-dd4aa4a30147</code> completed（曲线 <code>e37e41e0-16a3-44a9-900a-4f0f5c1c272f</code>）；计划 <code>5129c55f-2a7a-4528-afee-4a223509d51d</code> completed</td></tr>
+    <tr><th>页面告警</th><td><span class="ok">无</span></td></tr>
+  </table>
+  <div class="good">校验结果：计划请求 <code>throughput_profile_id</code> 与自动选中的新曲线 ID 一致；未选曲线时确实自动发起探测。</div>
+  <details><summary>查看流程 4 探测与计划请求体</summary><pre>{
+  &quot;probe&quot;: {
+    &quot;target_id&quot;: &quot;ca5a43e7-945f-4d59-99fa-4d5c1342dd61&quot;,
+    &quot;resource_id&quot;: &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;,
+    &quot;resource_kind&quot;: &quot;customer_ssh&quot;,
+    &quot;concurrency&quot;: [
+      1,
+      2,
+      4,
+      8
+    ],
+    &quot;prompt_tokens&quot;: 512,
+    &quot;max_tokens&quot;: 512
+  },
+  &quot;plan&quot;: {
+    &quot;target_id&quot;: &quot;ca5a43e7-945f-4d59-99fa-4d5c1342dd61&quot;,
+    &quot;resource_id&quot;: &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;,
+    &quot;resource_kind&quot;: &quot;customer_ssh&quot;,
+    &quot;resource_ids&quot;: [
+      &quot;381f33f2-098d-48ee-beb5-b65b4410af13&quot;
+    ],
+    &quot;throughput_profile_id&quot;: &quot;e37e41e0-16a3-44a9-900a-4f0f5c1c272f&quot;,
+    &quot;dataset_concurrency&quot;: 1,
+    &quot;recommend&quot;: true,
+    &quot;tasks&quot;: [
+      {
+        &quot;task_id&quot;: &quot;DeepSWE&quot;,
+        &quot;dataset&quot;: &quot;DeepSWE&quot;,
+        &quot;concurrency&quot;: null,
+        &quot;compilation_id&quot;: &quot;67ea1baf-b8fd-4053-a17e-617dcd37979e&quot;,
+        &quot;manifest_id&quot;: &quot;46d82a31-3f06-42c5-88ce-967098d013ad&quot;,
+        &quot;online_badcase&quot;: false
+      }
+    ]
+  }
+}</pre></details>
+</section>
+
+<section class="card">
+  <div class="section-head"><h2><span class="flow-no">5</span>未选择吞吐曲线：自动探测失败提醒与回退</h2><span class="badge ok">通过</span></div>
+  <p class="muted">新建页面，选择旧模型服务 e2de4030（API Key 返回 HTTP 402 余额不足），DeepSWE×1，不选吞吐来源，点击「环境检查」，验证失败提醒与回退。</p>
+  <div class="shots">
+    <figure class="shot"><a href="images/14-flow5-config-old-target.png" target="_blank"><img src="images/14-flow5-config-old-target.png" alt="图 14：旧模型服务配置（未选择吞吐来源）"></a><figcaption>图 14：旧模型服务配置（未选择吞吐来源）<br><span class="path">images/14-flow5-config-old-target.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/15-flow5-auto-probe-failed.png" target="_blank"><img src="images/15-flow5-auto-probe-failed.png" alt="图 15：自动探测失败后的页面提醒"></a><figcaption>图 15：自动探测失败后的页面提醒<br><span class="path">images/15-flow5-auto-probe-failed.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/16-flow5-auto-probe-failed-summary.png" target="_blank"><img src="images/16-flow5-auto-probe-failed-summary.png" alt="图 16：失败提醒与回退后任务摘要（提交测评仍可用）"></a><figcaption>图 16：失败提醒与回退后任务摘要（提交测评仍可用）<br><span class="path">images/16-flow5-auto-probe-failed-summary.png</span></figcaption></figure>
+    <figure class="shot"><a href="images/17-flow5-probe-failed-detail.png" target="_blank"><img src="images/17-flow5-probe-failed-detail.png" alt="图 17：展开「吞吐曲线与主动探测」查看失败详情"></a><figcaption>图 17：展开「吞吐曲线与主动探测」查看失败详情<br><span class="path">images/17-flow5-probe-failed-detail.png</span></figcaption></figure>
+  </div>
+  <table>
+    <tr><th>页面耗时</th><td>41.7 秒</td></tr>
+    <tr><th>请求统计</th><td>预检 1 次；自动探测 1 次；计划 0 次；自动提交测评 0 次</td></tr>
+    <tr><th>失败提醒</th><td><span class="warn">自动吞吐探测失败：远端探测执行失败。未计算最优 task plan，请展开「吞吐曲线与主动探测」重试，或手动选择/导入吞吐曲线。</span></td></tr>
+    <tr><th>可继续操作</th><td><span class="ok">「提交测评」按钮保持可用；未计算或应用最优方案</span></td></tr>
+    <tr><th>后端作业</th><td>预检 <code>f525411d-d030-4b5a-8083-cbcee03442ed</code> completed；探测 <code>835d82d6-7a09-434c-a841-8b8549f61f78</code> failed（<code>remote_probe_failed</code>，对应模型服务 HTTP 402）</td></tr>
+  </table>
+  <div class="good">探测失败时出现 <code>role="alert"</code> 提醒，未发起计划请求、未自动提交测评，用户可展开高级设置查看详情或手动选择/导入吞吐曲线。</div>
+</section>
+
+<section class="card">
+  <h2>三、跨场景汇总与自动化验证</h2>
+  <table>
+    <tr><th>场景</th><th>预检请求</th><th>探测请求</th><th>计划请求</th><th>自动提交测评</th><th>结果</th></tr>
+    <tr><td>1. 已有曲线 + DeepSWE×3</td><td>1</td><td>0</td><td>1</td><td>0</td><td class="ok">通过</td></tr>
+    <tr><td>2. 修改测评次数复用预检重算</td><td>0（累计 1）</td><td>0</td><td>1（累计 2）</td><td>0</td><td class="ok">通过</td></tr>
+    <tr><td>3. 手动重新估算 / 获取优化建议</td><td>0</td><td>0</td><td>2</td><td>0</td><td class="ok">通过</td></tr>
+    <tr><td>4. 无曲线自动探测成功</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="ok">通过</td></tr>
+    <tr><td>5. 无曲线自动探测失败提醒</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="ok">通过</td></tr>
+  </table>
+  <h3>自动化验证</h3>
+  <ul>
+    <li>后端：<code>uv run ruff check .</code> 通过；本地 <code>uv run pytest -q</code> <strong>562 passed, 60 skipped</strong>（跳过项为需要隔离 PostgreSQL/SSH/基础设施环境的专项）；PR checks（含 PostgreSQL 迁移与全量 pytest）<strong>success</strong>，新增 PostgreSQL 用例已实际执行。</li>
+    <li>前端：<code>npm run typecheck</code>、<code>npm run check:boundaries</code>、<code>npm run build</code> 通过；<code>AE_BROWSER_TEST=1</code> 浏览器回归 <strong>31 passed, 2 skipped</strong>（新增等待期手动调整保护用例通过）。</li>
+    <li>真实平台：部署 PR 分支 2d15d54 后端/前端到服务器 A，重建规范锚定容器并同步配置，5 个端到端场景全部通过；7 个规划/探测作业均在新锚定容器 <code>8b1c19c352ac…</code> 内执行。</li>
+    <li>所有场景均未点击「提交测评」，不包含完整测评执行与结果报告生成；提交按钮可用性已在场景 5 校验。</li>
+    <li>GPQA/MMMU smoke 资产预检沿用既有环境配置，端到端使用可预检通过的 DeepSWE pier 资产；GPQA/llm_accuracy 与双数据集路径由 224 项规划/黄金等价测试覆盖。</li>
+  </ul>
+  <p class="muted">完整请求、页面摘要和后端作业核对见 <a href="evidence.json">evidence.json</a>；截图位于 <code>images/</code>。</p>
+</section>
+<footer class="muted" style="text-align:center;margin-top:26px;font-size:13px;">AutoEval Task Planner PR #29 检视修复验证报告 · 生成时间 2026-12-28T12:09:38.866930</footer>
+</div></body></html>
