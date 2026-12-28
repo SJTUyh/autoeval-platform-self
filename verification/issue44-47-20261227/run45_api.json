@@ -1,0 +1,286 @@
+{
+  "job_environments": [
+    {
+      "round": 1,
+      "job_id": "c790e48b-fd41-4e54-aa30-efa294a015b6",
+      "dataset": "MMMU-Pro",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "173908abd85f",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6"
+      }
+    }
+  ],
+  "outcome": {
+    "state": "completed",
+    "expected_cases": 2,
+    "case_error_count": 0
+  },
+  "job_retry_enabled": true,
+  "datasets": [
+    {
+      "state": "succeeded",
+      "outcome": {
+        "state": "succeeded",
+        "expected_cases": 2,
+        "case_error_count": 0
+      },
+      "id": "c790e48b-fd41-4e54-aa30-efa294a015b6",
+      "task_id": "MMMU_Pro",
+      "dataset": "MMMU-Pro",
+      "summary": {
+        "accuracy": 50.0,
+        "validity": "complete",
+        "gate_status": "not_applicable",
+        "failed_cases": 0,
+        "metric_scope": "selected_manifest",
+        "score_source": "ais_bench_results_json",
+        "scored_cases": 2,
+        "subset_scope": "full",
+        "attempt_count": 2,
+        "missing_cases": 0,
+        "expected_cases": 2,
+        "failed_samples": 0,
+        "observed_cases": 2,
+        "scoring_status": "succeeded",
+        "token_coverage": {
+          "known_attempts": 2,
+          "total_attempts": 2,
+          "input_tokens_known_sum": 32,
+          "output_tokens_known_sum": 2
+        },
+        "dataset_samples": 2,
+        "missing_samples": 0,
+        "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+        "expected_samples": 2,
+        "executed_attempts": 2,
+        "metric_conversion": "verified_case_accuracy",
+        "successful_samples": 2,
+        "upstream_total_score": 0.5,
+        "progress": {
+          "source": "archived_case_executions",
+          "snapshot_kind": "final",
+          "finish_count": 2,
+          "total_count": 2
+        }
+      },
+      "started_at": "2026-12-27T03:34:18.411185+00:00",
+      "finished_at": "2026-12-27T03:36:57.919035+00:00",
+      "actual_duration_sec": 159.50785,
+      "selected_cases": 2,
+      "execution_environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "host_output_path": "/data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "173908abd85f",
+        "state": "cleaned"
+      }
+    }
+  ],
+  "id": "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+  "state": "completed",
+  "created_at": "2026-12-27T03:34:15.134336+00:00",
+  "updated_at": "2026-12-27T03:36:59.892290+00:00",
+  "cancel_requested_at": null,
+  "run_mode": "exploration",
+  "snapshot": {
+    "sha256": "846208c8f7149e5b3fb72440334583a23f95e55372de76ee970188d1364f2718",
+    "config_version_id": null,
+    "config_sha256": null,
+    "parameters": null,
+    "tool": null,
+    "profile_id": null,
+    "profile_sha256": null,
+    "max_model_requests": null,
+    "target_id": "95b96515-0f64-43bd-9c42-19a2c898d174",
+    "model_version_id": null,
+    "remote_model": "mock-model",
+    "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+    "resource_kind": "customer_ssh",
+    "manifest_id": null,
+    "manifest_sha256": null,
+    "execution_origin": "real",
+    "dataset_concurrency": 1,
+    "sample_count": 2,
+    "online_badcase": false,
+    "dataset_configurations": [
+      {
+        "dataset": "MMMU-Pro",
+        "compilation_id": "b8109901-53fa-41cb-8b8a-3fa1b1eba3fa",
+        "manifest_id": "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+        "manifest_sha256": "5644e693f09d665d324b7124cfbace8126d385d0ed0423d6908d95f33f51dd3c",
+        "concurrency": 1,
+        "tool": {
+          "family": "aisbench",
+          "revision": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+          "source_url": "https://github.com/AISBench/benchmark",
+          "scorer_sha256": "d8e9ab2de6291f1028a070bf08196c8768539d5a9bdcec6e96b30886723992f6",
+          "scorer_reference": "ais_bench/benchmark/datasets/mmmu_pro.py",
+          "parallelism_owner": "tool"
+        },
+        "config": {
+          "tool": "ais_bench",
+          "params": {
+            "url": "http://179.214.5.2:18181",
+            "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+            "model": "mock-model",
+            "datasets": [
+              "mmmu_pro_options10_base64_gen"
+            ],
+            "work_dir": "/work/autoeval/inputs/28c893df5ce5a2d9f874a4b2d1dfe984",
+            "batch_size": 1,
+            "model_type": "vllm_api_general_chat",
+            "max_out_len": 262144,
+            "ais_bench_root": "/benchmark",
+            "max_num_workers": 1,
+            "dump_eval_details": true,
+            "generation_kwargs": {
+              "top_p": 1.0,
+              "temperature": 1.0,
+              "reasoning_effort": "max"
+            },
+            "dataset_test_range": "[0:2]"
+          },
+          "subcommand": "llm_accuracy"
+        }
+      }
+    ]
+  },
+  "gate_status": "not_applicable",
+  "cleanup": {
+    "state": "not_required",
+    "attempt_count": 0,
+    "last_error_code": null,
+    "next_retry_at": null
+  },
+  "execution_unresolved": false,
+  "events": [
+    {
+      "seq": 2,
+      "type": "running",
+      "created_at": "2026-12-27T03:34:22.242668+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "completed",
+      "created_at": "2026-12-27T03:36:59.892290+00:00"
+    }
+  ],
+  "report": {
+    "id": "f8a2bf5f-f9ec-4e60-8f00-60c074a9558f",
+    "validity": "complete",
+    "summary": {
+      "accuracy": 50.0,
+      "metric_scope": "selected_manifest",
+      "dataset_count": 1,
+      "failed_samples": 0,
+      "scoring_status": "succeeded",
+      "dataset_results": [
+        {
+          "summary": {
+            "accuracy": 50.0,
+            "validity": "complete",
+            "gate_status": "not_applicable",
+            "failed_cases": 0,
+            "metric_scope": "selected_manifest",
+            "score_source": "ais_bench_results_json",
+            "scored_cases": 2,
+            "subset_scope": "full",
+            "attempt_count": 2,
+            "missing_cases": 0,
+            "expected_cases": 2,
+            "failed_samples": 0,
+            "observed_cases": 2,
+            "scoring_status": "succeeded",
+            "token_coverage": {
+              "known_attempts": 2,
+              "total_attempts": 2,
+              "input_tokens_known_sum": 32,
+              "output_tokens_known_sum": 2
+            },
+            "dataset_samples": 2,
+            "missing_samples": 0,
+            "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+            "expected_samples": 2,
+            "executed_attempts": 2,
+            "metric_conversion": "verified_case_accuracy",
+            "successful_samples": 2,
+            "upstream_total_score": 0.5
+          },
+          "dataset_key": "MMMU-Pro"
+        }
+      ],
+      "missing_samples": 0,
+      "expected_samples": 2,
+      "executed_attempts": 2,
+      "successful_samples": 2
+    },
+    "sha256": "da1a91f389b0dff4e80e04d3890d4cd5670f9cad6ecd7e30add26214befb0bc0"
+  },
+  "follow_up_enabled": true,
+  "estimate": null,
+  "dataset_report": {
+    "run_id": "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+    "datasets": [
+      {
+        "id": "c790e48b-fd41-4e54-aa30-efa294a015b6",
+        "state": "succeeded",
+        "dataset": "MMMU-Pro",
+        "summary": {
+          "accuracy": 50.0,
+          "validity": "complete",
+          "gate_status": "not_applicable",
+          "failed_cases": 0,
+          "metric_scope": "selected_manifest",
+          "score_source": "ais_bench_results_json",
+          "scored_cases": 2,
+          "subset_scope": "full",
+          "attempt_count": 2,
+          "missing_cases": 0,
+          "tool_identity": {
+            "actual": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+            "expected": "698ff2d1e027c07df37bdd158b62aace2a41ae3b",
+            "warnings": [
+              "tool_version_differs",
+              "scorer_hash_differs"
+            ]
+          },
+          "expected_cases": 2,
+          "failed_samples": 0,
+          "observed_cases": 2,
+          "scoring_status": "succeeded",
+          "token_coverage": {
+            "known_attempts": 2,
+            "total_attempts": 2,
+            "input_tokens_known_sum": 32,
+            "output_tokens_known_sum": 2
+          },
+          "dataset_samples": 2,
+          "missing_samples": 0,
+          "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+          "expected_samples": 2,
+          "executed_attempts": 2,
+          "metric_conversion": "verified_case_accuracy",
+          "successful_samples": 2,
+          "upstream_total_score": 0.5,
+          "confirmed_not_dispatched": []
+        },
+        "task_id": "MMMU_Pro",
+        "started_at": "2026-12-27T03:34:18.411185+00:00",
+        "finished_at": "2026-12-27T03:36:57.924787+00:00",
+        "actual_duration_sec": 159.513602
+      }
+    ],
+    "estimate": null,
+    "gate_status": "not_applicable",
+    "schema_version": "planned-report.v1",
+    "execution_origin": "real",
+    "actual_duration_sec": 159.513602
+  }
+}

@@ -1,0 +1,3 @@
+-rw------- 1 yanhe yanhe 13201359 Dec 27 11:36 /data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6/20261227_033547/predictions/e512e4b1-e8e3-4e19-92da-706297ecafc9/mmmu_pro.jsonl
+-rw------- 1 yanhe yanhe 13202387 Dec 27 11:37 /data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6/20261227_033547/results/e512e4b1-e8e3-4e19-92da-706297ecafc9/mmmu_pro.json
+26550714	/data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6/20261227_033547

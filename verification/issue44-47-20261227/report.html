@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoEval issues #44–#47 真实服务端到端验证报告</title>
+<style>
+:root { --primary:#4f46e5; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f8fafc; }
+* { box-sizing: border-box; }
+body { margin:0; padding:32px 16px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.7; }
+main { max-width: 1040px; margin: 0 auto; background:#fff; padding: 40px 48px; border:1px solid var(--border); border-radius:14px; box-shadow:0 8px 30px rgba(15,23,42,.06); }
+h1 { font-size: 30px; line-height:1.3; margin:0 0 16px; color:#111827; border-bottom:3px solid var(--primary); padding-bottom:14px; }
+h2 { font-size: 23px; margin-top:36px; padding-bottom:8px; border-bottom:1px solid var(--border); color:#111827; }
+h3 { font-size: 18px; margin-top:24px; color:#312e81; }
+p, li { font-size: 15px; }
+code { background:#f3f4f6; padding:2px 6px; border-radius:5px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; }
+pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow:auto; }
+pre code { background:transparent; color:inherit; padding:0; }
+table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+th { background:#eef2ff; color:#312e81; }
+tr:nth-child(even) td { background:#fafafa; }
+img { display:block; max-width:100%; height:auto; margin:14px auto 24px; border:1px solid var(--border); border-radius:10px; box-shadow:0 4px 14px rgba(15,23,42,.08); }
+a { color:var(--primary); text-decoration:none; }
+a:hover { text-decoration:underline; }
+blockquote { border-left:4px solid var(--primary); margin:16px 0; padding:8px 16px; background:#eef2ff; }
+@media (max-width: 720px) { main { padding:24px 18px; } h1 { font-size:24px; } }
+</style>
+</head>
+<body><main>
+<h1>AutoEval issues #44–#47 真实服务端到端验证报告</h1>
+<ul>
+<li>验证日期：2026-12-27（初始验证）；2026-12-28（检视意见修复后刷新验证）</li>
+<li>验证对象：PR <a href="https://github.com/AISBench/autoeval-platform/pull/48">#48</a>，分支 <code>fix/issues-44-47</code>，初始提交 <code>3b43863398a2d981357c476404bd64aa6288bf32</code>，检视意见修复提交 <code>6f349ba</code></li>
+<li>验证方式：在测试服务器部署 PR #48 的后端与前端构建产物，启动真实服务栈，通过 Playwright 驱动 Chrome 在浏览器中操作 AutoEval 平台完成端到端流程并截图。</li>
+</ul>
+<h2>结论摘要</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>验证场景</th>
+<th>关键结果</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#44</td>
+<td>公网明文 HTTP endpoint 配置与提交 GPQA 任务</td>
+<td>预检 <code>1/1 通过</code>；任务 <code>1bdb7a78</code> 完成 2/2；报告 <code>edd8ea91</code> 有效性“所选清单完整”；无 Plain HTTP 拦截</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#45</td>
+<td>MMMU-Pro 生成超过 12MB 的 native prediction 文件</td>
+<td>native 文件 <code>mmmu_pro.jsonl</code> 13,201,359 bytes、<code>mmmu_pro.json</code> 13,202,387 bytes；任务 <code>72c9f4ae</code> 完成 2/2；报告 <code>f8a2bf5f</code> 有效；无 <code>controlled_job_failed</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#46</td>
+<td>Pier（<code>pier_agent</code>）任务触发 follow-up report 构建</td>
+<td>重试 DeepSWE 样本后取消以触发收尾；成功生成 round 2 报告 <code>6ea537fb</code> 并正常渲染；未出现 <code>Unsupported unified output contract</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>#47</td>
+<td>部分 Case 重试时继承历史 blocked 结论</td>
+<td>构造历史失败/blocked 状态后，在浏览器重试 <code>gpqa_diamond:0</code>；任务由“执行失败”变为“已完成”，未触碰的 <code>gpqa_diamond:1</code> 从 blocked 清除；报告 <code>91d25e42</code> 有效</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 验证环境</h2>
+<ul>
+<li>平台服务部署：测试服务器 <code>179.181.1.2</code>，目录 <code>/home/yanhe/autoeval-taskplan-test</code>，部署 PR #48 的 <code>backend</code> 与 <code>frontend/dist</code>，重建 api、planning、planning-execution、probe、gateway 等服务。</li>
+<li>浏览器访问：本机 Playwright + Chrome headless，通过 SSH 隧道访问服务器网关 <code>127.0.0.1:20880</code>（直连 <code>https://179.181.1.2:24443/</code> 返回 403）。</li>
+<li>执行节点：服务器 <code>179.214.5.2</code>，AISBench 真实容器执行，输出归档到 <code>/data/autoeval/outputs/&lt;run_id&gt;/&lt;job_id&gt;/&lt;timestamp&gt;/</code>。</li>
+<li>模型服务：服务器 <code>179.214.5.2:18181</code> 上的 OpenAI 兼容 mock 模型服务（<code>/v1/models</code>、<code>/v1/chat/completions</code>），用于稳定复现大响应与失败状态；模型请求确实经过平台、AISBench 与执行节点。</li>
+<li>数据集：
+<ul>
+<li>GPQA 全量 2 个样本（<code>gpqa_diamond:0</code>、<code>gpqa_diamond:1</code>）。</li>
+<li>MMMU-Pro 全量 2 个样本（<code>mmmu-pro-0</code>、<code>mmmu-pro-1</code>）。</li>
+<li>DeepSWE Lite 1 个样本（<code>abs-module-cache-flags</code>），用于 Pier follow-up 报告验证。</li>
+</ul>
+</li>
+</ul>
+<h2>2. Issue #44：公网明文 HTTP endpoint</h2>
+<h3>修复点</h3>
+<p><code>planning_runtime.py</code> 对公网明文 HTTP endpoint 做归一化比较：两侧均去除末尾 <code>/</code> 与 <code>/v1</code> 后再判断是否为已批准的 endpoint，避免显式批准的公网 HTTP 服务被误判拦截；私网 IP 快速通过逻辑保持不变。</p>
+<h3>浏览器验证过程</h3>
+<ol>
+<li>在控制台选择模型服务 <code>mock-model</code>（目标 <code>base_url=http://179.214.5.2:18181/v1</code>，公网 IP 明文 HTTP）。</li>
+<li>选择 GPQA 数据集与全量 2 样本清单，执行配置为 <code>snapshot:3970dc4f-3744-47d5-9eee-b460e2af050e</code>，样本范围为 <code>89401b09-2dec-405f-acd7-76e62d8d5b54</code>。</li>
+<li>点击“环境检查”，预检通过后提交测评。</li>
+<li>等待任务完成，打开任务详情与报告页面。</li>
+</ol>
+<h3>结果与证据</h3>
+<ul>
+<li>任务 ID：<code>1bdb7a78-708c-488e-866f-15c9c9dd0b40</code></li>
+<li>报告 ID：<code>edd8ea91-ef19-4731-8b8e-2c41ed66a553</code></li>
+<li>任务状态：<code>completed</code>，<code>expected_cases=2</code>，<code>case_error_count=0</code></li>
+<li>冻结配置中的模型 URL：<code>http://179.214.5.2:18181</code></li>
+<li>任务详情：样本进度 <code>2 / 2 · 100%</code>，执行成功 2，执行异常 0，报告有效性“所选清单完整”。</li>
+<li>mock 模型请求日志存在来自 AISBench 的实际 <code>/v1/chat/completions</code> 请求。</li>
+</ul>
+<p><img src="images/44-01-console-public-http-gpqa.png" alt="#44 控制台配置公网明文 HTTP 模型服务" /></p>
+<p><img src="images/44-02-preflight.png" alt="#44 环境检查通过" /></p>
+<p><img src="images/44-04-task-result.png" alt="#44 GPQA 任务完成 2/2" /></p>
+<p><img src="images/44-05-report.png" alt="#44 测评报告有效" /></p>
+<p>结论：<strong>通过</strong>。公网明文 HTTP endpoint 不再被误拦截，任务与报告正常完成。</p>
+<h2>3. Issue #45：native prediction 超过 12MB 预算</h2>
+<h3>修复点</h3>
+<p><code>_collect_native_files()</code> 仅捕获 <code>ValueError(&quot;Native prediction evidence exceeds budget&quot;)</code> 并返回空 native 文件列表；其他异常继续抛出。保留 adaptor 生成的受限 <code>unified_result.json</code>，不修改 <code>native_predictions.py</code> 的 12MB 上限。</p>
+<h3>浏览器验证过程</h3>
+<ol>
+<li>在控制台选择 <code>mock-model</code> 与 MMMU-Pro 数据集，配置 mock 模型返回大内容，使 AISBench native 预测文件超过 12MB。</li>
+<li>选择 MMMU-Pro 全量 2 样本，执行配置 <code>snapshot:b8109901-53fa-41cb-8b8a-3fa1b1eba3fa</code>，样本范围 <code>8ef15074-f7f1-41f2-850d-2bb07e11eca6</code>。</li>
+<li>环境检查通过后提交测评，等待任务结束并查看报告。</li>
+</ol>
+<h3>结果与证据</h3>
+<ul>
+<li>任务 ID：<code>72c9f4ae-2233-4546-b2da-e9a237a17c61</code></li>
+<li>报告 ID：<code>f8a2bf5f-f9ec-4e60-8f00-60c074a9558f</code></li>
+<li>任务状态：<code>completed</code>，样本进度 <code>2 / 2 · 100%</code>，执行成功 2，执行异常 0，准确率 <code>50.00%</code>，报告有效性“所选清单完整”。</li>
+<li>服务器 B 输出文件实测：</li>
+</ul>
+<pre><code class="language-text">-rw------- 1 yanhe yanhe 13201359 ... predictions/e512e4b1-e8e3-4e19-92da-706297ecafc9/mmmu_pro.jsonl
+-rw------- 1 yanhe yanhe 13202387 ... results/e512e4b1-e8e3-4e19-92da-706297ecafc9/mmmu_pro.json
+26550714 /data/autoeval/outputs/72c9f4ae-2233-4546-b2da-e9a237a17c61/c790e48b-fd41-4e54-aa30-efa294a015b6/20261227_033547
+</code></pre>
+<ul>
+<li>12MB 预算为 <code>12 * 1024 * 1024 = 12,582,912 bytes</code>；两个 native 文件分别为 13,201,359 bytes 与 13,202,387 bytes，输出目录总计 26,550,714 bytes，均超过预算。</li>
+<li>任务未出现 <code>controlled_job_failed</code>，报告页面正常展示 MMMU-Pro 50.00%（2/2）。</li>
+</ul>
+<p><img src="images/45-01-console-mmmu-large-native.png" alt="#45 控制台配置 MMMU-Pro 大 native 输出" /></p>
+<p><img src="images/45-02-preflight.png" alt="#45 环境检查通过" /></p>
+<p><img src="images/45-04-task-result.png" alt="#45 MMMU-Pro 任务完成 2/2" /></p>
+<p><img src="images/45-05-report-mmmu-large-native.png" alt="#45 MMMU-Pro 报告 50%" /></p>
+<p>结论：<strong>通过</strong>。native prediction 超过 12MB 时平台不再失败，任务成功完成并生成有效报告。</p>
+<h2>4. Issue #46：ToolDispatch 工具注册表与 Pier follow-up 报告</h2>
+<h3>修复点</h3>
+<ul>
+<li><code>ToolDispatch</code> 增加 <code>unified_tool</code>，<code>TOOLS</code> 集中维护工具映射：<code>llm_accuracy</code> / <code>harbor_agent -&gt; ais_bench</code>，<code>pier_agent -&gt; pier</code>，<code>peir</code> / <code>llm_perf</code> / <code>agentx -&gt; None</code>。</li>
+<li>新增 <code>_subcommand_for()</code>、<code>tool_for()</code>、<code>unified_tool_for()</code>。</li>
+<li><code>follow_up_reports.py</code> 与 <code>unified_outputs.parse_output()</code> 改用注册表判断 unified 输出契约与工具名，<code>agent_case = dispatch.uses_trials</code>。</li>
+</ul>
+<h3>浏览器验证过程</h3>
+<ol>
+<li>打开已有 Pier 完成任务 <code>703aec9b-301a-45b7-922e-1104c02f86c1</code>（DeepSWE Lite，1 个样本 <code>abs-module-cache-flags</code>，原报告 <code>0cf6fb82-4dc2-437d-be4a-3ec687b58fc1</code>，版本 1，状态完成）。</li>
+<li>在样本行点击“重试此 Case”并确认“确认重试此 Case”，创建 round 2（状态 <code>queued</code>）。</li>
+<li>为避免等待完整 Pier 样本执行（原任务耗时约 14 分钟），在浏览器点击“取消测评”，触发本轮收尾与 follow-up 报告构建。</li>
+<li>等待任务终态后打开任务详情与报告页面。</li>
+</ol>
+<h3>结果与证据</h3>
+<ul>
+<li>任务状态：<code>cancelled</code>，轮次 2。</li>
+<li>数据库报告记录：</li>
+</ul>
+<pre><code class="language-text">0cf6fb82-4dc2-437d-be4a-3ec687b58fc1 | v1 | round 1 | complete  | DeepSWE succeeded
+6ea537fb-c324-4ca1-85bc-3926d44a12df | v2 | round 2 | partial   | DeepSWE cancelled, blocked=[&quot;abs-module-cache-flags&quot;]
+</code></pre>
+<ul>
+<li>follow-up 报告成功构建、持久化为版本 2 并成为当前报告，页面正常渲染“部分有效 / DeepSWE 0/1”，未出现 <code>Unsupported unified output contract</code> 或 500 错误。</li>
+<li>页面保留历史成功尝试 <code>abs-module-cache-flags 第 1 次 执行成功 1.00</code>。</li>
+</ul>
+<p><img src="images/46-01-pier-run-before-retry.png" alt="#46 Pier 任务重试前" /></p>
+<p><img src="images/46-03-pier-retry-running.png" alt="#46 Pier 重试轮次运行中" /></p>
+<p><img src="images/46-04-pier-followup-report-ready.png" alt="#46 Pier follow-up 报告已生成" /></p>
+<p><img src="images/46-05-report-pier-followup.png" alt="#46 Pier follow-up 报告页面" /></p>
+<p>结论：<strong>通过</strong>。<code>pier_agent</code> 的 follow-up 报告能够正常构建和展示。</p>
+<h2>5. Issue #47：部分 Case 重试清除历史 blocked 结论</h2>
+<h3>修复点</h3>
+<p><code>resume_finish.finish_round()</code> 在 <code>case_retry</code> / <code>job_retry</code> 分支中，对上一版报告继承的 selected 样本里证据记录全部为 <code>succeeded</code> 的未触碰样本加入 <code>reusable</code>（支持 <code>section_key</code> 的 <code>#repeat_index</code> 解析）；<code>execution_projection()</code> 据此清除上一版历史 blocked 状态，随后再叠加本轮重试样本结果。</p>
+<h3>确定性复现方式</h3>
+<p>为稳定复现“上一版报告 blocked 中包含已成功且本轮未触碰样本”的历史状态，在 run <code>9587771b-7e32-4252-be7e-163cd1c2cbc4</code> 上通过数据库将当前报告 <code>e4d30550-7581-4be2-b938-0e36e0f95242</code> 的 <code>execution_outcome</code> 置为 <code>task=failed</code>、<code>GPQA.blocked=[&quot;gpqa_diamond:1&quot;]</code>，并将 run 状态置为 <code>failed</code>。该 run 的两条 Case 证据记录均为 <code>succeeded</code>，报告对象本身保持完整以通过报告证据校验。随后所有重试操作均在浏览器中执行，并真实派发 round 3 作业。</p>
+<h3>浏览器验证过程</h3>
+<ol>
+<li>打开任务 <code>9587771b</code>，确认页面显示“执行失败”，GPQA 显示“执行失败 · 缺少作业成功或完整尝试组的归档记录”，样本列表中存在 <code>gpqa_diamond:1</code> 成功记录与 <code>gpqa_diamond:0</code> 历史成功记录。</li>
+<li>确认 mock 模型恢复正常响应后，在 <code>gpqa_diamond:0</code> 行点击“重试此 Case”，在确认弹窗点击“确认重试此 Case”。</li>
+<li>等待 round 3 真实执行结束，刷新任务详情并打开新报告。</li>
+</ol>
+<h3>结果与证据</h3>
+<ul>
+<li>重试前：run 状态 <code>failed</code>，<code>execution_outcome</code> 中 <code>GPQA.blocked=[&quot;gpqa_diamond:1&quot;]</code>，页面显示“执行失败”。</li>
+<li>重试后：任务状态 <code>completed</code>，<code>execution_outcome</code> 为 <code>task=completed</code>、<code>expected_cases=2</code>、<code>case_error_count=0</code>，<code>GPQA.blocked=[]</code>、<code>diagnostic=null</code>。</li>
+<li>新报告：<code>91d25e42-c717-48ac-946a-65289b2d2a3f</code>，版本 3，<code>validity=complete</code>。</li>
+<li>页面显示“已完成”，样本进度 <code>2 / 2 · 100%</code>，<code>gpqa_diamond:0</code> 新增第 3 次成功尝试，<code>gpqa_diamond:1</code> 保持第 1 次成功且不再处于 blocked 状态。</li>
+<li>数据库报告版本变化：</li>
+</ul>
+<pre><code class="language-text">v1 | round 1 | complete | completed
+v2 | round 2 | complete | failed, blocked=[&quot;gpqa_diamond:1&quot;]  （验证前构造的历史异常结论）
+v3 | round 3 | complete | completed, blocked=[]
+</code></pre>
+<p><img src="images/47-01-history-failed-blocked.png" alt="#47 重试前历史失败/blocked 状态" /></p>
+<p><img src="images/47-02-retry-dispatched.png" alt="#47 浏览器触发单 Case 重试" /></p>
+<p><img src="images/47-03-task-after-retry-completed.png" alt="#47 重试后任务完成且 blocked 清除" /></p>
+<p><img src="images/47-05-report-after-retry.png" alt="#47 重试后新报告有效" /></p>
+<p>结论：<strong>通过</strong>。部分 Case 重试后，上一版报告中未触碰且已成功的样本不再残留 blocked，任务与报告结论恢复正确。</p>
+<h2>6. 证据文件</h2>
+<p>所有证据位于本报告同级目录：</p>
+<ul>
+<li>报告：<a href="report.md">report.md</a>、<a href="report.html">report.html</a></li>
+<li>截图：<code>images/44-*.png</code>、<code>images/45-*.png</code>、<code>images/46-*.png</code>、<code>images/47-*.png</code></li>
+<li>任务接口快照：<code>run44_api.json</code>、<code>run45_api.json</code>、<code>run46_before.json</code>、<code>run46_after.json</code>、<code>run47_before.json</code>、<code>run47_after.json</code></li>
+<li>页面文本快照：<code>run46_before_page.txt</code>、<code>run46_after_page.txt</code>、<code>run47_before_page.txt</code>、<code>run47_after_page.txt</code>、<code>report45_page.txt</code>、<code>report46_page.txt</code>、<code>report47_page.txt</code></li>
+<li>服务器文件证据：<code>evidence45_server_b_files.txt</code></li>
+<li>mock 请求日志摘录：<code>evidence_mock_requests_tail.txt</code></li>
+</ul>
+<h2>7. 说明与限制</h2>
+<ul>
+<li>本次 E2E 使用真实平台服务、真实 PostgreSQL、真实容器执行、真实 AISBench adaptor 与真实归档路径；模型服务使用可控 mock，以稳定构造大响应和成功/失败状态，因此 GPQA 准确率为 0%、MMMU-Pro 准确率为 50% 属于 mock 回复导致，不是平台缺陷。</li>
+<li>#46 的 Pier 重试轮次在派发后通过浏览器主动取消，以快速触发 follow-up 报告构建路径；验证重点是 <code>pier_agent</code> 契约映射与报告生成，不等待完整 Pier 样本执行结束。</li>
+<li>#47 的历史 blocked 结论通过数据库种子构造，用于确定性复现旧逻辑的残留 blocked 场景；浏览器重试、round 3 调度、真实模型请求、归档与报告发布均为真实执行。</li>
+<li>PR #48 的本地静态检查与单元测试此前已通过：<code>ruff check .</code> 通过，<code>pytest -q -rs</code> 为 377 passed / 54 skipped；PR CI 前端与后端检查通过。</li>
+<li>检视意见修复后（提交 <code>6f349ba</code>）：<code>ruff check .</code> 通过，<code>pytest -q -rs</code> 为 <strong>383 passed / 54 skipped</strong>（新增 6 个回归用例）；已重新部署测试服务器并完成下方第 8 节的真实验证。</li>
+</ul>
+<h2>8. 检视意见处理与刷新验证（2026-12-28，提交 <code>6f349ba</code>）</h2>
+<h3>8.1 检视意见处理结果</h3>
+<table>
+<thead>
+<tr>
+<th>检视意见</th>
+<th>处理</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resume_finish.py</code>：仅 <code>all(succeeded)</code> 不能证明尝试组完整</td>
+<td>已修复</td>
+<td>抽出 <code>retry_reusable()</code>，同时校验 <code>terminal_attempt_group(refs, expected_attempts)</code> 与全部记录成功；新增“缺少一次尝试”和“原生编号 1/3”仍保持 blocked 的回归测试</td>
+</tr>
+<tr>
+<td><code>outcome_backfill.rebuild_through()</code> 未使用新的重试复用判定</td>
+<td>已修复</td>
+<td>在线收尾与历史回放共用 <code>retry_reusable()</code>；回放按轮次维护继承的 selected 尝试组，只纳入当轮 shard 记录，避免混入后续轮次证据；新增在线收尾与历史重建结论一致的回归测试</td>
+</tr>
+<tr>
+<td><code>follow_up_reports.py</code> 直接索引 <code>config[&quot;subcommand&quot;]</code> 导致旧快照 KeyError</td>
+<td>已修复</td>
+<td>新增 <code>unified_contract_for(task)</code> 一次解析有效 subcommand 与 unified tool；旧快照 DeepSWE/GPQA 分别写入 <code>harbor_agent</code> / <code>llm_accuracy</code> 和 <code>ais_bench</code>；新增旧快照实际构建报告测试</td>
+</tr>
+<tr>
+<td><code>scored_summary()</code> 多 trial 聚合仍硬编码工具名</td>
+<td>已修复</td>
+<td>计分层改为读取 <code>TOOLS</code> 注册表的 <code>uses_trials</code> 能力（缺少 subcommand 的旧快照保持原兼容行为）；新增 <code>future_agent</code>（<code>uses_trials=True</code>）两次得分 0/1 聚合为 50% 且报告 complete 的测试</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 修复后真实服务刷新验证</h3>
+<p>已将提交 <code>6f349ba</code> 的后端重新部署到测试服务器 <code>/home/yanhe/autoeval-taskplan-test</code>，重建服务后 <code>/health/ready</code> 正常，重新执行浏览器端到端验证。</p>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>刷新验证结果</th>
+<th>任务 / 报告</th>
+<th>截图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#44</td>
+<td>公网明文 HTTP 模型服务预检 <code>1/1 通过</code>；GPQA 完成 2/2，报告有效，无 Plain HTTP 拦截</td>
+<td>任务 <code>e856b15a-6657-46a3-b8cd-b1a7a0764b4d</code>；报告 <code>7ff6cff9-c406-4e0e-8e1f-f7105e1abf4c</code></td>
+<td><code>images/rev-44-*.png</code></td>
+</tr>
+<tr>
+<td>#45</td>
+<td>MMMU-Pro 完成 2/2、准确率 50%；native 文件 <code>mmmu_pro.jsonl</code> 13,201,359 bytes、<code>mmmu_pro.json</code> 13,202,387 bytes，输出目录 26,827,030 bytes 超过 12MB 预算；无 <code>controlled_job_failed</code></td>
+<td>任务 <code>8fb8b1ca-9134-4460-aaf3-586b257a60b7</code>；报告 <code>0142cf30-afa1-4654-be56-e1a9204fe324</code></td>
+<td><code>images/rev-45-*.png</code></td>
+</tr>
+<tr>
+<td>#46</td>
+<td>Pier 任务再次重试并取消触发 follow-up 报告：成功生成 round 3 报告并渲染“部分有效 / DeepSWE 0/1”，未出现 <code>Unsupported unified output contract</code></td>
+<td>任务 <code>703aec9b-301a-45b7-922e-1104c02f86c1</code>；报告 v3 <code>ef90c70e-b13c-43f9-b4cb-9bcb60ef7878</code></td>
+<td><code>images/rev-46-*.png</code></td>
+</tr>
+<tr>
+<td>#47</td>
+<td>构造历史失败/blocked 状态后在浏览器重试 <code>gpqa_diamond:0</code>（round 4）：任务由失败变为已完成，<code>GPQA.blocked=[]</code>，新报告有效；<code>rebuild_through()</code> 对 4 个历史版本回放结果均为 completed，与在线收尾一致</td>
+<td>任务 <code>9587771b-7e32-4252-be7e-163cd1c2cbc4</code>；报告 v4 <code>746cfcfd-b691-421d-abc0-823750f73fb4</code></td>
+<td><code>images/rev-47-*.png</code></td>
+</tr>
+</tbody>
+</table>
+<p>新增/刷新证据文件：<code>run44_rev_api.json</code>、<code>run45_rev_api.json</code>、<code>run46_rev_before.json</code>、<code>run46_rev_after.json</code>、<code>run47_rev_before.json</code>、<code>run47_rev_after.json</code>、<code>db_rev_evidence.txt</code>、<code>evidence45_rev_server_b_files.txt</code>、<code>backfill47_rev.txt</code>、<code>report46_rev_page.txt</code>、<code>run47_rev_report_page.txt</code>。</p>
+<p><img src="images/rev-44-04-task-result.png" alt="#44 刷新验证：任务完成 2/2" /></p>
+<p><img src="images/rev-45-04-task-result.png" alt="#45 刷新验证：MMMU-Pro 完成 2/2" /></p>
+<p><img src="images/rev-46-05-pier-report.png" alt="#46 刷新验证：Pier follow-up 报告生成" /></p>
+<p><img src="images/rev-47-03-task-after-retry-completed.png" alt="#47 刷新验证：重试后任务完成" /></p>
+
+</main></body>
+</html>

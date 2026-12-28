@@ -1,0 +1,6 @@
+{"report_id": "bec288dd-fc80-4f64-9bf7-671eec9e3336", "version": 1, "round": 1, "rebuilt_task": {"state": "completed", "expected_cases": 2, "case_error_count": 0}, "rebuilt_datasets": {"GPQA": {"state": "succeeded", "expected_cases": 2, "case_error_count": 0, "errors": {}, "blocked": [], "diagnostic": null}}}
+{"report_id": "e4d30550-7581-4be2-b938-0e36e0f95242", "version": 2, "round": 2, "rebuilt_task": {"state": "completed", "expected_cases": 2, "case_error_count": 0}, "rebuilt_datasets": {"GPQA": {"state": "succeeded", "expected_cases": 2, "case_error_count": 0, "errors": {}, "blocked": [], "diagnostic": null}}}
+{"report_id": "91d25e42-c717-48ac-946a-65289b2d2a3f", "version": 3, "round": 3, "rebuilt_task": {"state": "completed", "expected_cases": 2, "case_error_count": 0}, "rebuilt_datasets": {"GPQA": {"state": "succeeded", "expected_cases": 2, "case_error_count": 0, "errors": {}, "blocked": [], "diagnostic": null}}}
+{"report_id": "746cfcfd-b691-421d-abc0-823750f73fb4", "version": 4, "round": 4, "rebuilt_task": {"state": "completed", "expected_cases": 2, "case_error_count": 0}, "rebuilt_datasets": {"GPQA": {"state": "succeeded", "expected_cases": 2, "case_error_count": 0, "errors": {}, "blocked": [], "diagnostic": null}}}
+
+STDERR:

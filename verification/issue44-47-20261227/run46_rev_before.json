@@ -1,0 +1,265 @@
+{
+  "job_environments": [
+    {
+      "round": 1,
+      "job_id": "c0b3040a-f90e-436f-991d-fd768d16a535",
+      "dataset": "DeepSWE",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "pier",
+        "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+        "container_id": "407b03fcf37a",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/703aec9b-301a-45b7-922e-1104c02f86c1/c0b3040a-f90e-436f-991d-fd768d16a535"
+      }
+    },
+    {
+      "round": 2,
+      "job_id": "66102477-9f0a-4213-b3be-6c332eef5bfe",
+      "dataset": "DeepSWE",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "pier",
+        "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+        "container_id": null,
+        "state": "not_created",
+        "host_output_path": null
+      }
+    }
+  ],
+  "outcome": {
+    "state": "cancelled",
+    "expected_cases": 1,
+    "case_error_count": 0
+  },
+  "job_retry_enabled": true,
+  "datasets": [
+    {
+      "state": "cancelled",
+      "outcome": {
+        "state": "cancelled",
+        "expected_cases": 1,
+        "case_error_count": 0
+      },
+      "id": "c0b3040a-f90e-436f-991d-fd768d16a535",
+      "task_id": "DeepSWE",
+      "dataset": "DeepSWE",
+      "summary": {
+        "accuracy": null,
+        "validity": "failed",
+        "gate_status": "not_applicable",
+        "failed_cases": 0,
+        "metric_scope": "selected_manifest",
+        "score_source": null,
+        "scored_cases": 0,
+        "subset_scope": "lite",
+        "attempt_count": 0,
+        "missing_cases": 1,
+        "expected_cases": 1,
+        "failed_samples": 0,
+        "observed_cases": 0,
+        "scoring_status": "failed",
+        "token_coverage": {
+          "known_attempts": 0,
+          "total_attempts": 0,
+          "input_tokens_known_sum": null,
+          "output_tokens_known_sum": null
+        },
+        "dataset_samples": 113,
+        "missing_samples": 1,
+        "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+        "expected_samples": 1,
+        "executed_attempts": 0,
+        "metric_conversion": "not_verified",
+        "successful_samples": 0,
+        "upstream_total_score": null,
+        "incomplete_attempt_groups": 0,
+        "verifier_apply_failed_attempts": 0,
+        "progress": {
+          "source": "archived_case_executions",
+          "snapshot_kind": "final",
+          "finish_count": 0,
+          "total_count": 1
+        },
+        "diagnostic": "缺少作业成功或完整尝试组的归档记录"
+      },
+      "started_at": "2026-12-24T07:55:36.291272+00:00",
+      "finished_at": "2026-12-24T08:09:31.972272+00:00",
+      "actual_duration_sec": 835.681,
+      "selected_cases": 1,
+      "execution_environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "host_output_path": "/data/autoeval/outputs/703aec9b-301a-45b7-922e-1104c02f86c1/c0b3040a-f90e-436f-991d-fd768d16a535",
+        "tool": "pier",
+        "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+        "container_id": "407b03fcf37a",
+        "state": "cleaned"
+      }
+    }
+  ],
+  "id": "703aec9b-301a-45b7-922e-1104c02f86c1",
+  "state": "cancelled",
+  "created_at": "2026-12-24T07:55:31.193978+00:00",
+  "updated_at": "2026-12-27T03:55:31.086210+00:00",
+  "cancel_requested_at": "2026-12-27T03:55:30.850167+00:00",
+  "run_mode": "exploration",
+  "snapshot": {
+    "sha256": "568205b19b24e384693433f2608e1b6384c756d4a132c72a70284fcd05193de3",
+    "config_version_id": null,
+    "config_sha256": null,
+    "parameters": null,
+    "tool": null,
+    "profile_id": null,
+    "profile_sha256": null,
+    "max_model_requests": null,
+    "target_id": "db96afca-bb42-4375-9d8b-4ab126ce1f95",
+    "model_version_id": null,
+    "remote_model": "deepseek-flash",
+    "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+    "resource_kind": "customer_ssh",
+    "manifest_id": null,
+    "manifest_sha256": null,
+    "execution_origin": "real",
+    "dataset_concurrency": 1,
+    "sample_count": 1,
+    "online_badcase": false,
+    "dataset_configurations": [
+      {
+        "dataset": "DeepSWE",
+        "compilation_id": "0a0c44b1-7b95-4d4d-a610-6807c08669c9",
+        "manifest_id": "f0a87a78-c6fa-489b-b449-cd3ecde4ff13",
+        "manifest_sha256": "627548cf4d60fbc2e737da304fc1faa87eee562b55793b63fd720b1b8b987ffc",
+        "concurrency": 1,
+        "tool": {
+          "family": "pier",
+          "revision": "3f71c37a46f7a8bc99a4b593a92dc3961b95626e",
+          "source_url": "https://github.com/datacurve-ai/pier",
+          "scorer_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "scorer_reference": "pier_agent/mini-swe-agent",
+          "parallelism_owner": "tool"
+        },
+        "config": {
+          "tool": "pier",
+          "params": {
+            "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+            "path": "/home/yanhe/autoeval-exec/assets/pier_agent/deepswe/0b9fabb/tasks",
+            "timeout": 21600,
+            "api_base": "https://api.deepseek.com/v1",
+            "work_dir": "/work/autoeval/inputs/f5c1350484a1f96a2eca1104c7acfdb9",
+            "agent_env": {
+              "MINISWE_MAX_TOKENS": "384000",
+              "MINISWE_STEP_LIMIT": "500",
+              "MINISWE_MODEL_KWARGS": "{\"temperature\":1.0,\"top_p\":1.0,\"extra_body\":{\"reasoning_effort\":\"max\",\"thinking\":{\"type\":\"enabled\"}}}"
+            },
+            "n_attempts": 1,
+            "task_names": [
+              "abs-module-cache-flags"
+            ],
+            "max_retries": 0,
+            "model_names": [
+              "deepseek-flash"
+            ],
+            "n_concurrent": 1,
+            "python_executable": "/opt/venvs/pier/bin/python",
+            "extra_allowed_hosts": [
+              "api.deepseek.com"
+            ]
+          },
+          "subcommand": "pier_agent"
+        }
+      }
+    ]
+  },
+  "gate_status": "not_applicable",
+  "cleanup": {
+    "state": "not_required",
+    "attempt_count": 0,
+    "last_error_code": null,
+    "next_retry_at": null
+  },
+  "execution_unresolved": false,
+  "events": [
+    {
+      "seq": 2,
+      "type": "running",
+      "created_at": "2026-12-24T07:55:41.206529+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "completed",
+      "created_at": "2026-12-24T08:09:34.005423+00:00"
+    },
+    {
+      "seq": 4,
+      "type": "follow_up_queued",
+      "created_at": "2026-12-27T03:55:26.025048+00:00"
+    },
+    {
+      "seq": 5,
+      "type": "cancelled",
+      "created_at": "2026-12-27T03:55:31.086210+00:00"
+    }
+  ],
+  "report": {
+    "id": "6ea537fb-c324-4ca1-85bc-3926d44a12df",
+    "validity": "partial",
+    "summary": {
+      "accuracy": null,
+      "dataset_count": 1,
+      "failed_samples": 0,
+      "scoring_status": "partial",
+      "dataset_results": [
+        {
+          "summary": {
+            "accuracy": null,
+            "validity": "failed",
+            "gate_status": "not_applicable",
+            "failed_cases": 0,
+            "metric_scope": "selected_manifest",
+            "score_source": null,
+            "scored_cases": 0,
+            "subset_scope": "lite",
+            "attempt_count": 0,
+            "missing_cases": 1,
+            "expected_cases": 1,
+            "failed_samples": 0,
+            "observed_cases": 0,
+            "scoring_status": "failed",
+            "token_coverage": {
+              "known_attempts": 0,
+              "total_attempts": 0,
+              "input_tokens_known_sum": null,
+              "output_tokens_known_sum": null
+            },
+            "dataset_samples": 113,
+            "missing_samples": 1,
+            "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+            "expected_samples": 1,
+            "executed_attempts": 0,
+            "metric_conversion": "not_verified",
+            "successful_samples": 0,
+            "upstream_total_score": null,
+            "incomplete_attempt_groups": 0,
+            "verifier_apply_failed_attempts": 0
+          },
+          "dataset_key": "DeepSWE"
+        }
+      ],
+      "missing_samples": 1,
+      "expected_samples": 1,
+      "executed_attempts": 0,
+      "successful_samples": 0
+    },
+    "sha256": "fd65a48d07fb741447d261df3a8b7979825129dfd94834baa0b3e1933cea1bb8"
+  },
+  "follow_up_enabled": true,
+  "estimate": null,
+  "dataset_report": {
+    "round": 2,
+    "report_id": "6ea537fb-c324-4ca1-85bc-3926d44a12df"
+  },
+  "current_round": 2
+}

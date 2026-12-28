@@ -1,0 +1,335 @@
+{
+  "job_environments": [
+    {
+      "round": 1,
+      "job_id": "ffdb2b15-9736-403a-b300-9c262380ecb2",
+      "dataset": "GPQA",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "d0c739e57bc4",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/9587771b-7e32-4252-be7e-163cd1c2cbc4/ffdb2b15-9736-403a-b300-9c262380ecb2"
+      }
+    },
+    {
+      "round": 2,
+      "job_id": "304139af-1dca-4a66-abbe-12b405fcd358",
+      "dataset": "GPQA",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "de5df0b66b5b",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/9587771b-7e32-4252-be7e-163cd1c2cbc4/304139af-1dca-4a66-abbe-12b405fcd358"
+      }
+    },
+    {
+      "round": 3,
+      "job_id": "f7e115a8-d6f0-451c-9da8-db84f4805d59",
+      "dataset": "GPQA",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "31b6fe4685bd",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/9587771b-7e32-4252-be7e-163cd1c2cbc4/f7e115a8-d6f0-451c-9da8-db84f4805d59"
+      }
+    },
+    {
+      "round": 4,
+      "job_id": "19a93f57-57de-4eeb-bee0-9dc513359e9f",
+      "dataset": "GPQA",
+      "environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "fab5540e6942",
+        "state": "cleaned",
+        "host_output_path": "/data/autoeval/outputs/9587771b-7e32-4252-be7e-163cd1c2cbc4/19a93f57-57de-4eeb-bee0-9dc513359e9f"
+      }
+    }
+  ],
+  "outcome": {
+    "state": "completed",
+    "expected_cases": 2,
+    "case_error_count": 0
+  },
+  "job_retry_enabled": true,
+  "datasets": [
+    {
+      "state": "succeeded",
+      "outcome": {
+        "state": "succeeded",
+        "expected_cases": 2,
+        "case_error_count": 0
+      },
+      "id": "ffdb2b15-9736-403a-b300-9c262380ecb2",
+      "task_id": "GPQA",
+      "dataset": "GPQA",
+      "summary": {
+        "accuracy": 0.0,
+        "validity": "complete",
+        "gate_status": "not_applicable",
+        "failed_cases": 0,
+        "metric_scope": "selected_manifest",
+        "score_source": null,
+        "scored_cases": 2,
+        "subset_scope": "full",
+        "attempt_count": 2,
+        "missing_cases": 0,
+        "expected_cases": 2,
+        "failed_samples": 0,
+        "observed_cases": 2,
+        "scoring_status": "succeeded",
+        "token_coverage": {
+          "known_attempts": 2,
+          "total_attempts": 2,
+          "input_tokens_known_sum": 32,
+          "output_tokens_known_sum": 2
+        },
+        "dataset_samples": 2,
+        "missing_samples": 0,
+        "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+        "expected_samples": 2,
+        "executed_attempts": 2,
+        "metric_conversion": "verified_case_accuracy",
+        "successful_samples": 2,
+        "upstream_total_score": null,
+        "incomplete_attempt_groups": 0,
+        "progress": {
+          "source": "archived_case_executions",
+          "snapshot_kind": "final",
+          "finish_count": 2,
+          "total_count": 2
+        }
+      },
+      "started_at": "2026-12-27T03:47:14.954027+00:00",
+      "finished_at": "2026-12-27T03:49:55.848359+00:00",
+      "actual_duration_sec": 160.894332,
+      "selected_cases": 2,
+      "execution_environment": {
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "host": "179.214.5.2",
+        "host_output_path": "/data/autoeval/outputs/9587771b-7e32-4252-be7e-163cd1c2cbc4/ffdb2b15-9736-403a-b300-9c262380ecb2",
+        "tool": "aisbench",
+        "revision": "8d45087b9a726ff6f4906f1cd2032fa40981deb4",
+        "container_id": "d0c739e57bc4",
+        "state": "cleaned"
+      }
+    }
+  ],
+  "id": "9587771b-7e32-4252-be7e-163cd1c2cbc4",
+  "state": "completed",
+  "created_at": "2026-12-27T03:47:12.205672+00:00",
+  "updated_at": "2026-12-28T07:54:02.224667+00:00",
+  "cancel_requested_at": null,
+  "run_mode": "exploration",
+  "snapshot": {
+    "sha256": "8b717d20fd8910b309ad76f6788be6fadc9796b907fd6718b8ca9666a681a388",
+    "config_version_id": "3970dc4f-3744-47d5-9eee-b460e2af050e",
+    "config_sha256": null,
+    "parameters": {
+      "scope": "full",
+      "top_p": 1.0,
+      "output": 262144,
+      "concurrency": 1,
+      "temperature": 1.0
+    },
+    "tool": {
+      "family": "aisbench",
+      "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
+      "source_url": "https://github.com/AISBench/benchmark",
+      "scorer_sha256": "c3321392c91b7faa3f03988f120f2d9e46a0953efedab70fcbbaafb4a318abd4",
+      "scorer_reference": "ais_bench/benchmark/datasets/gpqa.py",
+      "parallelism_owner": "tool"
+    },
+    "profile_id": null,
+    "profile_sha256": null,
+    "max_model_requests": null,
+    "target_id": "95b96515-0f64-43bd-9c42-19a2c898d174",
+    "model_version_id": null,
+    "remote_model": "mock-model",
+    "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+    "resource_kind": "customer_ssh",
+    "manifest_id": "89401b09-2dec-405f-acd7-76e62d8d5b54",
+    "manifest_sha256": "5ab49a3673e37ce728353b002c36cfda873226479397ae0d14d5a1794457b1da",
+    "execution_origin": "real",
+    "dataset_concurrency": 1,
+    "sample_count": 2,
+    "online_badcase": false,
+    "dataset_configurations": [
+      {
+        "dataset": "GPQA",
+        "compilation_id": "3970dc4f-3744-47d5-9eee-b460e2af050e",
+        "manifest_id": "89401b09-2dec-405f-acd7-76e62d8d5b54",
+        "manifest_sha256": "5ab49a3673e37ce728353b002c36cfda873226479397ae0d14d5a1794457b1da",
+        "concurrency": 1,
+        "tool": {
+          "family": "aisbench",
+          "revision": "525ed1779f50a8ac068b8638771f633a151e769f",
+          "source_url": "https://github.com/AISBench/benchmark",
+          "scorer_sha256": "c3321392c91b7faa3f03988f120f2d9e46a0953efedab70fcbbaafb4a318abd4",
+          "scorer_reference": "ais_bench/benchmark/datasets/gpqa.py",
+          "parallelism_owner": "tool"
+        },
+        "config": {
+          "tool": "ais_bench",
+          "params": {
+            "url": "http://179.214.5.2:18181",
+            "abbr": "e512e4b1-e8e3-4e19-92da-706297ecafc9",
+            "model": "mock-model",
+            "datasets": [
+              "gpqa_gen_0_shot_cot_chat_prompt"
+            ],
+            "work_dir": "/work/autoeval/inputs/223abc8c1fe9b8279b23f1146e19a4fa",
+            "batch_size": 1,
+            "model_type": "vllm_api_general_chat",
+            "max_out_len": 262144,
+            "ais_bench_root": "/benchmark",
+            "max_num_workers": 1,
+            "dump_eval_details": true,
+            "generation_kwargs": {
+              "top_p": 1.0,
+              "temperature": 1.0,
+              "reasoning_effort": "max"
+            },
+            "dataset_test_range": "[0:2]"
+          },
+          "subcommand": "llm_accuracy"
+        }
+      }
+    ]
+  },
+  "gate_status": "not_applicable",
+  "cleanup": {
+    "state": "not_required",
+    "attempt_count": 0,
+    "last_error_code": null,
+    "next_retry_at": null
+  },
+  "execution_unresolved": false,
+  "events": [
+    {
+      "seq": 2,
+      "type": "running",
+      "created_at": "2026-12-27T03:47:18.608346+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "completed",
+      "created_at": "2026-12-27T03:49:57.862593+00:00"
+    },
+    {
+      "seq": 4,
+      "type": "follow_up_queued",
+      "created_at": "2026-12-27T03:50:01.947073+00:00"
+    },
+    {
+      "seq": 5,
+      "type": "running",
+      "created_at": "2026-12-27T03:50:09.173724+00:00"
+    },
+    {
+      "seq": 6,
+      "type": "completed",
+      "created_at": "2026-12-27T03:52:51.193935+00:00"
+    },
+    {
+      "seq": 7,
+      "type": "follow_up_queued",
+      "created_at": "2026-12-27T04:00:11.775505+00:00"
+    },
+    {
+      "seq": 8,
+      "type": "running",
+      "created_at": "2026-12-27T04:00:20.518455+00:00"
+    },
+    {
+      "seq": 9,
+      "type": "completed",
+      "created_at": "2026-12-27T04:03:00.700946+00:00"
+    },
+    {
+      "seq": 10,
+      "type": "follow_up_queued",
+      "created_at": "2026-12-28T07:51:20.270283+00:00"
+    },
+    {
+      "seq": 11,
+      "type": "running",
+      "created_at": "2026-12-28T07:51:26.130654+00:00"
+    },
+    {
+      "seq": 12,
+      "type": "completed",
+      "created_at": "2026-12-28T07:54:02.224667+00:00"
+    }
+  ],
+  "report": {
+    "id": "746cfcfd-b691-421d-abc0-823750f73fb4",
+    "validity": "complete",
+    "summary": {
+      "accuracy": 0.0,
+      "metric_scope": "selected_manifest",
+      "dataset_count": 1,
+      "failed_samples": 0,
+      "scoring_status": "succeeded",
+      "dataset_results": [
+        {
+          "summary": {
+            "accuracy": 0.0,
+            "validity": "complete",
+            "gate_status": "not_applicable",
+            "failed_cases": 0,
+            "metric_scope": "selected_manifest",
+            "score_source": null,
+            "scored_cases": 2,
+            "subset_scope": "full",
+            "attempt_count": 2,
+            "missing_cases": 0,
+            "expected_cases": 2,
+            "failed_samples": 0,
+            "observed_cases": 2,
+            "scoring_status": "succeeded",
+            "token_coverage": {
+              "known_attempts": 2,
+              "total_attempts": 2,
+              "input_tokens_known_sum": 32,
+              "output_tokens_known_sum": 2
+            },
+            "dataset_samples": 2,
+            "missing_samples": 0,
+            "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
+            "expected_samples": 2,
+            "executed_attempts": 2,
+            "metric_conversion": "verified_case_accuracy",
+            "successful_samples": 2,
+            "upstream_total_score": null,
+            "incomplete_attempt_groups": 0
+          },
+          "dataset_key": "GPQA"
+        }
+      ],
+      "missing_samples": 0,
+      "expected_samples": 2,
+      "executed_attempts": 2,
+      "successful_samples": 2
+    },
+    "sha256": "452a3d53198d7b7df5996b5c2b719f571ebd1861954bff6da1459ef30e83ae1d"
+  },
+  "follow_up_enabled": true,
+  "estimate": null,
+  "dataset_report": {
+    "round": 4,
+    "report_id": "746cfcfd-b691-421d-abc0-823750f73fb4"
+  },
+  "current_round": 4
+}
