@@ -3,7 +3,7 @@
 - 验证日期：2026-12-28（Asia/Shanghai）
 - 关联 PR：[#53](https://github.com/AISBench/autoeval-platform/pull/53)
 - 服务器 A：`179.181.1.2`（真实 PostgreSQL + MinIO/S3 + autoeval 平台服务）
-- 分支：`fix/issues-51-52`
+- 分支：`fix/issues-51-52`（已同步主仓 `upstream/main` `05d8146`，合并提交 `3a9766a`）
 
 ![验证摘要](images/01-verification-summary.png)
 
@@ -12,6 +12,7 @@
 - **Issue #51：** follow-up 报告读取与解析上限从 16 MB 提高到 64 MB，平台真实 UI 流程中生成的 **17,500,604 B**（超过原 16 MB 限制）follow-up 报告对象可正常解析和回读；超过 64 MB 仍拒绝。
 - **Issue #52：** 短凭证（4 字符）出现在 `path`、`sha256`、`preview_sha256`、`digest` 等生成元数据时不再误报；平台真实 UI 使用 4 字符凭证模型服务完成 GPQA 2/2 样本任务、结果归档与报告生成；长凭证（8 字符及以上）出现在实际证据正文时仍被拒绝。
 - 自动化测试、真实 PostgreSQL/S3 直接验证与 autoeval 平台 UI 端到端流程均通过；平台重启后 `/health/live` 与 `/health/ready` 正常。
+- 已同步主仓最新 `upstream/main`（`05d8146`）并重新验证：`ruff` 通过、`pytest` **653 passed, 67 skipped**，真实 PostgreSQL/S3 直接复验通过（见 4.1）。
 - 验证使用独立临时 PostgreSQL 数据库（直接基础设施验证）及真实平台数据库/S3（UI 流程验证）；直接验证的临时数据库、测试对象与测试归档记录已清理，平台 UI 验证任务 `84c7dd1a`、`a6ff70fe` 及对应报告保留作为验证证据。
 
 ## 2. 问题与修复
@@ -24,7 +25,7 @@
 ## 3. 自动化测试
 
 - `uv run ruff check .`：通过
-- `uv run pytest -q`：`357 passed, 54 skipped`
+- `uv run pytest -q`：`653 passed, 67 skipped`（同步主仓 `upstream/main` `05d8146` 后）
 - PR checks：Backend（Ruff and pytest）、Frontend（boundaries and build）均成功
 - 新增回归用例：
   - `tests/reporting/test_archive_limits.py`：17 MB 以上 `parse_output` / `read_raw_output` / `read_manifest` 可读取；超过 64 MB 或 SHA-256 不匹配仍拒绝。
@@ -39,9 +40,18 @@
 | #51 | 失败：`ValueError: Unified result exceeds 16 MB` | 通过：`parse_output` 解析 **17,825,970 B**；`read_raw_output` 读取 **17,825,792 B**；完整 `build_follow_up_report` 生成并回读 **17,825,990 B** 合并报告，`validity=complete`、`accuracy=100.0`、`expected_samples=1`。 |
 | #52 | 失败：`ValueError: Credential found in native evidence` | 通过：4 字符凭证 `abcd` 在 `path` / `sha256` / `preview_sha256` / `digest` 中命中时 `archive_native_bundle` 成功写入并回读，证据 `files` 与输入完全一致；8 字符凭证 `abcdef12` 出现在正文时仍抛出 `Credential found in native evidence`，未写入归档记录。 |
 
+### 4.1 主仓同步后复验（upstream/main 05d8146）
+
+- 合并主仓最新 `upstream/main`（`05d8146`）到 `fix/issues-51-52`，合并提交 `3a9766a`；执行 `uv sync --group dev --reinstall-package autoeval-backend` 刷新本地 editable 安装（内置 `autoeval_planner` 包），随后重新运行 `uv run ruff check .` 与 `uv run pytest -q`。
+- 自动化结果：`ruff` 通过；`pytest` **653 passed, 67 skipped**。
+- 真实基础设施复验：将合并后分支源码通过 `PYTHONPATH` 覆盖到服务器 A `autoeval-taskplan-api-1` 容器内执行验证脚本，使用独立临时 PostgreSQL 数据库（迁移至最新 head）与真实 S3 桶 `autoeval-pr11-6a9586b`：
+  - #51：`read_raw_output` 读取 **17,825,792 B**、`parse_output` 解析 **17,825,970 B**、完整 follow-up 构建/回读 **17,825,990 B** 均通过，`validity=complete`、`accuracy=100.0`、`expected_samples=1`。
+  - #52：4 字符凭证在摘要/路径元数据中归档成功且证据原样保留；8 字符凭证出现在正文时仍被拒绝。
+  - 验证输出见 [resync_direct_result.json](resync_direct_result.json)；临时数据库与测试对象已清理。
+
 ## 5. autoeval 平台具体过程截图（真实服务链路）
 
-浏览器通过 SSH 隧道访问服务器 A 内部 HTTP 网关（`127.0.0.1:28080 -> 服务器 A 127.0.0.1:20880`），使用 Playwright + Chrome headless 驱动真实 autoeval 平台 UI。平台后端、Temporal、PostgreSQL、S3 与服务器 B 执行节点/模型服务均为真实运行组件。
+浏览器通过 SSH 隧道访问服务器 A 内部 HTTP 网关（`127.0.0.1:28080 -> 服务器 A 127.0.0.1:20880`），使用 Playwright + Chrome headless 驱动真实 autoeval 平台 UI。平台后端、Temporal、PostgreSQL、S3 与服务器 B 执行节点/模型服务均为真实运行组件。以下平台 UI 流程截图记录了本次修复的端到端验证过程；同步主仓后已通过第 3 节与 4.1 节的自动化及真实 PostgreSQL/S3 直接复验确认最新代码行为一致。
 
 ### 5.1 Issue #52：4 字符凭证在平台中的完整测评流程
 
@@ -101,6 +111,7 @@
 ## 7. 证据文件
 
 - [platform_e2e_result.json](platform_e2e_result.json)：autoeval 平台 UI 真实流程任务/报告 ID、S3 回读大小与截图清单。
+- [resync_direct_result.json](resync_direct_result.json)：同步主仓 `upstream/main` 后使用合并分支源码重新执行的真实 PostgreSQL/S3 验证输出。
 - [after_result.json](after_result.json)：修复后真实 PostgreSQL + S3 直接验证输出。
 - [baseline_result.json](baseline_result.json)：修复前基线异常输出。
 - [server_health.json](server_health.json)：重启后服务与健康检查结果。
