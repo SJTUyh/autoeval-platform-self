@@ -3,7 +3,7 @@
 - 验证日期：2026-12-28（Asia/Shanghai）
 - 关联 PR：[#53](https://github.com/AISBench/autoeval-platform/pull/53)
 - 服务器 A：`179.181.1.2`（真实 PostgreSQL + MinIO/S3 + autoeval 平台服务）
-- 分支：`fix/issues-51-52`（已同步主仓 `upstream/main` `05d8146`，合并提交 `3a9766a`）
+- 分支：`fix/issues-51-52`（已同步主仓 `upstream/main` `05d8146`；检视修复提交 `673cccc`）
 
 ![验证摘要](images/01-verification-summary.png)
 
@@ -12,7 +12,8 @@
 - **Issue #51：** follow-up 报告读取与解析上限从 16 MB 提高到 64 MB，平台真实 UI 流程中生成的 **17,500,604 B**（超过原 16 MB 限制）follow-up 报告对象可正常解析和回读；超过 64 MB 仍拒绝。
 - **Issue #52：** 短凭证（4 字符）出现在 `path`、`sha256`、`preview_sha256`、`digest` 等生成元数据时不再误报；平台真实 UI 使用 4 字符凭证模型服务完成 GPQA 2/2 样本任务、结果归档与报告生成；长凭证（8 字符及以上）出现在实际证据正文时仍被拒绝。
 - 自动化测试、真实 PostgreSQL/S3 直接验证与 autoeval 平台 UI 端到端流程均通过；平台重启后 `/health/live` 与 `/health/ready` 正常。
-- 已同步主仓最新 `upstream/main`（`05d8146`）并重新验证：`ruff` 通过、`pytest` **653 passed, 67 skipped**，真实 PostgreSQL/S3 直接复验通过（见 4.1）。
+- 已同步主仓最新 `upstream/main`（`05d8146`）并重新验证：`ruff` 通过、`pytest` **654 passed, 67 skipped**，真实 PostgreSQL/S3 直接复验通过（见 4.1、4.2）。
+- 已处理 PR #53 检视意见：采纳并修复 `file_sha256` 摘要字段遗漏；对短凭证新增显式字段拒绝约束的检视意见，按设计意图拒绝，保持当前兼容行为（见 4.2）。
 - 验证使用独立临时 PostgreSQL 数据库（直接基础设施验证）及真实平台数据库/S3（UI 流程验证）；直接验证的临时数据库、测试对象与测试归档记录已清理，平台 UI 验证任务 `84c7dd1a`、`a6ff70fe` 及对应报告保留作为验证证据。
 
 ## 2. 问题与修复
@@ -25,11 +26,11 @@
 ## 3. 自动化测试
 
 - `uv run ruff check .`：通过
-- `uv run pytest -q`：`653 passed, 67 skipped`（同步主仓 `upstream/main` `05d8146` 后）
+- `uv run pytest -q`：`654 passed, 67 skipped`（同步主仓 `upstream/main` `05d8146` 并处理检视意见后）
 - PR checks：Backend（Ruff and pytest）、Frontend（boundaries and build）均成功
 - 新增回归用例：
   - `tests/reporting/test_archive_limits.py`：17 MB 以上 `parse_output` / `read_raw_output` / `read_manifest` 可读取；超过 64 MB 或 SHA-256 不匹配仍拒绝。
-  - `tests/planning/test_planning_observations.py`：短凭证出现在路径、摘要字段和元数据时不阻塞归档且证据原样保留；长凭证出现在摘要字段时不误报；长凭证出现在嵌套证据正文时仍拒绝。
+  - `tests/planning/test_planning_observations.py`：短凭证出现在路径、摘要字段和元数据时不阻塞归档且证据原样保留；长凭证出现在摘要字段时不误报；新增大文件 `file_sha256` 单独命中时不阻塞归档的回归用例；长凭证出现在嵌套证据正文时仍拒绝。
 
 ## 4. 真实基础设施验证（修复前后直接验证）
 
@@ -48,6 +49,12 @@
   - #51：`read_raw_output` 读取 **17,825,792 B**、`parse_output` 解析 **17,825,970 B**、完整 follow-up 构建/回读 **17,825,990 B** 均通过，`validity=complete`、`accuracy=100.0`、`expected_samples=1`。
   - #52：4 字符凭证在摘要/路径元数据中归档成功且证据原样保留；8 字符凭证出现在正文时仍被拒绝。
   - 验证输出见 [resync_direct_result.json](resync_direct_result.json)；临时数据库与测试对象已清理。
+
+### 4.2 PR #53 检视意见处理与复验（673cccc）
+
+- **采纳并修复（review 5073327186）**：`_NON_CONTENT_KEYS` 补充平台生成的大文件摘要字段 `file_sha256`。文件超过 64 KiB 时 `archive_output_previews()` 会将该字段并入文件条目，旧逻辑会因长凭证出现在该摘要中误报；修复后仅 `file_sha256` 命中、正文干净时归档成功。已新增回归用例 `test_long_secret_only_in_file_sha256_does_not_block_archive`。
+- **按设计拒绝（review 5073327170）**：该意见主张对短凭证新增 `api_key` 等明确凭证字段的精确匹配拒绝约束。此约束超出 issue #52 的设计意图（短凭证只跳过全文子串检查），且会改变原生预测包含短凭证显式字段时的当前兼容行为，已按用户意见拒绝并在 PR 上回复说明。
+- **复验结果**：`ruff` 通过；`pytest` **654 passed, 67 skipped**；在服务器 A 使用 `673cccc` 源码覆盖执行真实 PostgreSQL/S3 验证，`issue_51` 与 `issue_52` 均通过，并新增断言 `long_secret_file_sha256_digest_allowed=true`；验证输出见 [review_followup_result.json](review_followup_result.json)。临时数据库与测试对象已清理。
 
 ## 5. autoeval 平台具体过程截图（真实服务链路）
 
@@ -112,6 +119,7 @@
 
 - [platform_e2e_result.json](platform_e2e_result.json)：autoeval 平台 UI 真实流程任务/报告 ID、S3 回读大小与截图清单。
 - [resync_direct_result.json](resync_direct_result.json)：同步主仓 `upstream/main` 后使用合并分支源码重新执行的真实 PostgreSQL/S3 验证输出。
+- [review_followup_result.json](review_followup_result.json)：处理 PR 检视意见后（`673cccc`）的自动化与真实 PostgreSQL/S3 复验输出。
 - [after_result.json](after_result.json)：修复后真实 PostgreSQL + S3 直接验证输出。
 - [baseline_result.json](baseline_result.json)：修复前基线异常输出。
 - [server_health.json](server_health.json)：重启后服务与健康检查结果。
