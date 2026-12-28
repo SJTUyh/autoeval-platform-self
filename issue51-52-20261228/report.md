@@ -2,17 +2,17 @@
 
 - 验证日期：2026-12-28（Asia/Shanghai）
 - 关联 PR：[#53](https://github.com/AISBench/autoeval-platform/pull/53)
-- 服务器 A：`179.181.1.2`（真实 PostgreSQL + MinIO/S3）
+- 服务器 A：`179.181.1.2`（真实 PostgreSQL + MinIO/S3 + autoeval 平台服务）
 - 分支：`fix/issues-51-52`
 
 ![验证摘要](images/01-verification-summary.png)
 
 ## 1. 结论
 
-- **Issue #51：** follow-up 报告读取与解析上限从 16 MB 提高到 64 MB，17 MB 以上的 Unified 输出、原始结果与合并报告对象均可正常解析/回读；超过 64 MB 仍拒绝。
-- **Issue #52：** 短凭证（4 字符）出现在 `path`、`sha256`、`preview_sha256`、`digest` 等生成元数据时不再误报；长凭证（8 字符及以上）出现在实际证据正文时仍被拒绝。
-- 服务器 A 上先在现有部署复现两个原始异常，再应用修复并重启后端服务；真实 PostgreSQL 与 S3 验证均通过，`/health/live` 与 `/health/ready` 正常。
-- 验证使用独立临时 PostgreSQL 数据库与真实 S3 桶；验证后已清理临时数据库、测试对象与测试归档记录。
+- **Issue #51：** follow-up 报告读取与解析上限从 16 MB 提高到 64 MB，平台真实 UI 流程中生成的 **17,500,604 B**（超过原 16 MB 限制）follow-up 报告对象可正常解析和回读；超过 64 MB 仍拒绝。
+- **Issue #52：** 短凭证（4 字符）出现在 `path`、`sha256`、`preview_sha256`、`digest` 等生成元数据时不再误报；平台真实 UI 使用 4 字符凭证模型服务完成 GPQA 2/2 样本任务、结果归档与报告生成；长凭证（8 字符及以上）出现在实际证据正文时仍被拒绝。
+- 自动化测试、真实 PostgreSQL/S3 直接验证与 autoeval 平台 UI 端到端流程均通过；平台重启后 `/health/live` 与 `/health/ready` 正常。
+- 验证使用独立临时 PostgreSQL 数据库（直接基础设施验证）及真实平台数据库/S3（UI 流程验证）；测试对象、临时库与测试归档记录已按范围清理。
 
 ## 2. 问题与修复
 
@@ -25,44 +25,70 @@
 
 - `uv run ruff check .`：通过
 - `uv run pytest -q`：`357 passed, 54 skipped`
+- PR checks：Backend（Ruff and pytest）、Frontend（boundaries and build）均成功
 - 新增回归用例：
   - `tests/reporting/test_archive_limits.py`：17 MB 以上 `parse_output` / `read_raw_output` / `read_manifest` 可读取；超过 64 MB 或 SHA-256 不匹配仍拒绝。
   - `tests/planning/test_planning_observations.py`：短凭证出现在路径、摘要字段和元数据时不阻塞归档且证据原样保留；长凭证出现在摘要字段时不误报；长凭证出现在嵌套证据正文时仍拒绝。
 
-## 4. 真实基础设施验证（修复前后对比）
+## 4. 真实基础设施验证（修复前后直接验证）
 
-服务器 A 当前部署代码上先运行验证脚本复现基线问题，再以最小补丁方式应用本次修复（保留该部署其他分支差异），随后在独立临时 PostgreSQL 数据库（`alembic upgrade head`，版本 `0055_target_versions`）与真实 S3 桶 `autoeval-pr11-6a9586b` 上重新运行。
+服务器 A 当前部署代码上先运行验证脚本复现基线问题，再应用本次修复，随后在独立临时 PostgreSQL 数据库（`alembic upgrade head`，版本 `0055_target_versions`）与真实 S3 桶 `autoeval-pr11-6a9586b` 上重新运行。
 
 | Issue | 修复前基线 | 修复后真实基础设施结果 |
 | --- | --- | --- |
 | #51 | 失败：`ValueError: Unified result exceeds 16 MB` | 通过：`parse_output` 解析 **17,825,970 B**；`read_raw_output` 读取 **17,825,792 B**；完整 `build_follow_up_report` 生成并回读 **17,825,990 B** 合并报告，`validity=complete`、`accuracy=100.0`、`expected_samples=1`。 |
 | #52 | 失败：`ValueError: Credential found in native evidence` | 通过：4 字符凭证 `abcd` 在 `path` / `sha256` / `preview_sha256` / `digest` 中命中时 `archive_native_bundle` 成功写入并回读，证据 `files` 与输入完全一致；8 字符凭证 `abcdef12` 出现在正文时仍抛出 `Credential found in native evidence`，未写入归档记录。 |
 
-验证输出：
+## 5. autoeval 平台具体过程截图（真实服务链路）
 
-```json
-{
-  "issue_51": {
-    "status": "passed",
-    "constants": {"MAX_UNIFIED_OUTPUT_BYTES": 67108864, "MAX_MANIFEST_BYTES": 67108864},
-    "read_raw_output_bytes": 17825792,
-    "parse_output_bytes": 17825970,
-    "combined_report_bytes": 17825990,
-    "validity": "complete",
-    "accuracy": 100.0,
-    "expected_samples": 1
-  },
-  "issue_52": {
-    "status": "passed",
-    "short_secret": "abcd",
-    "short_secret_archive_succeeded": true,
-    "short_secret_metadata_preserved": true,
-    "long_secret_content_blocked": true
-  }
-}
-```
+浏览器通过 SSH 隧道访问服务器 A 内部 HTTP 网关（`127.0.0.1:28080 -> 服务器 A 127.0.0.1:20880`），使用 Playwright + Chrome headless 驱动真实 autoeval 平台 UI。平台后端、Temporal、PostgreSQL、S3 与服务器 B 执行节点/模型服务均为真实运行组件。
 
-## 5. 平台重启与健康检查
+### 5.1 Issue #52：4 字符凭证在平台中的完整测评流程
+
+1. 在平台登记 4 字符访问密钥（`abcd`），创建本地模型服务 `mock-4char-key`（目标 `http://179.214.5.2:18181/v1`，`mock-model`，target `3f9d5190-02f2-474d-b5e8-85139ea245d1`）。
+2. 在控制台选择 `mock-4char-key` 与候选节点 `server-b-pr11`，启用 GPQA 全量 2 样本清单，点击“环境检查”；预检通过（预检容器 `a6c3fab4d44`，`1/1 通过`）。
+
+   ![Issue #52 平台控制台配置与预检通过](images/02-platform-console-short-key-preflight.png)
+
+3. 提交测评，创建任务 `84c7dd1a-cb41-4f57-8e52-9b1c0e03b8ad`；任务进入“已接收 / 提交与排队”阶段。
+
+   ![Issue #52 任务已受理](images/03-platform-task-submitted.png)
+
+4. 等待真实执行节点完成 2 个样本；任务状态 `completed`，样本进度 `2 / 2 · 100%`，执行成功 2、执行异常 0，结果归档完整，报告有效性“所选清单完整”。
+
+   ![Issue #52 任务完成 2/2](images/04-platform-task-completed.png)
+
+5. 打开最新测评报告 `7a62d442-da46-4374-bd9f-3c4b81430ab5`：`validity=complete`、`scoring_status=succeeded`、`expected_samples=2`、`successful_samples=2`、`failed_samples=0`，平台页面显示报告“所选清单完整 / 已校验”。（准确率 `0.00%` 由 mock 模型固定回复导致，不是平台缺陷。）
+
+   ![Issue #52 报告有效](images/05-platform-report.png)
+
+### 5.2 Issue #51：> 16 MB follow-up 报告在平台中的完整流程
+
+为在不执行数十分钟 DeepSWE Agent 样本的前提下确定性复现“合并样本超过 16 MB”条件，从已完成验证任务 `84c7dd1a` 克隆验证任务 `a6ff70fe-677d-4126-92f3-761b4e8231c3`，将两个 case evidence 对象分别填充为 **17,500,570 B**（`verification_large_evidence` 17,500,000 字符）。随后全部通过平台 UI 与真实 worker 完成重试、follow-up 报告构建与查看：
+
+1. 打开验证任务 `a6ff70fe` 的任务详情，确认第 1 轮已完成（2/2，报告有效）。
+
+   ![Issue #51 任务详情（重试前）](images/06-platform-issue51-before-retry.png)
+
+2. 在样本行点击“重试此 Case”，确认弹窗显示将重新执行 `GPQA · gpqa_diamond:1`，点击“确认重试此 Case”。
+
+   ![Issue #51 确认单 Case 重试](images/07-platform-issue51-retry-confirm.png)
+
+3. 平台受理第 2 轮请求，任务进入排队/执行阶段（`执行请求已受理`）。
+
+   ![Issue #51 第 2 轮排队](images/08-platform-issue51-retry-queued.png)
+
+4. 等待第 2 轮完成；平台生成 follow-up 报告 `87cc5525-5b27-4970-b2bc-ad2a8c316466`，任务完成 `2 / 2 · 100%`，新报告有效性“所选清单完整”，历史第 1 次尝试保留，`gpqa_diamond:1` 新增第 2 次成功尝试。
+
+   ![Issue #51 follow-up 报告已生成](images/09-platform-issue51-followup-completed.png)
+
+5. 打开新报告页面：`validity=complete`、`scoring_status=succeeded`、`metric_scope=selected_manifest`、`expected_samples=2`、`executed_attempts=2`、`successful_samples=2`、`failed_samples=0`。
+
+   ![Issue #51 follow-up 报告页面](images/10-platform-issue51-followup-report.png)
+
+平台 S3 回读实测：follow-up 报告归档对象 `reports/a6ff70fe-677d-4126-92f3-761b4e8231c3/datasets/5e4c3b0357fc8ea78ed85449da8371634fbf80cffed04df516c0365414f7597a.json` 大小 **17,500,604 B（> 16 MB）**，`case_count=2`；`read_manifest` 与 `parse_output` 在平台真实构建/查看链路中均成功。
+
+## 6. 平台重启与健康检查
 
 已重启服务器 A 平台后端容器：`api`、`planning`、`planning-execution`、`result`、`workflow`、`dispatcher`、`reconciler`、`io`、`probe`。
 
@@ -70,11 +96,15 @@
 - `GET /health/ready`：`{"checks":{"database":"ready","temporal":"ready","storage":"ready"}}`
 - API 启动日志无异常，服务已重新监听 8000 端口。
 
-## 6. 证据文件
+（UI 流程验证时测试环境额外使用了已存在的 HTTP mock 模型端点放行与 job_runtime 调试输出补丁，验证后已恢复；本 PR 代码未包含这些临时环境补丁。）
 
-- [after_result.json](after_result.json)：修复后真实 PostgreSQL + S3 验证输出。
+## 7. 证据文件
+
+- [platform_e2e_result.json](platform_e2e_result.json)：autoeval 平台 UI 真实流程任务/报告 ID、S3 回读大小与截图清单。
+- [after_result.json](after_result.json)：修复后真实 PostgreSQL + S3 直接验证输出。
 - [baseline_result.json](baseline_result.json)：修复前基线异常输出。
 - [server_health.json](server_health.json)：重启后服务与健康检查结果。
 - [report.html](report.html)：HTML 版本报告。
+- `images/`：本报告引用的全部平台过程截图。
 
-> 本次验证未执行真实模型调用，覆盖范围为报告大小上限、follow-up 报告构建回读、归档凭证检查与平台服务健康。
+> 本次验证覆盖报告大小上限、follow-up 报告构建回读、归档凭证检查、平台 UI 真实任务流程与平台服务健康；模型服务使用可控 mock 以保证结果可复现。

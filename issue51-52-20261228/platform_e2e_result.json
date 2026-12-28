@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-12-28T13:05:00+08:00",
+  "platform": "http://127.0.0.1:28080 (SSH tunnel to server A internal gateway 127.0.0.1:20880)",
+  "issue_52": {
+    "model_service": {
+      "name": "mock-4char-key",
+      "target_id": "3f9d5190-02f2-474d-b5e8-85139ea245d1",
+      "base_url": "http://179.214.5.2:18181/v1",
+      "remote_model": "mock-model",
+      "credential_length": 4
+    },
+    "run_id": "84c7dd1a-cb41-4f57-8e52-9b1c0e03b8ad",
+    "state": "completed",
+    "report_id": "7a62d442-da46-4374-bd9f-3c4b81430ab5",
+    "report_validity": "complete",
+    "scoring_status": "succeeded",
+    "expected_samples": 2,
+    "successful_samples": 2,
+    "failed_samples": 0,
+    "accuracy": 0.0,
+    "duration_sec": 158.283577,
+    "screenshots": [
+      "images/02-platform-console-short-key-preflight.png",
+      "images/03-platform-task-submitted.png",
+      "images/04-platform-task-completed.png",
+      "images/05-platform-report.png"
+    ]
+  },
+  "issue_51": {
+    "run_id": "a6ff70fe-677d-4126-92f3-761b4e8231c3",
+    "state": "completed",
+    "operation": "case_retry",
+    "retried_sample": "gpqa_diamond:1",
+    "report_id": "87cc5525-5b27-4970-b2bc-ad2a8c316466",
+    "report_validity": "complete",
+    "scoring_status": "succeeded",
+    "expected_samples": 2,
+    "successful_samples": 2,
+    "failed_samples": 0,
+    "accuracy": 0.0,
+    "duration_sec": 215.0,
+    "seeded_case_evidence_bytes": 17500570,
+    "follow_up_archive": {
+      "object_key": "reports/a6ff70fe-677d-4126-92f3-761b4e8231c3/datasets/5e4c3b0357fc8ea78ed85449da8371634fbf80cffed04df516c0365414f7597a.json",
+      "bytes": 17500604,
+      "case_count": 2,
+      "large_case_padding_bytes": 17500000
+    },
+    "screenshots": [
+      "images/06-platform-issue51-before-retry.png",
+      "images/07-platform-issue51-retry-confirm.png",
+      "images/08-platform-issue51-retry-queued.png",
+      "images/09-platform-issue51-followup-completed.png",
+      "images/10-platform-issue51-followup-report.png"
+    ]
+  },
+  "notes": [
+    "Platform UI screenshots were captured with Playwright + Chrome headless through an SSH tunnel to server A internal gateway.",
+    "Issue #51 seeded a verification run with two 17,500,570-byte case evidence objects so the follow-up report deterministically exceeds the previous 16 MB ceiling; retry execution, reporting, S3 readback and UI rendering all ran through the real platform.",
+    "Issue #52 registered a real platform model service with a 4-character credential and executed a full GPQA 2-sample task on server B through the platform UI."
+  ]
+}
