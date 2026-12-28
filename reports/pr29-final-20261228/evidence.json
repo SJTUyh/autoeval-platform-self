@@ -1,0 +1,397 @@
+{
+  "url": "https://179.181.1.2:24443/",
+  "started_at": "2026-12-28T17:17:13.883136",
+  "flows": {
+    "existing_curve_repeat_auto_plan": {
+      "elapsed_sec": 21.8,
+      "applied": true,
+      "preflight_requests": 1,
+      "probe_requests": 0,
+      "plan_requests": 1,
+      "evaluation_requests": 0,
+      "alerts": [],
+      "plan_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "f8bafb81-22ba-47d9-938d-d90d5a0d1491",
+        "dataset_concurrency": 2,
+        "recommend": true,
+        "tasks": [
+          {
+            "repeat_count": 3,
+            "task_id": "DeepSWE",
+            "dataset": "DeepSWE",
+            "concurrency": null,
+            "compilation_id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+            "manifest_id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "online_badcase": false
+          }
+        ]
+      },
+      "deepswe_repeat": "3",
+      "job_parallel": "2",
+      "deepswe_case_concurrency": "64",
+      "repeat_rows": {
+        "DeepSWE-1": true,
+        "DeepSWE-2": true,
+        "DeepSWE-3": true
+      },
+      "summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 3 个作业 · 339 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 2 个\n样本并行\nDeepSWE 64\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 7秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n最优 task plan 已自动应用\n预计总耗时\n5小时 54分 23秒\n预测区间（P10–P90）\n5小时 16分 13秒 – 6小时 43分 14秒\n置信度：低\n\n不含平台排队及报告分析耗时。\n\nDeepSWE · 第 1 次\n样本并发 64\n单独执行\n1小时 53分 59秒\n计划内耗时\n3小时 32分 48秒\n开始 → 结束\n0秒 → 3小时 32分 48秒\nDeepSWE · 第 2 次\n样本并发 64\n单独执行\n2小时 2分 43秒\n计划内耗时\n4小时 42分 27秒\n开始 → 结束\n0秒 → 4小时 42分 27秒\nDeepSWE · 第 3 次\n样本并发 64\n单独执行\n2小时 2分 48秒\n计划内耗时\n2小时 21分 29秒\n开始 → 结束\n3小时 32分 48秒 → 5小时 54分 17秒\n\n启动优先级：DeepSWE · 最多同时运行 2 个测评作业。并行数据集共享吞吐与资源。\n\n估算来源与限制\nHarbor historical non-LLM overhead is unknown; duration may be underestimated\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "summary_before": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 3 个作业 · 339 个样本\n候选主机\n已选 1 台\n作业并行\n最多 2 个\n样本并行\nDeepSWE 1\n环境检查\n未检查\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评"
+    },
+    "repeat_change_recomputes": {
+      "preflight_count_before": 1,
+      "preflight_count_after": 1,
+      "plan_count_before": 1,
+      "plan_count_after": 2,
+      "probe_requests": 0,
+      "evaluation_requests": 0,
+      "new_plan_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "f8bafb81-22ba-47d9-938d-d90d5a0d1491",
+        "dataset_concurrency": 1,
+        "recommend": true,
+        "tasks": [
+          {
+            "task_id": "DeepSWE",
+            "dataset": "DeepSWE",
+            "concurrency": 64,
+            "compilation_id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+            "manifest_id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "online_badcase": false
+          }
+        ]
+      },
+      "deepswe_repeat": "1",
+      "job_parallel": "1",
+      "deepswe_case_concurrency": "64",
+      "repeat_rows": {
+        "DeepSWE-2": false,
+        "DeepSWE-3": false
+      },
+      "summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 1 个作业 · 113 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 1 个独立容器\n作业并行\n最多 1 个\n样本并行\nDeepSWE 64\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 7秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n最优 task plan 已自动应用\n预计总耗时\n1小时 58分 4秒\n预测区间（P10–P90）\n1小时 41分 23秒 – 2小时 22分 0秒\n置信度：低\n\n不含平台排队及报告分析耗时。\n\nDeepSWE\n样本并发 64\n单独执行\n1小时 58分 12秒\n计划内耗时\n1小时 58分 12秒\n开始 → 结束\n0秒 → 1小时 58分 12秒\n\n执行顺序：DeepSWE · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nHarbor historical non-LLM overhead is unknown; duration may be underestimated\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "manual_adjust": {
+        "heading": "最优 task plan 已自动应用（已手动调整）",
+        "deepswe_case_concurrency": "4",
+        "plan_requests_after_adjust": 2,
+        "plan_requests_before_adjust": 2
+      }
+    },
+    "manual_estimate": {
+      "estimate_before": "暂无可靠估算",
+      "estimate_after": "4小时 22分 21秒",
+      "plan_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "f8bafb81-22ba-47d9-938d-d90d5a0d1491",
+        "dataset_concurrency": 1,
+        "recommend": false,
+        "tasks": [
+          {
+            "task_id": "DeepSWE",
+            "dataset": "DeepSWE",
+            "concurrency": 4,
+            "compilation_id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+            "manifest_id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "online_badcase": false
+          }
+        ]
+      },
+      "summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 1 个作业 · 113 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 1 个独立容器\n作业并行\n最多 1 个\n样本并行\nDeepSWE 4\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 7秒\n预计总耗时\n4小时 22分 21秒\n不含排队及报告分析耗时\n重新估算\n获取优化建议\n查看当前参数耗时依据\n最优 task plan 已自动应用（已手动调整）\n预计总耗时\n1小时 58分 4秒\n预测区间（P10–P90）\n1小时 41分 23秒 – 2小时 22分 0秒\n置信度：低\n\n不含平台排队及报告分析耗时。\n\nDeepSWE\n样本并发 64\n单独执行\n1小时 58分 12秒\n计划内耗时\n1小时 58分 12秒\n开始 → 结束\n0秒 → 1小时 58分 12秒\n\n执行顺序：DeepSWE · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nHarbor historical non-LLM overhead is unknown; duration may be underestimated\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "advice_plan_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "f8bafb81-22ba-47d9-938d-d90d5a0d1491",
+        "dataset_concurrency": 1,
+        "recommend": true,
+        "tasks": [
+          {
+            "task_id": "DeepSWE",
+            "dataset": "DeepSWE",
+            "concurrency": 4,
+            "compilation_id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+            "manifest_id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "online_badcase": false
+          }
+        ]
+      },
+      "advice_summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 1 个作业 · 113 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 1 个独立容器\n作业并行\n最多 1 个\n样本并行\nDeepSWE 4\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 7秒\n预计总耗时\n4小时 22分 21秒\n不含排队及报告分析耗时\n重新估算\n获取优化建议\n查看当前参数耗时依据\n最优 task plan 已自动应用（已手动调整）\n预计总耗时\n1小时 58分 4秒\n预测区间（P10–P90）\n1小时 41分 23秒 – 2小时 22分 0秒\n置信度：低\n\n不含平台排队及报告分析耗时。\n\nDeepSWE\n样本并发 64\n单独执行\n1小时 58分 12秒\n计划内耗时\n1小时 58分 12秒\n开始 → 结束\n0秒 → 1小时 58分 12秒\n\n执行顺序：DeepSWE · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nHarbor historical non-LLM overhead is unknown; duration may be underestimated\n优化建议（尚未采纳）\n查看优化建议与参数差异\n采纳参数建议\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评"
+    },
+    "no_curve_auto_probe_success": {
+      "elapsed_sec": 71.6,
+      "probing_seen": true,
+      "applied": true,
+      "probe_success_message": true,
+      "new_curve_id": "49126d98-8cbd-45d2-b3e0-1d1686327cb3",
+      "preflight_requests": 1,
+      "probe_requests": 1,
+      "plan_requests": 1,
+      "evaluation_requests": 0,
+      "probe_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "concurrency": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "prompt_tokens": 512,
+        "max_tokens": 512
+      },
+      "plan_body": {
+        "target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "49126d98-8cbd-45d2-b3e0-1d1686327cb3",
+        "dataset_concurrency": 1,
+        "recommend": true,
+        "tasks": [
+          {
+            "task_id": "DeepSWE",
+            "dataset": "DeepSWE",
+            "concurrency": null,
+            "compilation_id": "67ea1baf-b8fd-4053-a17e-617dcd37979e",
+            "manifest_id": "46d82a31-3f06-42c5-88ce-967098d013ad",
+            "online_badcase": false
+          }
+        ]
+      },
+      "job_parallel": "1",
+      "deepswe_case_concurrency": "64",
+      "summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 1 个作业 · 113 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 1 个独立容器\n作业并行\n最多 1 个\n样本并行\nDeepSWE 64\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 0秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n\n自动吞吐探测完成，已自动选用新吞吐曲线并计算最优 task plan。\n\n最优 task plan 已自动应用\n预计总耗时\n4小时 22分 16秒\n预测区间（P10–P90）\n3小时 45分 13秒 – 5小时 15分 4秒\n置信度：低\n\n不含平台排队及报告分析耗时。\n\nDeepSWE\n样本并发 64\n单独执行\n4小时 22分 17秒\n计划内耗时\n4小时 22分 17秒\n开始 → 结束\n0秒 → 4小时 22分 17秒\n\n执行顺序：DeepSWE · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nHarbor historical non-LLM overhead is unknown; duration may be underestimated\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "alerts": []
+    },
+    "no_curve_auto_probe_failure": {
+      "elapsed_sec": 47.7,
+      "failure_reminder": true,
+      "failure_texts": [
+        "自动吞吐探测失败：远端探测执行失败。未计算最优 task plan，请展开「吞吐曲线与主动探测」重试，或手动选择/导入吞吐曲线。"
+      ],
+      "preflight_requests": 1,
+      "probe_requests": 1,
+      "plan_requests": 0,
+      "evaluation_requests": 0,
+      "submit_enabled": true,
+      "probe_body": {
+        "target_id": "e2de4030-525f-4fc5-8af0-108c322646b1",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "concurrency": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "prompt_tokens": 512,
+        "max_tokens": 512
+      },
+      "summary": "任务摘要\n模型服务\ndeepseek-flash\n测评范围\n1 个数据集 · 1 个作业 · 113 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 1 个独立容器\n作业并行\n最多 1 个\n样本并行\nDeepSWE 1\n环境检查\n1/1 通过\n排队耗时 0秒\n检查耗时 7秒\n预计总耗时\n暂无可靠估算\n未提供吞吐曲线；可直接按当前配置发起测评\n重新估算\n获取优化建议\n\n自动吞吐探测失败：远端探测执行失败。未计算最优 task plan，请展开「吞吐曲线与主动探测」重试，或手动选择/导入吞吐曲线。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "detail_screenshot": "images/17-flow5-probe-failed-detail.png",
+      "alerts": [
+        "自动吞吐探测失败：远端探测执行失败。未计算最优 task plan，请展开「吞吐曲线与主动探测」重试，或手动选择/导入吞吐曲线。"
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "images/01-flow1-config-deepswe3.png",
+      "caption": "流程 1：DeepSWE 全量 113 样本×3，选择已有吞吐曲线"
+    },
+    {
+      "file": "images/02-flow1-running.png",
+      "caption": "流程 1：环境检查与自动寻优运行中"
+    },
+    {
+      "file": "images/03-flow1-auto-applied.png",
+      "caption": "流程 1：环境检查通过后自动应用最优 task plan（3 个作业）"
+    },
+    {
+      "file": "images/04-flow1-auto-applied-summary.png",
+      "caption": "流程 1：任务摘要与自动应用的最优方案"
+    },
+    {
+      "file": "images/05-flow2-repeat1-recomputed.png",
+      "caption": "流程 2：DeepSWE 测评次数 3→1 后复用预检并自动重算（1 个作业）"
+    },
+    {
+      "file": "images/06-flow2-recomputed-summary.png",
+      "caption": "流程 2：重算后的任务摘要与方案"
+    },
+    {
+      "file": "images/07-flow2-manual-adjust.png",
+      "caption": "流程 2：手动修改 DeepSWE 样本并发后标记「已手动调整」，不覆盖用户修改"
+    },
+    {
+      "file": "images/08-flow3-manual-estimate.png",
+      "caption": "流程 3：手动「重新估算」仍可用并返回预计总耗时"
+    },
+    {
+      "file": "images/09-flow3-manual-advice.png",
+      "caption": "流程 3：手动「获取优化建议」仍可用并展示未采纳建议"
+    },
+    {
+      "file": "images/10-flow4-config-no-curve.png",
+      "caption": "流程 4：未选择吞吐来源，配置 DeepSWE 全量×1"
+    },
+    {
+      "file": "images/11-flow4-auto-probe-running.png",
+      "caption": "流程 4：环境检查通过后自动触发吞吐探测"
+    },
+    {
+      "file": "images/12-flow4-auto-probe-applied.png",
+      "caption": "流程 4：探测成功后自动选用新曲线并应用最优 task plan"
+    },
+    {
+      "file": "images/13-flow4-auto-probe-summary.png",
+      "caption": "流程 4：自动探测成功后的任务摘要"
+    },
+    {
+      "file": "images/14-flow5-config-old-target.png",
+      "caption": "流程 5：未选择吞吐来源，使用余额不足的旧模型服务触发自动探测失败"
+    },
+    {
+      "file": "images/15-flow5-auto-probe-failed.png",
+      "caption": "流程 5：自动探测失败后在页面提醒用户"
+    },
+    {
+      "file": "images/16-flow5-auto-probe-failed-summary.png",
+      "caption": "流程 5：失败提醒与回退后的任务摘要"
+    },
+    {
+      "file": "images/17-flow5-probe-failed-detail.png",
+      "caption": "流程 5：展开吞吐曲线与主动探测查看失败详情"
+    }
+  ],
+  "updated_at": "2026-12-28T17:20:52.598208",
+  "finished_at": "2026-12-28T17:20:52.598208",
+  "status": "passed",
+  "deployment": {
+    "url": "https://179.181.1.2:24443/",
+    "server_a": "179.181.1.2 (yanhe@179.181.1.2)",
+    "server_b": "179.214.5.2 (评测机 SSH 资源 381f33f2-098d-48ee-beb5-b65b4410af13)",
+    "branch": "feat/autoeval-task-planner @ ce04478（含 07437d9/d8cb5da 第二轮检视修复、27d8b30 合并 main 79b209f、f23c8e7/ce04478 合并迁移）",
+    "backend_check": "容器内 /pr11/src/autoeval_planner 导入成功；本地全量 pytest 605 passed / 67 skipped，规划回归 239 passed / 1 skipped，ruff 通过；PR checks（Backend Ruff+pytest 含 PostgreSQL 迁移到 0062 head，Frontend boundaries+build）success；健康检查 database/temporal/storage ready",
+    "frontend_asset": "index-Ca8ABkZA.js / index-lvLEWEhJ.css（frontend 1.2.2，与 PR 分支构建一致）",
+    "normalized_specs_flag": "AE_PLANNING_NORMALIZED_SPECS 默认 false（浏览器验证走原始解析路径；归一化双路径由后端等价测试覆盖）",
+    "environment_note": "服务器 B 锚定容器 autoeval-taskplan-planning-anchor（8b1c19c352ac...，镜像 sha256:c2e8ce405e97...）持续运行，planning-containers.json 指向该容器并保留既有 GPQA/MMMU executors 配置与只读挂载；本轮 7 个规划/探测作业均在该锚定容器内执行。合并最新 main 79b209f（含 PR #42/#50）后存在两个 0061 迁移 head，补充 0062_merge_asset_report_heads 空合并迁移恢复单一 head；服务器 A 数据库确认两个 0061 schema 列已存在后 stamp 至 0062 head，alembic upgrade head 干净通过。gateway 已放行当前 VPN 出口 IP 1.2.3.224（配置备份 gateway.conf.bak-before-allow-20261228）。GPQA/MMMU smoke 资产预检沿用既有环境配置，端到端仍用可预检通过的 DeepSWE pier 资产覆盖 5 个场景。"
+  },
+  "backend_jobs": {
+    "flow1_preflight": {
+      "id": "d3337b9a-88ac-4514-a2ff-2e5a79eafd36",
+      "kind": "preflight",
+      "state": "completed"
+    },
+    "flow1_plan": {
+      "id": "a2562f49-460e-4111-a661-e3706a44f8c1",
+      "kind": "plan",
+      "state": "completed",
+      "recommend": true,
+      "dataset_order": [
+        "DeepSWE"
+      ],
+      "dataset_concurrency": 2,
+      "case_concurrency": {
+        "DeepSWE": 64,
+        "repeat_1_1": 64,
+        "repeat_1_2": 64,
+        "repeat_1_3": 64
+      }
+    },
+    "flow2_plan": {
+      "id": "708c8ad9-9b71-407f-9550-4104e048b098",
+      "kind": "plan",
+      "state": "completed",
+      "recommend": true,
+      "dataset_order": [
+        "DeepSWE"
+      ],
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "DeepSWE": 64
+      }
+    },
+    "flow3_estimate_plan": {
+      "id": "01b40a31-49a9-490e-9d53-0aab8318b717",
+      "kind": "plan",
+      "state": "completed",
+      "recommend": false,
+      "dataset_order": [
+        "DeepSWE"
+      ],
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "DeepSWE": 4
+      }
+    },
+    "flow3_advice_plan": {
+      "id": "82904ea7-ef2b-46f5-85e1-a6d375f2d9e8",
+      "kind": "plan",
+      "state": "completed",
+      "recommend": true,
+      "dataset_order": [
+        "DeepSWE"
+      ],
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "DeepSWE": 64
+      }
+    },
+    "flow4_preflight": {
+      "id": "cc3d1e09-eaea-4b10-acee-1a867a39ffd0",
+      "kind": "preflight",
+      "state": "completed"
+    },
+    "flow4_probe": {
+      "id": "f63961a7-c124-48d0-97f0-a0605ebb8f1f",
+      "kind": "probe",
+      "state": "completed",
+      "throughput_profile_id": "49126d98-8cbd-45d2-b3e0-1d1686327cb3"
+    },
+    "flow4_plan": {
+      "id": "3e6440ed-45d5-4a42-82d7-1d538bf70f2f",
+      "kind": "plan",
+      "state": "completed",
+      "recommend": true,
+      "dataset_order": [
+        "DeepSWE"
+      ],
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "DeepSWE": 64
+      }
+    },
+    "flow5_preflight": {
+      "id": "02b86ced-71a9-49cc-a6b2-3981c6f9ee8e",
+      "kind": "preflight",
+      "state": "completed"
+    },
+    "flow5_probe": {
+      "id": "93c7328f-2803-4a8a-9645-e8f0c437e509",
+      "kind": "probe",
+      "state": "failed",
+      "reason": "remote_probe_failed"
+    }
+  }
+}
