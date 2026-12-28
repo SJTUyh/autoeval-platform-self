@@ -1,0 +1,103 @@
+{
+  "issue_56_missing_binding_preflight": {
+    "job_id": "6197d46d-d3d7-49b4-b8a4-9a63e6e0e419",
+    "state": "completed",
+    "execution_ready": false,
+    "blocking_reasons": [
+      "planning_container_missing"
+    ],
+    "blocking_details": [
+      {
+        "code": "planning_container_missing",
+        "title": "固定规划容器未登记",
+        "action": "重新部署该资源以自动创建并登记固定规划容器，或在受保护配置中登记容器 ID 与镜像 ID 后重新预检。",
+        "detail": "资源 381f33f2-098d-48ee-beb5-b65b4410af13 在 planning config 中没有固定规划容器绑定（Selected SSH resource has no pinned planning container）。"
+      }
+    ],
+    "dataset_checks": [
+      {
+        "dataset": "GPQA",
+        "blocking_reasons": [
+          "planning_container_missing"
+        ],
+        "blocking_details": [
+          {
+            "code": "planning_container_missing",
+            "title": "固定规划容器未登记",
+            "action": "重新部署该资源以自动创建并登记固定规划容器，或在受保护配置中登记容器 ID 与镜像 ID 后重新预检。",
+            "detail": "资源 381f33f2-098d-48ee-beb5-b65b4410af13 在 planning config 中没有固定规划容器绑定（Selected SSH resource has no pinned planning container）。"
+          }
+        ]
+      }
+    ]
+  },
+  "issue_56_58_restored_preflight": {
+    "job_id": "62f9749c-2ad1-40bc-a4df-906f9375ed83",
+    "state": "completed",
+    "execution_ready": true,
+    "planner_ready": true,
+    "max_probe_concurrency": 576,
+    "cpu_cores": 72,
+    "mem_mb": 448887,
+    "process_limit": -1,
+    "blocking_reasons": []
+  },
+  "issue_58_probe_levels_8_16_32_64": {
+    "job_id": "235a8cbe-a59b-4085-895f-fa6bc5f197a4",
+    "state": "completed",
+    "result": {
+      "progress": {
+        "stage": "archiving",
+        "job_id": "235a8cbe-a59b-4085-895f-fa6bc5f197a4",
+        "elapsed_sec": 1.133,
+        "observed_at": "2026-12-28T14:31:16.591485+00:00",
+        "total_levels": 4,
+        "completed_levels": 4,
+        "current_concurrency": null
+      },
+      "throughput_profile_id": "ce5b0f3d-3c5a-41f2-bae8-b9f7ee06d8a8"
+    }
+  },
+  "issue_57_ui_jobs": {
+    "preflight": {
+      "job_id": "fc8ef861-a0a8-47ba-bd9c-c86e8aee7ed5",
+      "state": "completed",
+      "execution_ready": true,
+      "max_probe_concurrency": 576,
+      "created_at": "2026-12-28T14:44:35.398137+00:00",
+      "updated_at": "2026-12-28T14:45:06.488367+00:00"
+    },
+    "probe": {
+      "job_id": "15b08bea-b2b6-45b2-9672-52c61597eedc",
+      "state": "completed",
+      "throughput_profile_id": "fbf902aa-f8d1-4857-9eb9-6b15693392d6",
+      "created_at": "2026-12-28T14:45:08.243296+00:00",
+      "updated_at": "2026-12-28T14:45:15.686649+00:00"
+    },
+    "plan": {
+      "job_id": "15862b67-132a-49d1-b037-97569cad04d0",
+      "state": "completed",
+      "artifact_id": "63e379a2-3aad-4249-a09a-dca129799333",
+      "created_at": "2026-12-28T14:45:17.235028+00:00",
+      "updated_at": "2026-12-28T14:45:35.243082+00:00",
+      "dataset_order": [
+        "GPQA"
+      ],
+      "case_concurrency": {
+        "GPQA": 2
+      },
+      "warnings": [
+        "GPQA: 按 case_count=2 重采样历史分布（历史唯一 case 数=11744）"
+      ],
+      "conditional": false,
+      "confidence": "high",
+      "gpqa_source_runs": 189
+    }
+  },
+  "images": [
+    "01-preflight-planning-container-missing.png",
+    "02-preflight-passed-planning-binding.png",
+    "03-probe-concurrency-8-64-completed.png",
+    "04-plan-completed-with-large-history.png"
+  ]
+}
