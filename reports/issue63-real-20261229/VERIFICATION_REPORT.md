@@ -5,13 +5,13 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 验证提交 | `0f9cb57`（含 `537179a` 首轮实现 + `0f9cb57` 检视修复，分支 `fix/issue-63-taskplan-consolidated`，基于 `upstream/main` `7335591`） |
+| 验证提交 | `71f6c8b`（含 `537179a` 首轮实现、`0f9cb57` 检视修复与合并 `upstream/main` `4a7400e`，分支 `fix/issue-63-taskplan-consolidated`） |
 | 验证日期 | 2026-12-29（Asia/Shanghai） |
 | 真实平台 | https://179.181.1.2:24443/（已部署 `0f9cb57` 后端/前端，前端版本 1.2.3，资源 `index-CB20DqIR.js` / `index-DsELglxb.css`） |
 | 评测节点 | 服务器 B `179.214.5.2`，SSH 资源 `381f33f2-098d-48ee-beb5-b65b4410af13` |
 | 锚定容器 | `autoeval-taskplan-planning-anchor`，ID `8b1c19c352acafd5452ee493a2e72abb95a551a16b7d75c38a359ee09a41770a`，镜像 `sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7` |
 | 模型服务 | 平台已登记本地模型服务 `mock-4char-key`（`mock-model`，`http://179.214.5.2:18181/v1`，target `3f9d5190-02f2-474d-b5e8-85139ea245d1`） |
-| 部署备份 | `backend.bak.before-issue63-20261229183115`、`dist.bak.before-issue63-20261229183115`、数据库 dump `autoeval-issue63-20261229183115.dump` |
+| 部署备份 | `backend.bak.before-issue63-20261229183954`、`dist.bak.before-issue63-20261229183954`、数据库 dump `autoeval-issue63-20261229183954.dump` |
 | 归档证据 | `evidence.json` + `images/`（9 张真实页面截图） |
 
 ## 一、检视意见处理
@@ -29,7 +29,7 @@
 | 项目 | 命令 | 结果 |
 | --- | --- | --- |
 | 后端静态检查 | `cd backend && uv run ruff check .` | 通过 |
-| 后端全量测试 | `cd backend && uv run pytest -q` | **689 passed, 71 skipped** |
+| 后端全量测试 | `cd backend && uv run pytest -q` | **701 passed, 71 skipped** |
 | 规划专项 | `cd backend && uv run pytest -q tests/planning` | **254 passed, 1 skipped** |
 | 前端类型检查/构建/边界 | `npm run typecheck`、`npm run build`、`npm run check:boundaries` | 通过（1.2.3） |
 | 浏览器回归（模拟接口） | `AE_BROWSER_TEST=1 uv run pytest -q tests/browser_checks` | **40 passed, 2 skipped** |
@@ -49,8 +49,9 @@
 
 - `alembic upgrade head` 通过；compose 服务全部启动；`http://127.0.0.1:8000/health/ready` 返回 `database/temporal/storage = ready`。
 - `planning-containers.json` 宿主机、api、planning 三处 sha256 一致（`14b9d0b0134987785265bb0b0a8dee8695acfb921bad80fc1d465e7759a5e7d4`）；API 容器 `autoeval_planner.__version__=0.1.0`。
+- 合并 `upstream/main` `4a7400e`（PR #65）：`planning_transport.py` 的 `/dev/shm` 实现以主分支版本为准（额外捕获 `TimeoutError`），`planning_runtime.py` 补充 `environment_memory_unavailable` 阻塞说明；合并后后端全量 `701 passed, 71 skipped`，规划专项 `254 passed, 1 skipped`。
 - 容器内代码核对（`/pr11/src`）：
-  - `planning_runtime.py:1927`：`build_opener(NoRedirect(), urllib.request.ProxyHandler({}))`
+  - `planning_runtime.py:1934`：`build_opener(NoRedirect(), urllib.request.ProxyHandler({}))`
   - `planning_transport.py:878/959`：`_aisbench_shm_size` 与 `--shm-size`
   - `planning_worker.py:244/555/566/1011`：`execution_mode=="local"` 判断/写入、`asyncio.to_thread(calculate, ...)`、`min(settings.poll_seconds, 0.5)`
   - `routes.py:605/611` 与 `probe.py:44`：`probe_request_budget` 预算登记
@@ -66,8 +67,8 @@
 | 总并发默认/校验 | 默认 `8`；填 `0` 显示「总并发数须为 1 至 1024 的整数。」并禁用环境检查 |
 | 自动规划载荷 | `total_concurrency=3`、`recommend=true`、`repeat_count=3`、`manifest_id=8ef15074…` |
 | 预检与页面 | 预检 `1/1 通过`；自动应用最优 task plan：作业并行 1、MMMU-Pro 样本并发 2（总在途 2 ≤ 3）；无告警、未发探测、未提交测评 |
-| 服务端真实计划作业 | `c12e46c7-108b-47e9-8603-0e19a5707167` completed；报告 `dataset_concurrency=1`、`case_concurrency={"MMMU_Pro":2,"repeat_1_1":2,"repeat_1_2":2,"repeat_1_3":2}` |
-| 页面耗时 | 点击到自动应用 36.03s，其中包含新完成的环境预检约 31s；计划计算在预检完成后约 1s 内完成 |
+| 服务端真实计划作业 | `b8f834ad-a054-40c8-8643-2bb87b22ad97` completed；报告 `dataset_concurrency=1`、`case_concurrency={"MMMU_Pro":2,"repeat_1_1":2,"repeat_1_2":2,"repeat_1_3":2}` |
+| 页面耗时 | 点击到自动应用 35.56s，其中包含新完成的环境预检约 31s；计划计算在预检完成后约 1s 内完成 |
 
 截图：`images/01-total-concurrency-validation.png`、`02-flow1-config-mmmu-repeat3-total3.png`、`03-flow1-auto-plan-applied.png`、`04-flow1-summary-applied.png`
 
@@ -79,37 +80,37 @@
 | --- | --- |
 | 自动探测请求 | `{"concurrency":[2],"adaptive":false,"prompt_tokens":512,"max_tokens":512,...}` |
 | ProbeProgress | 点击后任务摘要立即出现 pending 卡片；完成后展开高级设置显示「探测完成 · 已完成 1/1 档」 |
-| 探测作业 | `ab8c4fee-124b-4ef6-9870-c62aae5ed9aa` completed；结果 `throughput_profile_id=9e43aa98-d1b8-4c5d-b899-be2b33b2c1ce`、`progress={"stage":"archiving","total_levels":1,"completed_levels":1,"current_concurrency":null}`；新曲线仅含档位 `[2]` |
-| 自动规划 | 载荷 `total_concurrency=2`；作业 `82f9d002-ee0a-4f25-a064-2a72409eeda7` completed，服务端耗时 **0.434s**；应用作业并行 1、样本并发 2（总在途 2 ≤ 2）；页面提示「自动吞吐探测完成」，无告警、未提交测评 |
+| 探测作业 | `517adbb7-5e14-4b47-bbb0-6698cbfd4258` completed；结果 `throughput_profile_id=42b59e13-9ee4-4e90-a319-ba0ce966e8c0`、`progress={"stage":"archiving","total_levels":1,"completed_levels":1,"current_concurrency":null}`；新曲线仅含档位 `[2]` |
+| 自动规划 | 载荷 `total_concurrency=2`；作业 `558126bb-5687-4778-a767-e017f562cf83` completed，服务端耗时 **0.504s**；应用作业并行 1、样本并发 2（总在途 2 ≤ 2）；页面提示「自动吞吐探测完成」，无告警、未提交测评 |
 
 截图：`images/05-flow2-config-no-curve-total2.png`、`06-flow2-auto-probe-summary-progress.png`、`07-flow2-auto-probe-plan-applied.png`、`08-flow2-summary-applied.png`、`09-flow2-probe-progress-card.png`
 
 ### 3.4 直连规划 API：总并发对比与延迟（真实服务器计算）
 
-复用有效预检快照（MMMU 1730 预检 `2297ee40-3e60-4ac2-97e3-c7da71b9f820`，服务器 B 仅挂载 smoke 2 样本数据，因此 `execution_ready=false`、`planner_ready=true`，规划计算真实执行）：
+复用有效预检快照（MMMU 1730 预检 `1d588b6b-26a1-4452-b811-5c952894676c`，服务器 B 仅挂载 smoke 2 样本数据，因此 `execution_ready=false`、`planner_ready=true`，规划计算真实执行）：
 
 **MMMU 全量 1730 样本×repeat=3（Issue #63 样例，曲线健康上限 64）：**
 
 | total_concurrency | 服务端耗时 (created→updated) | dataset_concurrency | 每任务并发 | 最大在途 | simulation.runs | plan 作业 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 未传（无上限） | 1.739s | 3 | 64 / 64 / 64 | **192** | 5 | `1be921b7-5942-4899-bd91-3f249a0d8e07` |
-| 64 | 1.175s | 1 | 64 / 64 / 64 | **64** | 5 | `e53b1a23-29b8-42f1-921f-28a22c4ee15b` |
-| 2 | 1.393s | 1 | 2 / 2 / 2 | **2** | 5 | `6fd9e415-ea97-41c6-b53b-da6ae943b186` |
+| 未传（无上限） | 1.551s | 3 | 64 / 64 / 64 | **192** | 5 | `d312ad20-8d26-47ea-acda-3d19e4a01039` |
+| 64 | 1.475s | 1 | 64 / 64 / 64 | **64** | 5 | `9a189302-90a8-4560-81f2-0f881d115886` |
+| 2 | 1.480s | 1 | 2 / 2 / 2 | **2** | 5 | `1b968ab9-9713-43fd-98cb-fc8437895120` |
 
 **MMMU 全量 2 样本×repeat=3（页面可完整预检通过输入）：**
 
 | total_concurrency | 服务端耗时 | dataset_concurrency | 每任务并发 | 最大在途 | plan 作业 |
 | --- | --- | --- | --- | --- | --- |
-| 未传（无上限） | 0.248s | 3 | 2 / 2 / 2 | **6** | `026c934a-e326-47be-972a-ab973feed0eb` |
-| 4 | 0.340s | 2 | 2 / 2 / 2 | **4** | `5237faf9-06a6-4ca2-9e11-fc7e88c77a9b` |
-| 2 | 0.519s | 1 | 2 / 2 / 2 | **2** | `fbb4c6bb-43c8-40fa-acd2-6033f95dd954` |
+| 未传（无上限） | 0.543s | 3 | 2 / 2 / 2 | **6** | `21aec02b-6adc-4219-a67c-0e074dd238f7` |
+| 4 | 0.529s | 2 | 2 / 2 / 2 | **4** | `b0fcae36-50dd-416d-a289-9393064221f8` |
+| 2 | 0.403s | 1 | 2 / 2 / 2 | **2** | `33f2071b-02e8-4a90-a93a-08471a906576` |
 
-6 个真实 plan 作业服务端耗时 **0.248–1.739s，均 <5s**；流程 2 真实自动计划作业 **0.434s**；1730×3 的 `simulation.runs` 自动降为 5。
+6 个真实 plan 作业服务端耗时 **0.403–1.551s，均 <5s**；流程 2 真实自动计划作业 **0.504s**；1730×3 的 `simulation.runs` 自动降为 5。
 
 ### 3.5 AISBench `/dev/shm` 与代理绕过
 
 - 服务器 B `MemTotal=506523324416`，按 1/8 设置 `--shm-size=63315415552` 字节（约 58.97 GiB，容量上限非预留）；真实 AISBench 预检容器创建路径通过。
-- 容器内 `planning_runtime.py:1927` 已部署 `ProxyHandler({})`；真实私网 endpoint `http://179.214.5.2:18181/v1` 自动探测成功，未产生外部付费模型调用；评测容器既有 `NO_PROXY` 逻辑未改动。
+- 容器内 `planning_runtime.py:1934` 已部署 `ProxyHandler({})`；真实私网 endpoint `http://179.214.5.2:18181/v1` 自动探测成功，未产生外部付费模型调用；评测容器既有 `NO_PROXY` 逻辑未改动。
 
 ## 四、真实页面截图（关键步骤）
 
