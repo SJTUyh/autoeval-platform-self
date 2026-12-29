@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | #60「[bug] Badcase 历史匹配按标准配置判定；旧标准历史不可直接比较」 |
 | PR | #61（`fix/issue-60-badcase-standard-history` → `main`） |
-| 验证提交 | `d3bdc41` fix(reporting): badcase 历史按标准配置匹配且仅使用已审核结果 |
+| 验证提交 | `d3bdc41` fix(reporting): badcase 历史按标准配置匹配且仅使用已审核结果；`00d56a8` fix(reporting): 按报告版本取已审核历史分数并优化候选缓存 |
 | 验证日期 | 2026-12-29 |
 | 真实平台 | https://179.181.1.2:24443/（已部署 `d3bdc41`，验证后已还原临时审核状态） |
 | 本地报告 | `reports/issue60-badcase-standard-history-20261229/`（含 evidence.json 与截图） |
@@ -21,7 +21,7 @@
 | 层级 | 命令 | 结果 |
 | --- | --- | --- |
 | 后端静态检查 | `cd backend && uv run ruff check .` | 通过 |
-| 后端全量测试 | `cd backend && uv run pytest -q` | **658 passed, 67 skipped** |
+| 后端全量测试 | `cd backend && uv run pytest -q` | **666 passed, 67 skipped** |
 | 前端类型检查 | `cd frontend && npm run typecheck` | 通过 |
 | 前端模块边界 | `cd frontend && npm run check:boundaries` | 通过 |
 | 前端构建 | `cd frontend && npm run build` | 通过（版本 `1.2.2`） |
@@ -36,6 +36,8 @@
 - `test_standard_identity_reads_standard_config_and_caches`：标准配置身份读取与缓存；
 - `test_section_cases_cache_reuses_archive_reads`、`test_history_section_cache_reuses_snapshot_projection`：section case 与历史 section 缓存复用；
 - `test_legacy_snapshot_config_matches_current_task_context`：`same_config` 忽略 target_id 与 concurrency。
+
+> 第二轮检视意见修复后新增/更新回归见第八章。
 
 ## 三、真实平台验证
 
@@ -133,3 +135,33 @@ uv run pytest -q tests/browser_checks -rs
 - `images/issue60-gpqa-pending-excluded.png`
 - `images/issue60-gpqa-badcase-history.png`
 - `images/issue60-deepswe-badcase-history.png`
+
+## 八、PR 检视意见处理与第二轮验证（`00d56a8`）
+
+### 8.1 检视意见处理结果
+
+| 检视意见 | 来源 | 处理决定与实现 |
+| --- | --- | --- |
+| `r5081705872` 已审核历史取分应使用报告版本 archive/case_index，而非固定首轮记录 | Libotry | **采纳**：匹配的已审核历史优先按报告版本 `archive` / `case_index` 取分与 attempt（`verified_report_body(verify_case_evidence=False)` + 版本 archive cases），仅无归档或归档不可用旧格式回退 `case_execution_record` 首轮记录；补充 `test_approved_history_prefers_archive_score_and_attempt`、`test_approved_history_falls_back_when_archive_unavailable` |
+| `r5081705876` 旧快照有 `repeat_index` 无 `repeat_count` 时分数条目丢失序号 | Libotry | **已修复**：历史条目在任务/小节显式提供 `repeat_index` 时始终保留解析后的 `history_repeat`，不依赖 `repeat_count`；补充 `test_old_snapshot_repeat_without_repeat_count_keeps_repeat_index`，详情/导出按该序号读取证据与目录 |
+| `r5081705881` 命中的已审核历史应按版本校验归档，校验失败排除 | Libotry | **未采纳（按用户兼容性决策）**：新增归档校验并排除校验失败报告属于收紧校验，会使归档暂不可用的已审核历史退出历史对比，破坏当前兼容性。保留快照预筛选 + 已审核判断；仅清理不可达的 `approved_only`/旧校验分支，归档可用时优先用于取分，不可用时回退数据库记录并保留历史 |
+| `r5081705886` 摘要缺失时两个空摘要会被当成同一标准 | Libotry | **已修复**：`standard_config.json` 缺少 `sha256` 时按 `discover()` 规则对 UTF-8 `raw` 原文计算 SHA-256；仍无法取得可靠摘要时返回 `None` 不参与匹配；补充真实 raw-only 形状回归 `test_standard_identity_raw_only_standard_config_hashes_content` |
+| `r5081705890` 历史条目缺少当次 `remote_model`，导出历史推理写成了当前模型别名 | Libotry | **已修复**：历史分数条目携带历史快照 `remote_model`；导出历史 `inference.json` 与 `/badcase-case` 历史条目使用该值（缺失为空串）；补充 `serving-green` 历史模型导出回归 |
+| `r5081705898` 历史匹配放开 repeat 后缓存键仍含 `repeat_index` 导致重复查询，且存在未使用 trace 查询 | Libotry | **已修复**：请求内历史缓存键改为 `(dataset_key, 标准身份签名)`；历史记录回退只查 `case_execution_record` 分数与 attempt，不再调用 `trace_statuses`；补充 10×10 重复测评回归，断言历史结果复用且 `session.scalars()` 为 10 次（原 200 次） |
+| `r5081705902` section case 缓存保留完整 `raw`（推理/轨迹）导致内存放大 | Libotry | **已修复**：对比缓存仅保存剔除 `raw` 的轻量字段，增加 64 MiB 总预算与单条 4 MiB 上限，超大归档跳过缓存；详情/导出按需读取完整原文（`report_case` 直接读取 full cases）；补充 `test_section_cases_cache_strips_raw_and_skips_oversized`、`test_report_case_reads_full_raw_payload` |
+| `r5082593127` 历史按 `sample_id` 匹配时核对冻结样本 `sha256` | hustjcg | **未采纳（按用户兼容性决策）**：增加样本摘要比对属于新增匹配约束，可能排除同 ID 但摘要不同或旧历史缺少摘要的记录；保持既有 `sample_id` 匹配规则 |
+| `r5082599765` 冷启动应先按当前数据集/审核状态筛选候选，再批量查询未缓存标准身份 | hustjcg | **已修复**：`_history_entries` 先按当前报告数据集与子任务 `approved` 状态筛选，再对未缓存 `input_id` 去重后一次批量查询；补充 `test_history_entries_prefilters_dataset_review_and_batches_identities` |
+
+### 8.2 第二轮自动化验证（`00d56a8`）
+
+- 后端：`uv run ruff check .` 通过；`uv run pytest -q` **666 passed, 67 skipped**（较 `d3bdc41` 的 658 项新增 8 项回归）。
+- 前端：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 通过。
+- 浏览器：`AE_BROWSER_TEST=1` 运行 `backend/tests/browser_checks` **38 passed, 2 skipped**。
+
+### 8.3 第二轮真实平台复验
+
+- 部署 `00d56a8` 至 `https://179.181.1.2:24443/`。
+- 临时恢复审核状态后再次请求对比接口（验证后已还原全部 75 份报告为 `pending`）：
+  - GPQA 当前报告 `746cfcfd…` 返回 `200`（约 `0.76s`），历史报告 2 份（`1b1ed488…`、`c2f6eb73…`），样本 `gpqa_diamond:0` 历史 `n=2`、`mean=1.0`，历史条目携带 `review_status=approved`、`remote_model=deepseek-flash`、`attempt_no=1`；
+  - DeepSWE 当前报告 `0cf6fb82…` 返回 `200`（约 `0.26s`），仅匹配同标准配置历史 `210149ce…` 1 份，`b207323d…` 因标准配置摘要不同被排除；
+  - 重新采集图 1~图 3 页面截图，确认页面展示与数据还原状态一致：图 1 全部 pending 时有效历史报告为 0，图 2 GPQA 2 份已审核历史，图 3 DeepSWE 1 份已审核历史。

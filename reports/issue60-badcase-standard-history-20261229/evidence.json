@@ -2,11 +2,11 @@
   "captured_at": "2026-12-29",
   "issue": "https://github.com/AISBench/autoeval-platform/issues/60",
   "pull_request": "https://github.com/AISBench/autoeval-platform/pull/61",
-  "commit": "d3bdc41",
+  "commit": "00d56a8",
   "platform": "https://179.181.1.2:24443/",
   "automated": {
     "backend_ruff": "passed",
-    "backend_pytest": "658 passed, 67 skipped",
+    "backend_pytest": "666 passed, 67 skipped",
     "frontend_typecheck": "passed",
     "frontend_boundaries": "passed",
     "frontend_build": "passed",
@@ -38,8 +38,13 @@
       "current_run_id": "9587771b-7e32-4252-be7e-163cd1c2cbc4",
       "status": 200,
       "elapsed_sec": 0.58,
-      "history_policy_review_statuses": ["approved"],
-      "history_policy_excluded_review_statuses": ["pending", "revoked"],
+      "history_policy_review_statuses": [
+        "approved"
+      ],
+      "history_policy_excluded_review_statuses": [
+        "pending",
+        "revoked"
+      ],
       "history_total_reports": 0,
       "history_approved_reports": 0,
       "history_pending_reports": 0
@@ -62,7 +67,10 @@
       "sample_id": "gpqa_diamond:0",
       "history_n": 2,
       "history_mean": 1.0,
-      "history_review_statuses": ["approved", "approved"],
+      "history_review_statuses": [
+        "approved",
+        "approved"
+      ],
       "history_coverage": 0.5
     },
     "deepswe_standard_identity_exclusion": {
@@ -74,11 +82,15 @@
       "elapsed_sec": 0.04,
       "history_total_reports": 1,
       "history_approved_reports": 1,
-      "history_report_ids": ["210149ce-6136-4e5f-971b-21350b93e76f"],
+      "history_report_ids": [
+        "210149ce-6136-4e5f-971b-21350b93e76f"
+      ],
       "sample_id": "abs-module-cache-flags",
       "history_n": 1,
       "history_mean": 1.0,
-      "history_review_statuses": ["approved"],
+      "history_review_statuses": [
+        "approved"
+      ],
       "history_coverage": 1.0
     },
     "data_restored": {
@@ -96,5 +108,55 @@
     "images/issue60-gpqa-pending-excluded.png",
     "images/issue60-gpqa-badcase-history.png",
     "images/issue60-deepswe-badcase-history.png"
-  ]
+  ],
+  "review_fixes_00d56a8": {
+    "commit": "00d56a8",
+    "accepted": [
+      "r5081705872 按报告版本 archive/case_index 取分与 attempt，归档不可用回退首轮记录",
+      "r5081705876 旧快照显式 repeat_index 无 repeat_count 时保留 history_repeat",
+      "r5081705886 standard_config 摘要缺失时按 UTF-8 raw 计算 SHA-256，无法取得则返回 None",
+      "r5081705890 历史条目携带 remote_model，导出/详情使用历史模型别名",
+      "r5081705898 历史缓存按数据集+标准身份复用，历史记录回退不查 trace",
+      "r5081705902 section case 缓存去 raw 并增加总字节/单条上限，详情导出按需读原文",
+      "r5082599765 先按数据集/approved 预筛选候选，再批量查询未缓存 input_id"
+    ],
+    "rejected_for_compatibility": [
+      {
+        "comment": "r5081705881",
+        "reason": "新增归档校验并排除失败报告会收紧校验、排除归档暂不可用的已审核历史"
+      },
+      {
+        "comment": "r5082593127",
+        "reason": "新增冻结样本 sha256 比对属于新增匹配约束，可能排除旧历史/缺摘要记录"
+      }
+    ],
+    "backend": "666 passed, 67 skipped",
+    "browser": "38 passed, 2 skipped",
+    "real_platform_recheck": {
+      "commit": "00d56a8",
+      "gpqa": {
+        "report_id": "746cfcfd-b691-421d-abc0-823750f73fb4",
+        "status": 200,
+        "elapsed_sec": 0.76,
+        "approved_reports": 2,
+        "history_report_ids": [
+          "1b1ed488-8d16-43eb-a7b6-6fac3134b329",
+          "c2f6eb73-3cf8-49e0-bd82-9e6aa832a21f"
+        ],
+        "remote_model": "deepseek-flash",
+        "history_n": 2,
+        "history_mean": 1.0
+      },
+      "deepswe": {
+        "report_id": "0cf6fb82-4dc2-437d-be4a-3ec687b58fc1",
+        "status": 200,
+        "elapsed_sec": 0.26,
+        "approved_reports": 1,
+        "history_report_ids": [
+          "210149ce-6136-4e5f-971b-21350b93e76f"
+        ]
+      },
+      "restored_all_pending_count": 75
+    }
+  }
 }
