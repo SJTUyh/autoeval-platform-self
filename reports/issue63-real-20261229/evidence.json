@@ -1,0 +1,1127 @@
+{
+  "url": "https://179.181.1.2:24443/",
+  "started_at": "2026-12-29T08:54:01.218680+00:00",
+  "flows": {
+    "ui_existing_curve_total3_mmmu_repeat3": {
+      "default_total_concurrency": "8",
+      "validation_blocker": true,
+      "validation_disabled": true,
+      "elapsed_sec": 34.93,
+      "applied": true,
+      "preflight_requests": 1,
+      "probe_requests": 0,
+      "plan_requests": 1,
+      "plan_body": {
+        "target_id": "3f9d5190-02f2-474d-b5e8-85139ea245d1",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "1dbca3ce-42d2-4443-a814-864979571117",
+        "dataset_concurrency": 2,
+        "total_concurrency": 3,
+        "recommend": true,
+        "tasks": [
+          {
+            "repeat_count": 3,
+            "task_id": "MMMU_Pro",
+            "dataset": "MMMU-Pro",
+            "concurrency": null,
+            "compilation_id": "9f76e3dd-bf1c-48d5-9a65-3c8470a79be2",
+            "manifest_id": "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+            "online_badcase": false
+          }
+        ]
+      },
+      "mmmu_case_concurrency": "2",
+      "job_parallel": "1",
+      "check_done": true,
+      "server_plan_job": {
+        "id": "b938c79d-7860-48eb-bc5f-bf369527fb64",
+        "state": "completed",
+        "total_concurrency": "3",
+        "created_at": "2026-12-29T08:53:58.984084+00:00",
+        "updated_at": "2026-12-29T08:54:30.255394+00:00",
+        "result": {
+          "report": {
+            "plan": {
+              "timeline": [
+                {
+                  "end_sec": 4.53,
+                  "task_id": "repeat_1_1",
+                  "start_sec": 0.0,
+                  "duration_sec": 4.53
+                },
+                {
+                  "end_sec": 9.05,
+                  "task_id": "repeat_1_2",
+                  "start_sec": 4.53,
+                  "duration_sec": 4.52
+                },
+                {
+                  "end_sec": 9.13,
+                  "task_id": "repeat_1_3",
+                  "start_sec": 9.05,
+                  "duration_sec": 0.08
+                }
+              ],
+              "dataset_order": [
+                "MMMU_Pro"
+              ],
+              "case_concurrency": {
+                "MMMU_Pro": 2,
+                "repeat_1_1": 2,
+                "repeat_1_2": 2,
+                "repeat_1_3": 2
+              },
+              "execution_groups": [
+                {
+                  "tasks": [
+                    "repeat_1_1",
+                    "repeat_1_2",
+                    "repeat_1_3"
+                  ],
+                  "config_path": null,
+                  "max_num_workers": 1
+                }
+              ],
+              "dataset_concurrency": 1,
+              "suggested_adaptor_overrides": {
+                "repeat_1_1": {
+                  "batch_size": 2
+                },
+                "repeat_1_2": {
+                  "batch_size": 2
+                },
+                "repeat_1_3": {
+                  "batch_size": 2
+                }
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "repeat_1_1",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 1,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 4.53,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 0.0,
+                "scheduled_duration_sec": 4.53,
+                "standalone_duration_sec": 4.5,
+                "declared_case_concurrency": null
+              },
+              {
+                "task_id": "repeat_1_2",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 2,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 9.05,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 4.53,
+                "scheduled_duration_sec": 4.52,
+                "standalone_duration_sec": 4.5,
+                "declared_case_concurrency": null
+              },
+              {
+                "task_id": "repeat_1_3",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 3,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 9.13,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 9.05,
+                "scheduled_duration_sec": 0.08,
+                "standalone_duration_sec": 0.1,
+                "declared_case_concurrency": null
+              }
+            ],
+            "estimate": {
+              "range": {
+                "p10_sec": 4.4,
+                "p50_sec": 9.2,
+                "p90_sec": 12.2
+              },
+              "utilization": 0.0182,
+              "total_duration_sec": 9.2
+            },
+            "warnings": [
+              "MMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）"
+            ],
+            "resources": {
+              "peak": {
+                "cpu": 1.04,
+                "mem_mb": 1056.0,
+                "disk_gb": 0.0,
+                "networks": 0.0
+              },
+              "per_task": {
+                "repeat_1_1": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                },
+                "repeat_1_2": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                },
+                "repeat_1_3": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                }
+              },
+              "binding_resource": "cpu",
+              "resource_limited": false,
+              "max_feasible_case_concurrency": {
+                "repeat_1_1": 2730,
+                "repeat_1_2": 2730,
+                "repeat_1_3": 2730
+              }
+            },
+            "confidence": "high",
+            "simulation": {
+              "runs": 100,
+              "seed": 20261111,
+              "throughput_cv": 0.1,
+              "evaluated_candidates": 1,
+              "simulated_candidates": 1
+            },
+            "conditional": false,
+            "alternatives": [],
+            "generated_at": "2026-12-29T08:54:30+00:00",
+            "input_sha256": "fe3af032a75245fc71002c000729a486ab0a9832c2e09163607b4f21f27c940c",
+            "schema_version": 1,
+            "target_service": {
+              "model": "mock-model",
+              "base_url": "http://179.214.5.2:18181/v1"
+            },
+            "planner_revision": "bundled-0.1.0",
+            "throughput_source": {
+              "type": "probe",
+              "curve": [
+                {
+                  "ttft_sec": 0.0124,
+                  "decode_tps": 160.0,
+                  "error_rate": 0.0,
+                  "concurrency": 8
+                },
+                {
+                  "ttft_sec": 0.009,
+                  "decode_tps": 320.0,
+                  "error_rate": 0.0,
+                  "concurrency": 16
+                },
+                {
+                  "ttft_sec": 0.0429,
+                  "decode_tps": 620.97,
+                  "error_rate": 0.0,
+                  "concurrency": 32
+                },
+                {
+                  "ttft_sec": 0.1928,
+                  "decode_tps": 1108.153,
+                  "error_rate": 0.0,
+                  "concurrency": 64
+                }
+              ],
+              "model": "mock-model",
+              "effort": null,
+              "decode_tps": 1108.153,
+              "measured_at": "2026-12-29T07:24:40+00:00",
+              "prefill_tps": null,
+              "max_concurrency": 64
+            },
+            "resource_assumption": {
+              "mode": "server",
+              "mem_mb": 359129.6,
+              "server": "selected",
+              "source": "autoeval-preflight",
+              "disk_gb": 416.6,
+              "headroom": 0.2,
+              "networks": 16,
+              "cpu_cores": 57.6,
+              "captured_at": "2026-12-29T08:55:01.124775+00:00",
+              "network_pool": null
+            },
+            "representative_duration_sec": 9.13
+          },
+          "artifact_id": "0ee77680-25d7-4fa0-b481-ae0bc68d9387",
+          "resource_sha256": "3174dadca324888b09bc3e897acb8ef5a54d6ca9bfc3cd2d3e9f611b47d1e75c"
+        }
+      },
+      "server_plan_dataset_concurrency": 1,
+      "server_plan_case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 0秒\n检查耗时 31秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n9秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "alerts": []
+    },
+    "ui_auto_probe_total2_and_auto_plan": {
+      "elapsed_sec": 17.38,
+      "progress_seen": "等待调度\n已等待：0分17秒\n探测任务：2ff3b2d3-5204-43f2-93d6-2f9270257074\n尚未执行，以上为排队等待时间，不是模型执行耗时。创建于 2026/12/29 16:54:43\n等待档位进度，不估算百分比\n等待协调进程接收，尚未开始模型请求",
+      "progress_screenshot": "images/06-flow2-auto-probe-summary-progress.png",
+      "success_message": true,
+      "applied": true,
+      "new_curve_id": "f2c43a62-4db3-4c0c-97e9-94fa7a8ec1cf",
+      "probe_body": {
+        "target_id": "3f9d5190-02f2-474d-b5e8-85139ea245d1",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "concurrency": [
+          2
+        ],
+        "adaptive": false,
+        "prompt_tokens": 512,
+        "max_tokens": 512
+      },
+      "plan_body": {
+        "target_id": "3f9d5190-02f2-474d-b5e8-85139ea245d1",
+        "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
+        "resource_kind": "customer_ssh",
+        "resource_ids": [
+          "381f33f2-098d-48ee-beb5-b65b4410af13"
+        ],
+        "throughput_profile_id": "f2c43a62-4db3-4c0c-97e9-94fa7a8ec1cf",
+        "dataset_concurrency": 2,
+        "total_concurrency": 2,
+        "recommend": true,
+        "tasks": [
+          {
+            "repeat_count": 3,
+            "task_id": "MMMU_Pro",
+            "dataset": "MMMU-Pro",
+            "concurrency": null,
+            "compilation_id": "9f76e3dd-bf1c-48d5-9a65-3c8470a79be2",
+            "manifest_id": "8ef15074-f7f1-41f2-850d-2bb07e11eca6",
+            "online_badcase": false
+          }
+        ]
+      },
+      "mmmu_case_concurrency": "2",
+      "job_parallel": "1",
+      "probe_job": {
+        "id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
+        "state": "completed",
+        "result": {
+          "progress": {
+            "stage": "archiving",
+            "job_id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
+            "elapsed_sec": 0.01,
+            "observed_at": "2026-12-29T08:55:20.704962+00:00",
+            "total_levels": 1,
+            "completed_levels": 1,
+            "current_concurrency": null
+          },
+          "throughput_profile_id": "f2c43a62-4db3-4c0c-97e9-94fa7a8ec1cf"
+        },
+        "created_at": "2026-12-29T08:54:43.401789+00:00",
+        "updated_at": "2026-12-29T08:54:50.650533+00:00"
+      },
+      "plan_job": {
+        "id": "74b5c803-24d9-4800-bd75-de8c9d582a5e",
+        "state": "completed",
+        "result": {
+          "report": {
+            "plan": {
+              "timeline": [
+                {
+                  "end_sec": 4.52,
+                  "task_id": "repeat_1_1",
+                  "start_sec": 0.0,
+                  "duration_sec": 4.52
+                },
+                {
+                  "end_sec": 9.04,
+                  "task_id": "repeat_1_2",
+                  "start_sec": 4.52,
+                  "duration_sec": 4.52
+                },
+                {
+                  "end_sec": 9.11,
+                  "task_id": "repeat_1_3",
+                  "start_sec": 9.04,
+                  "duration_sec": 0.07
+                }
+              ],
+              "dataset_order": [
+                "MMMU_Pro"
+              ],
+              "case_concurrency": {
+                "MMMU_Pro": 2,
+                "repeat_1_1": 2,
+                "repeat_1_2": 2,
+                "repeat_1_3": 2
+              },
+              "execution_groups": [
+                {
+                  "tasks": [
+                    "repeat_1_1",
+                    "repeat_1_2",
+                    "repeat_1_3"
+                  ],
+                  "config_path": null,
+                  "max_num_workers": 1
+                }
+              ],
+              "dataset_concurrency": 1,
+              "suggested_adaptor_overrides": {
+                "repeat_1_1": {
+                  "batch_size": 2
+                },
+                "repeat_1_2": {
+                  "batch_size": 2
+                },
+                "repeat_1_3": {
+                  "batch_size": 2
+                }
+              }
+            },
+            "tasks": [
+              {
+                "task_id": "repeat_1_1",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 1,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 4.52,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 0.0,
+                "scheduled_duration_sec": 4.52,
+                "standalone_duration_sec": 4.5,
+                "declared_case_concurrency": null
+              },
+              {
+                "task_id": "repeat_1_2",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 2,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 9.04,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 4.52,
+                "scheduled_duration_sec": 4.52,
+                "standalone_duration_sec": 4.5,
+                "declared_case_concurrency": null
+              },
+              {
+                "task_id": "repeat_1_3",
+                "group_id": "MMMU_Pro",
+                "task_type": "ais_bench/llm_accuracy",
+                "case_count": 2,
+                "config_path": null,
+                "dataset_key": "MMMU-Pro",
+                "source_runs": [
+                  "04a1bd93-168a-4538-a2f3-46ceb55d81d3",
+                  "0bdef5b6-0fac-43a0-b8e9-78b73672c305",
+                  "65138cf1-4c66-4f7d-b783-f275b1c92e0b",
+                  "72c9f4ae-2233-4546-b2da-e9a237a17c61",
+                  "73334af8-d489-4a84-b8a5-75493cad158d",
+                  "8fb8b1ca-9134-4460-aaf3-586b257a60b7",
+                  "befe5b7d-70cd-4fba-8d00-35cdcbbf2e34",
+                  "f1afc693-8d5d-415e-a68c-9cf498c39e5b",
+                  "f2953e9d-8b8a-41cc-b0a0-766c4f64684d"
+                ],
+                "data_quality": "history",
+                "repeat_count": 3,
+                "repeat_index": 3,
+                "dataset_alias": "mmmu_pro_options10_base64_gen",
+                "source_task_id": "MMMU_Pro",
+                "case_concurrency": 2,
+                "scheduled_end_sec": 9.11,
+                "input_tokens_total": 275,
+                "output_tokens_total": 77,
+                "scheduled_start_sec": 9.04,
+                "scheduled_duration_sec": 0.07,
+                "standalone_duration_sec": 0.1,
+                "declared_case_concurrency": null
+              }
+            ],
+            "estimate": {
+              "range": {
+                "p10_sec": 4.4,
+                "p50_sec": 9.2,
+                "p90_sec": 12.2
+              },
+              "utilization": 0.5049,
+              "total_duration_sec": 9.2
+            },
+            "warnings": [
+              "MMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）"
+            ],
+            "resources": {
+              "peak": {
+                "cpu": 1.04,
+                "mem_mb": 1056.0,
+                "disk_gb": 0.0,
+                "networks": 0.0
+              },
+              "per_task": {
+                "repeat_1_1": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                },
+                "repeat_1_2": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                },
+                "repeat_1_3": {
+                  "source": "default",
+                  "cpu_base": 1.0,
+                  "mem_mb_base": 1024,
+                  "cpu_per_case": 0.02,
+                  "mem_mb_per_case": 16,
+                  "disk_gb_per_case": 0.0,
+                  "networks_per_case": 0,
+                  "max_feasible_case_concurrency": 2730
+                }
+              },
+              "binding_resource": "cpu",
+              "resource_limited": false,
+              "max_feasible_case_concurrency": {
+                "repeat_1_1": 2730,
+                "repeat_1_2": 2730,
+                "repeat_1_3": 2730
+              }
+            },
+            "confidence": "high",
+            "simulation": {
+              "runs": 100,
+              "seed": 20261111,
+              "throughput_cv": 0.1,
+              "evaluated_candidates": 1,
+              "simulated_candidates": 1
+            },
+            "conditional": false,
+            "alternatives": [],
+            "generated_at": "2026-12-29T08:54:55+00:00",
+            "input_sha256": "d33a41373923a9b31286379ca2bd19ce4017baab2ddda86e26f0a2df891cebd7",
+            "schema_version": 1,
+            "target_service": {
+              "model": "mock-model",
+              "base_url": "http://179.214.5.2:18181/v1"
+            },
+            "planner_revision": "bundled-0.1.0",
+            "throughput_source": {
+              "type": "probe",
+              "curve": [
+                {
+                  "ttft_sec": 0.0069,
+                  "decode_tps": 40.0,
+                  "error_rate": 0.0,
+                  "concurrency": 2
+                }
+              ],
+              "model": "mock-model",
+              "effort": null,
+              "decode_tps": 40.0,
+              "measured_at": "2026-12-29T08:55:20+00:00",
+              "prefill_tps": null,
+              "max_concurrency": 2
+            },
+            "resource_assumption": {
+              "mode": "server",
+              "mem_mb": 359129.6,
+              "server": "selected",
+              "source": "autoeval-preflight",
+              "disk_gb": 416.6,
+              "headroom": 0.2,
+              "networks": 16,
+              "cpu_cores": 57.6,
+              "captured_at": "2026-12-29T08:55:01.124775+00:00",
+              "network_pool": null
+            },
+            "representative_duration_sec": 9.11
+          },
+          "artifact_id": "ecf0a481-9013-4bcc-928f-8caf73882237",
+          "resource_sha256": "3174dadca324888b09bc3e897acb8ef5a54d6ca9bfc3cd2d3e9f611b47d1e75c"
+        },
+        "created_at": "2026-12-29T08:54:54.843982+00:00",
+        "updated_at": "2026-12-29T08:54:55.252169+00:00"
+      },
+      "plan_dataset_concurrency": 1,
+      "plan_case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "curve_levels": [
+        2
+      ],
+      "curve": {
+        "model": "mock-model",
+        "notes": "concurrency=2: 缺少 usage，输出 token 为估算值",
+        "effort": null,
+        "levels": [
+          {
+            "ttft_sec": 0.0069,
+            "decode_tps": 40.0,
+            "error_rate": 0.0,
+            "concurrency": 2,
+            "prefill_tps": null,
+            "usage_estimated": true
+          }
+        ],
+        "source": "probe",
+        "derived": {
+          "max_concurrency": 2,
+          "peak_decode_tps": 40.0,
+          "peak_prefill_tps": null,
+          "healthy_max_concurrency": 2
+        },
+        "request": {
+          "stream": true,
+          "headers": [],
+          "endpoint": "http://179.214.5.2:18181/v1/chat/completions",
+          "api_key_header": "Authorization",
+          "body_overrides": []
+        },
+        "base_url": "http://179.214.5.2:18181/v1",
+        "measured_at": "2026-12-29T08:55:20+00:00",
+        "schema_version": 1
+      },
+      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 0秒\n检查耗时 0秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n\n自动吞吐探测完成，已自动选用新吞吐曲线并计算最优 task plan。\n\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n9秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "alerts": []
+    },
+    "direct_mmmu_1730_preflight": {
+      "job_id": "a2db9617-8698-40e9-9b73-ebabdff5a19f",
+      "state": "completed",
+      "elapsed_sec": 32.94,
+      "execution_ready": false,
+      "planner_ready": true,
+      "blocking_reasons": [
+        "no_supported_datasets"
+      ],
+      "blocking_details": [
+        {
+          "code": "dataset_mount_content_mismatch",
+          "title": "数据集挂载内容不符",
+          "action": "核对数据文件和切片范围。若镜像未内置所需数据，请选择带对应只读挂载的资源并重新预检。",
+          "detail": "数据文件不在登记挂载内或无法按切片读取：/benchmark/ais_bench/datasets"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "images/01-total-concurrency-validation.png",
+      "caption": "流程 1：总并发数输入 0 时展示 1–1024 校验并禁用环境检查"
+    },
+    {
+      "file": "images/02-flow1-config-mmmu-repeat3-total3.png",
+      "caption": "流程 1：MMMU-Pro 全量 2 样本×3、预设总并发 3 与已有吞吐曲线"
+    },
+    {
+      "file": "images/03-flow1-auto-plan-applied.png",
+      "caption": "流程 1：已有曲线 + total_concurrency=3 自动应用最优 task plan"
+    },
+    {
+      "file": "images/04-flow1-summary-applied.png",
+      "caption": "流程 1：任务摘要与自动应用方案"
+    },
+    {
+      "file": "images/05-flow2-config-no-curve-total2.png",
+      "caption": "流程 2：预设总并发 2、MMMU-Pro 全量 2 样本×3、未选择吞吐曲线"
+    },
+    {
+      "file": "images/06-flow2-auto-probe-summary-progress.png",
+      "caption": "流程 2：自动探测进行中，任务摘要显示 ProbeProgress 与预设总并发 2"
+    },
+    {
+      "file": "images/07-flow2-auto-probe-plan-applied.png",
+      "caption": "流程 2：自动探测成功、自动选用新曲线并应用 total_concurrency=2 方案"
+    },
+    {
+      "file": "images/08-flow2-summary-applied.png",
+      "caption": "流程 2：自动探测与自动规划后的任务摘要"
+    },
+    {
+      "file": "images/09-flow2-probe-progress-card.png",
+      "caption": "流程 2：展开高级设置查看 ProbeProgress 完成态卡片"
+    }
+  ],
+  "direct_plan": [
+    {
+      "label": "mmmu_2samples_repeat3_unbounded",
+      "requested_total_concurrency": null,
+      "job_id": "9b303d0e-6f20-4789-8b8f-050c9ae4e9f1",
+      "state": "completed",
+      "client_elapsed_sec": 1.019,
+      "created_at": "2026-12-29T08:55:02.788695+00:00",
+      "updated_at": "2026-12-29T08:55:03.022883+00:00",
+      "server_duration_sec": 0.234,
+      "dataset_concurrency": 3,
+      "case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        2,
+        2,
+        2
+      ],
+      "task_sum": 6,
+      "max_in_flight": 6,
+      "simulation_runs": 100,
+      "estimate_total_duration_sec": 3.9,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）"
+      ]
+    },
+    {
+      "label": "mmmu_2samples_repeat3_total4",
+      "requested_total_concurrency": 4,
+      "job_id": "bb89f9d2-2571-46fb-8a17-0c528a123f92",
+      "state": "completed",
+      "client_elapsed_sec": 1.231,
+      "created_at": "2026-12-29T08:55:03.829135+00:00",
+      "updated_at": "2026-12-29T08:55:04.235670+00:00",
+      "server_duration_sec": 0.407,
+      "dataset_concurrency": 2,
+      "case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        2,
+        2,
+        2
+      ],
+      "task_sum": 6,
+      "max_in_flight": 4,
+      "simulation_runs": 100,
+      "estimate_total_duration_sec": 4.6,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）"
+      ]
+    },
+    {
+      "label": "mmmu_2samples_repeat3_total2",
+      "requested_total_concurrency": 2,
+      "job_id": "ef299a1b-547c-4b2f-880a-5b36f6616f62",
+      "state": "completed",
+      "client_elapsed_sec": 1.19,
+      "created_at": "2026-12-29T08:55:04.862878+00:00",
+      "updated_at": "2026-12-29T08:55:05.436517+00:00",
+      "server_duration_sec": 0.574,
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        2,
+        2,
+        2
+      ],
+      "task_sum": 6,
+      "max_in_flight": 2,
+      "simulation_runs": 100,
+      "estimate_total_duration_sec": 9.2,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）"
+      ]
+    },
+    {
+      "label": "mmmu_1730_repeat3_unbounded",
+      "requested_total_concurrency": null,
+      "job_id": "06536fd7-14f7-4208-89ab-f1b8f47c08ca",
+      "state": "completed",
+      "client_elapsed_sec": 2.546,
+      "created_at": "2026-12-29T08:55:39.037712+00:00",
+      "updated_at": "2026-12-29T08:55:40.789088+00:00",
+      "server_duration_sec": 1.751,
+      "dataset_concurrency": 3,
+      "case_concurrency": {
+        "MMMU_Pro": 64,
+        "repeat_1_1": 64,
+        "repeat_1_2": 64,
+        "repeat_1_3": 64
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        64,
+        64,
+        64
+      ],
+      "task_sum": 192,
+      "max_in_flight": 192,
+      "simulation_runs": 5,
+      "estimate_total_duration_sec": 451.5,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=1730 重采样历史分布（历史唯一 case 数=3）",
+        "MMMU_Pro: selected sample history incomplete; using sampled distribution"
+      ]
+    },
+    {
+      "label": "mmmu_1730_repeat3_total64",
+      "requested_total_concurrency": 64,
+      "job_id": "71f4ff6f-f68e-432a-b067-47cd318c9365",
+      "state": "completed",
+      "client_elapsed_sec": 1.914,
+      "created_at": "2026-12-29T08:55:41.688613+00:00",
+      "updated_at": "2026-12-29T08:55:42.834102+00:00",
+      "server_duration_sec": 1.145,
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "MMMU_Pro": 64,
+        "repeat_1_1": 64,
+        "repeat_1_2": 64,
+        "repeat_1_3": 64
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        64,
+        64,
+        64
+      ],
+      "task_sum": 192,
+      "max_in_flight": 64,
+      "simulation_runs": 5,
+      "estimate_total_duration_sec": 479.2,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=1730 重采样历史分布（历史唯一 case 数=3）",
+        "MMMU_Pro: selected sample history incomplete; using sampled distribution"
+      ]
+    },
+    {
+      "label": "mmmu_1730_repeat3_total2",
+      "requested_total_concurrency": 2,
+      "job_id": "9cf5ff66-33c5-4b5d-8de3-1dd2ca842fc7",
+      "state": "completed",
+      "client_elapsed_sec": 1.889,
+      "created_at": "2026-12-29T08:55:43.460976+00:00",
+      "updated_at": "2026-12-29T08:55:44.794178+00:00",
+      "server_duration_sec": 1.333,
+      "dataset_concurrency": 1,
+      "case_concurrency": {
+        "MMMU_Pro": 2,
+        "repeat_1_1": 2,
+        "repeat_1_2": 2,
+        "repeat_1_3": 2
+      },
+      "task_ids": [
+        "repeat_1_1",
+        "repeat_1_2",
+        "repeat_1_3"
+      ],
+      "per_task_concurrency": [
+        2,
+        2,
+        2
+      ],
+      "task_sum": 6,
+      "max_in_flight": 2,
+      "simulation_runs": 5,
+      "estimate_total_duration_sec": 12465.7,
+      "warnings": [
+        "MMMU_Pro: 按 case_count=1730 重采样历史分布（历史唯一 case 数=3）",
+        "MMMU_Pro: selected sample history incomplete; using sampled distribution"
+      ]
+    }
+  ],
+  "server_evidence": {
+    "server_b": {
+      "mem_total_bytes": "506523324416",
+      "anchor_container": "8b1c19c352acafd5452ee493a2e72abb95a551a16b7d75c38a359ee09a41770a sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+      "mock_port": "LISTEN 0      5            0.0.0.0:18181      0.0.0.0:*",
+      "gpqa_data_lines": "3 /home/yanhe/autoeval-taskplan-anchor-assets/gpqa/gpqa_diamond.csv",
+      "mmmu_smoke_lines": "3 /home/yanhe/autoeval-exec/assets/llm_accuracy/mmmu_pro/smoke-v1/MMMU_Pro_10c.tsv",
+      "expected_aisbench_shm_size": 63315415552
+    },
+    "server_a_code": {
+      "api_planner_version": "0.1.0",
+      "runtime_proxy_bypass": "1927:                urllib.request.build_opener(NoRedirect(), urllib.request.ProxyHandler({}))",
+      "transport_shm": "878:    def _aisbench_shm_size(self, client):\r\n959:                        argv += [\"--shm-size\", str(self._aisbench_shm_size(client))]",
+      "worker_local_plan": "557:                report = await asyncio.to_thread(\r\n1002:                        min(settings.poll_seconds, 0.5),",
+      "gateway_asset": "index-CYQVj2SA.js\nindex-DsELglxb.css"
+    }
+  },
+  "updated_at": "2026-12-29T08:56:03.568832+00:00",
+  "server_final_jobs": {
+    "latest_plans": [
+      {
+        "id": "9cf5ff66-33c5-4b5d-8de3-1dd2ca842fc7",
+        "state": "completed",
+        "total_concurrency": "2",
+        "created_at": "2026-12-29T08:55:43.460976+00:00",
+        "updated_at": "2026-12-29T08:55:44.794178+00:00",
+        "duration_sec": 1.333202
+      },
+      {
+        "id": "71f4ff6f-f68e-432a-b067-47cd318c9365",
+        "state": "completed",
+        "total_concurrency": "64",
+        "created_at": "2026-12-29T08:55:41.688613+00:00",
+        "updated_at": "2026-12-29T08:55:42.834102+00:00",
+        "duration_sec": 1.145489
+      },
+      {
+        "id": "06536fd7-14f7-4208-89ab-f1b8f47c08ca",
+        "state": "completed",
+        "total_concurrency": null,
+        "created_at": "2026-12-29T08:55:39.037712+00:00",
+        "updated_at": "2026-12-29T08:55:40.789088+00:00",
+        "duration_sec": 1.751376
+      },
+      {
+        "id": "ef299a1b-547c-4b2f-880a-5b36f6616f62",
+        "state": "completed",
+        "total_concurrency": "2",
+        "created_at": "2026-12-29T08:55:04.862878+00:00",
+        "updated_at": "2026-12-29T08:55:05.436517+00:00",
+        "duration_sec": 0.573639
+      },
+      {
+        "id": "bb89f9d2-2571-46fb-8a17-0c528a123f92",
+        "state": "completed",
+        "total_concurrency": "4",
+        "created_at": "2026-12-29T08:55:03.829135+00:00",
+        "updated_at": "2026-12-29T08:55:04.23567+00:00",
+        "duration_sec": 0.406535
+      },
+      {
+        "id": "9b303d0e-6f20-4789-8b8f-050c9ae4e9f1",
+        "state": "completed",
+        "total_concurrency": null,
+        "created_at": "2026-12-29T08:55:02.788695+00:00",
+        "updated_at": "2026-12-29T08:55:03.022883+00:00",
+        "duration_sec": 0.234188
+      },
+      {
+        "id": "74b5c803-24d9-4800-bd75-de8c9d582a5e",
+        "state": "completed",
+        "total_concurrency": "2",
+        "created_at": "2026-12-29T08:54:54.843982+00:00",
+        "updated_at": "2026-12-29T08:54:55.252169+00:00",
+        "duration_sec": 0.408187
+      },
+      {
+        "id": "b938c79d-7860-48eb-bc5f-bf369527fb64",
+        "state": "completed",
+        "total_concurrency": "3",
+        "created_at": "2026-12-29T08:53:58.984084+00:00",
+        "updated_at": "2026-12-29T08:54:30.255394+00:00",
+        "duration_sec": 31.27131
+      }
+    ],
+    "latest_probes": [
+      {
+        "id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
+        "state": "completed",
+        "created_at": "2026-12-29T08:54:43.401789+00:00",
+        "updated_at": "2026-12-29T08:54:50.650533+00:00",
+        "result": {
+          "progress": {
+            "stage": "archiving",
+            "job_id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
+            "elapsed_sec": 0.01,
+            "observed_at": "2026-12-29T08:55:20.704962+00:00",
+            "total_levels": 1,
+            "completed_levels": 1,
+            "current_concurrency": null
+          },
+          "throughput_profile_id": "f2c43a62-4db3-4c0c-97e9-94fa7a8ec1cf"
+        }
+      },
+      {
+        "id": "50f3d144-d374-4f26-914f-fd2ba25602d4",
+        "state": "completed",
+        "created_at": "2026-12-29T08:51:56.896538+00:00",
+        "updated_at": "2026-12-29T08:52:04.528612+00:00",
+        "result": {
+          "progress": {
+            "stage": "archiving",
+            "job_id": "50f3d144-d374-4f26-914f-fd2ba25602d4",
+            "elapsed_sec": 0.01,
+            "observed_at": "2026-12-29T08:52:34.642859+00:00",
+            "total_levels": 1,
+            "completed_levels": 1,
+            "current_concurrency": null
+          },
+          "throughput_profile_id": "e5a32cbe-2c98-48f2-bccb-cc859421ba89"
+        }
+      },
+      {
+        "id": "81074173-1396-4a72-aef0-89a58605e99f",
+        "state": "completed",
+        "created_at": "2026-12-29T08:50:40.115226+00:00",
+        "updated_at": "2026-12-29T08:50:47.926623+00:00",
+        "result": {
+          "progress": {
+            "stage": "archiving",
+            "job_id": "81074173-1396-4a72-aef0-89a58605e99f",
+            "elapsed_sec": 0.008,
+            "observed_at": "2026-12-29T08:51:17.849208+00:00",
+            "total_levels": 1,
+            "completed_levels": 1,
+            "current_concurrency": null
+          },
+          "throughput_profile_id": "d9fadc08-ddfb-44f3-a693-645358cd4bff"
+        }
+      }
+    ]
+  },
+  "finished_at": "2026-12-29T08:56:03.568832+00:00",
+  "status": "passed"
+}
