@@ -30,7 +30,8 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 <div class="meta">
   验证日期：2026-12-29（Asia/Shanghai） · 关联 PR：<a href="https://github.com/AISBench/autoeval-platform/pull/65">#65</a> ·
   分支：<code>fix/issue-62</code> · 提交：<code>bd20c0a</code>（含检视意见修复；功能提交 <code>ace570f</code>）<br>
-  服务器 A：<code>179.181.1.2</code>（autoeval 平台 API + PostgreSQL/S3） · 服务器 B：<code>179.214.5.2</code>（真实 SSH 节点、Docker、AISBench 镜像）
+  服务器 A：<code>179.181.1.2</code>（autoeval 平台 API + PostgreSQL/S3） · 服务器 B：<code>179.214.5.2</code>（真实 SSH 节点、Docker、AISBench 镜像）<br>
+  主仓同步：<code>upstream/main</code> 最新提交 <code>7335591</code>（已合并 PR #59），本分支已同步（Already up to date），同步后重新执行全部自动化与真实环境验证
 </div>
 
 <div class="summary">
@@ -97,7 +98,7 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 
 <h2>4. autoeval 平台真实 UI 操作截图</h2>
 <div class="card">
-<p>环境检查作业 <code>cfbd12a7-d236-4fe4-8c46-dc999008eddb</code> 状态 <code>completed</code>：MMMU-Pro <code>execution_ready=true</code>、<code>planner_ready=true</code>、<code>blocking_reasons=[]</code>；预检容器已回收。检视修复后重新部署 <code>bd20c0a</code> 刷新截图，页面显示 MMMU-Pro 复用已通过记录（预检容器 <code>8d727057deeb</code> 已回收）。明细见 <a href="platform_ui_result.json">platform_ui_result.json</a>。</p>
+<p>环境检查作业 <code>cfbd12a7-d236-4fe4-8c46-dc999008eddb</code> 状态 <code>completed</code>：MMMU-Pro <code>execution_ready=true</code>、<code>planner_ready=true</code>、<code>blocking_reasons=[]</code>；预检容器已回收。同步主仓后重新部署 <code>bd20c0a</code> 刷新截图，页面显示 MMMU-Pro 预检通过（预检容器 <code>62b0c31ebb56</code> 已回收）。明细见 <a href="platform_ui_result.json">platform_ui_result.json</a>。</p>
 </div>
 
 <h3>4.1 控制台 MMMU-Pro 环境检查通过</h3>
@@ -110,7 +111,7 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 
 <h3>4.2 环境检查详情</h3>
 <div class="card">
-<p>预检详情显示 MMMU-Pro 已通过记录（复用了已通过预检，临时预检容器 <code>8d727057deeb</code> 已回收）。</p>
+<p>预检详情显示「准备临时容器 → 校验工具与数据 → 回收临时容器 → MMMU-Pro · 预检通过」（临时预检容器 <code>62b0c31ebb56</code> 已回收）。</p>
 <figure>
   <img src="images/02-platform-mmmu-pro-preflight-detail.png" alt="MMMU-Pro 环境检查详情">
   <figcaption>MMMU-Pro 环境检查详情与临时容器预检记录。</figcaption>
