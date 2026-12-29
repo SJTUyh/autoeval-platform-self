@@ -2,11 +2,11 @@
   "captured_at": "2026-12-29",
   "issue": "https://github.com/AISBench/autoeval-platform/issues/60",
   "pull_request": "https://github.com/AISBench/autoeval-platform/pull/61",
-  "commit": "00d56a8",
+  "commit": "95cf823",
   "platform": "https://179.181.1.2:24443/",
   "automated": {
     "backend_ruff": "passed",
-    "backend_pytest": "666 passed, 67 skipped",
+    "backend_pytest": "689 passed, 69 skipped",
     "frontend_typecheck": "passed",
     "frontend_boundaries": "passed",
     "frontend_build": "passed",
@@ -151,6 +151,45 @@
         "report_id": "0cf6fb82-4dc2-437d-be4a-3ec687b58fc1",
         "status": 200,
         "elapsed_sec": 0.26,
+        "approved_reports": 1,
+        "history_report_ids": [
+          "210149ce-6136-4e5f-971b-21350b93e76f"
+        ]
+      },
+      "restored_all_pending_count": 75
+    }
+  },
+  "sync_upstream_main_95cf823": {
+    "merge_commit": "95cf823",
+    "upstream_main": "7335591",
+    "upstream_pr": "#59",
+    "backend": "689 passed, 69 skipped",
+    "browser": "38 passed, 2 skipped",
+    "frontend": "typecheck / check:boundaries / build passed",
+    "ci": "Backend (Ruff and pytest) success; Frontend (boundaries and build) success",
+    "real_platform": {
+      "commit": "95cf823",
+      "health": [
+        "/auth/me 200",
+        "/system/capabilities 200",
+        "/planning/options 200"
+      ],
+      "gpqa": {
+        "report_id": "746cfcfd-b691-421d-abc0-823750f73fb4",
+        "status": 200,
+        "elapsed_sec": 0.46,
+        "approved_reports": 2,
+        "history_report_ids": [
+          "1b1ed488-8d16-43eb-a7b6-6fac3134b329",
+          "c2f6eb73-3cf8-49e0-bd82-9e6aa832a21f"
+        ],
+        "remote_model": "deepseek-flash",
+        "attempt_no": 1
+      },
+      "deepswe": {
+        "report_id": "0cf6fb82-4dc2-437d-be4a-3ec687b58fc1",
+        "status": 200,
+        "elapsed_sec": 0.25,
         "approved_reports": 1,
         "history_report_ids": [
           "210149ce-6136-4e5f-971b-21350b93e76f"

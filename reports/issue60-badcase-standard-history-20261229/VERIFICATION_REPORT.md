@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | #60「[bug] Badcase 历史匹配按标准配置判定；旧标准历史不可直接比较」 |
 | PR | #61（`fix/issue-60-badcase-standard-history` → `main`） |
-| 验证提交 | `d3bdc41` fix(reporting): badcase 历史按标准配置匹配且仅使用已审核结果；`00d56a8` fix(reporting): 按报告版本取已审核历史分数并优化候选缓存 |
+| 验证提交 | `d3bdc41` fix(reporting): badcase 历史按标准配置匹配且仅使用已审核结果；`00d56a8` fix(reporting): 按报告版本取已审核历史分数并优化候选缓存；`95cf823` Merge upstream/main (`7335591`) 同步主仓最新代码 |
 | 验证日期 | 2026-12-29 |
 | 真实平台 | https://179.181.1.2:24443/（已部署 `d3bdc41`，验证后已还原临时审核状态） |
 | 本地报告 | `reports/issue60-badcase-standard-history-20261229/`（含 evidence.json 与截图） |
@@ -21,7 +21,7 @@
 | 层级 | 命令 | 结果 |
 | --- | --- | --- |
 | 后端静态检查 | `cd backend && uv run ruff check .` | 通过 |
-| 后端全量测试 | `cd backend && uv run pytest -q` | **666 passed, 67 skipped** |
+| 后端全量测试 | `cd backend && uv run pytest -q` | **689 passed, 69 skipped**（同步主仓后最新） |
 | 前端类型检查 | `cd frontend && npm run typecheck` | 通过 |
 | 前端模块边界 | `cd frontend && npm run check:boundaries` | 通过 |
 | 前端构建 | `cd frontend && npm run build` | 通过（版本 `1.2.2`） |
@@ -165,3 +165,17 @@ uv run pytest -q tests/browser_checks -rs
   - GPQA 当前报告 `746cfcfd…` 返回 `200`（约 `0.76s`），历史报告 2 份（`1b1ed488…`、`c2f6eb73…`），样本 `gpqa_diamond:0` 历史 `n=2`、`mean=1.0`，历史条目携带 `review_status=approved`、`remote_model=deepseek-flash`、`attempt_no=1`；
   - DeepSWE 当前报告 `0cf6fb82…` 返回 `200`（约 `0.26s`），仅匹配同标准配置历史 `210149ce…` 1 份，`b207323d…` 因标准配置摘要不同被排除；
   - 重新采集图 1~图 3 页面截图，确认页面展示与数据还原状态一致：图 1 全部 pending 时有效历史报告为 0，图 2 GPQA 2 份已审核历史，图 3 DeepSWE 1 份已审核历史。
+
+## 九、同步主仓最新代码与复验（`95cf823`）
+
+- 已将最新 `upstream/main`（`7335591`，含 PR #59 规划/资源相关修复）合入 `fix/issue-60-badcase-standard-history`，生成合并提交 `95cf823`，无冲突；分支已包含主仓最新代码。
+- 自动化复验（`95cf823`）：
+  - 后端：`uv run ruff check .` 通过；`uv run pytest -q` **689 passed, 69 skipped**（较同步前 666 passed / 67 skipped，新增主仓 PR #59 的规划与资源回归）。
+  - 前端：`npm run typecheck`、`npm run check:boundaries`、`npm run build` 通过。
+  - 浏览器：`AE_BROWSER_TEST=1` 运行 `backend/tests/browser_checks` **38 passed, 2 skipped**。
+  - CI：提交 `95cf823` 的 `Backend (Ruff and pytest)` 与 `Frontend (boundaries and build)` 均成功。
+- 真实平台复验（部署 `95cf823` 到 `https://179.181.1.2:24443/`）：
+  - 基础接口 `/auth/me`、`/system/capabilities`、`/planning/options` 均返回 200；
+  - 临时批准历史报告后再次请求 Badcase 对比（验证后已还原全部 75 份报告为 `pending`）：
+    - GPQA 当前报告 `746cfcfd…` 返回 200（约 0.46s），匹配 2 份已审核历史（`1b1ed488…`、`c2f6eb73…`），历史分数携带 `review_status=approved`、`remote_model=deepseek-flash`、`attempt_no=1`；
+    - DeepSWE 当前报告 `0cf6fb82…` 返回 200（约 0.25s），仅匹配标准配置一致的 `210149ce…` 1 份历史，标准配置不同的 `b207323d…` 被排除。
