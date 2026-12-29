@@ -7,15 +7,20 @@
     "chunk_size": 256,
     "expected_chunks": 8,
     "batch_ssh_connections": 8,
-    "batch_seconds": 6.001,
-    "full_component_seconds": 7.185,
+    "batch_seconds": 6.481,
+    "full_component_seconds": 7.745,
     "full_component_connections": 12,
     "files_verified": 2016,
     "second_run_state": "skipped",
     "missing_digest_is_none": true,
     "missing_check_connections": 1,
+    "special_paths_ok": true,
+    "special_paths": [
+      "tab\tname.png",
+      "newline\nname.png"
+    ],
     "marker_written": true,
-    "total_seconds": 21.356
+    "total_seconds": 22.8
   },
   "issue_55": {
     "status": "passed",
@@ -35,15 +40,15 @@
       }
     },
     "release_index_error": null,
-    "legacy_profile_id": "fedf32e1-af4e-43ab-8ac0-a6b85207a3f2",
+    "legacy_profile_id": "f2443542-2ced-4a07-93cd-e417175d8938",
     "legacy_scorer": "ais_bench/benchmark/datasets/gpqa.py",
-    "new_profile_id": "69782cf4-753d-47c4-a450-c27e8a1cd2d7",
+    "new_profile_id": "0c6c9403-f76a-464b-a37b-45174db79687",
     "new_profile_version": "manifest-3333333333333333-1411fb2f",
     "new_scorer": "ais_bench/benchmark/datasets/mmmu_pro.py",
-    "resolved_profile_id": "69782cf4-753d-47c4-a450-c27e8a1cd2d7",
-    "second_ensure_reused_id": "69782cf4-753d-47c4-a450-c27e8a1cd2d7",
+    "resolved_profile_id": "0c6c9403-f76a-464b-a37b-45174db79687",
+    "second_ensure_reused_id": "0c6c9403-f76a-464b-a37b-45174db79687",
     "profile_count": 2,
-    "new_created_at": "2026-12-28T14:21:38.550385+00:00"
+    "new_created_at": "2026-12-29T03:43:19.763637+00:00"
   },
   "issue_56": {
     "status": "passed",
@@ -55,14 +60,20 @@
     "missing_code": "planning_container_missing",
     "identity_code": "planning_container_identity_mismatch",
     "image_code": "planning_container_image_mismatch",
-    "auto_created_container_name": "autoeval-planning-75e5bb34",
-    "auto_created_container_id": "954a1e21c56a902b2a988ba055b5cc98c73877416029824090d5557ee7244737",
+    "auto_created_container_name": "autoeval-planning-dbf657fe",
+    "auto_created_container_id": "204995dd357bdb36529a5581672960d298019da21684a40026b1a4c2016c5164",
     "auto_created_image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
     "auto_registered": true,
-    "restart_policy_inspect": "unless-stopped true 75e5bb34-d82b-48f6-aad6-02cc83ffe321",
+    "restart_policy_inspect": "unless-stopped true dbf657fe-6e1d-4f1e-af90-3c3ce7d30268",
     "stale_entry_pruned": true,
     "existing_fields_preserved": true,
     "post_register_identity_check_passed": true,
+    "recreated_from_image": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
+    "recreated_to_image": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+    "recreated_flag": true,
+    "recreated_container_id": "7c48603e1644d601164d2dfce681438e9e85a4d3f9cadf408103b37eb0be15a0",
+    "recreated_registered": true,
+    "recreated_identity_verified": true,
     "remove_binding_cleaned": true
   },
   "issue_57": {
@@ -71,25 +82,25 @@
     "snapshot_count": 169,
     "canonical_body_mib_each": 1,
     "case_count": 11741,
-    "old_query_peak_mib": 11790.93,
-    "old_query_seconds": 64.975,
-    "new_worker_peak_mib": 15.24,
-    "new_worker_seconds": 9.893,
-    "memory_reduction_mib": 11775.7,
+    "old_query_peak_mib": 11790.94,
+    "old_query_seconds": 65.4,
+    "new_worker_peak_mib": 15.35,
+    "new_worker_seconds": 9.851,
+    "memory_reduction_mib": 11775.59,
     "history_rows_loaded": 11741,
     "worker_job_state": "completed",
     "first_history": {
-      "run_id": "9b04af90-d0a5-4d7b-995b-f18fa3d459bf",
+      "run_id": "948d415b-0b16-493d-ad8a-1198abff71d0",
       "repeat_index": 1,
       "dataset": "GPQA",
-      "sample_id": "sample-3",
+      "sample_id": "sample-5",
       "attempt": 1,
       "state": "succeeded",
       "metadata": {
         "input_tokens": 100,
         "output_tokens": 20
       },
-      "finished_at": "2026-12-28T14:21:46.044033+00:00"
+      "finished_at": "2026-12-29T03:43:42.653625+00:00"
     }
   },
   "issue_58": {
@@ -97,7 +108,7 @@
     "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
     "protocol_max_concurrency": 1024,
     "cpu_cores": 72,
-    "mem_mb": 449015,
+    "mem_mb": 449094,
     "process_limit": -1,
     "max_probe_concurrency": 576,
     "expected_formula": 576,
