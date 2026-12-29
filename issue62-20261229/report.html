@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Issue #62 验证报告</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; background: #f5f6fa; color: #1f2430; line-height: 1.65; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+h1 { margin: 0 0 8px; font-size: 30px; }
+h2 { margin-top: 34px; border-left: 4px solid #5b5bd6; padding-left: 12px; }
+h3 { margin-top: 22px; }
+.meta { color: #5b6273; margin-bottom: 22px; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.metric { background: #fff; border: 1px solid #e3e6ef; border-radius: 12px; padding: 14px 16px; }
+.metric .value { font-size: 22px; font-weight: 700; color: #3036a8; }
+.metric .label { color: #5b6273; font-size: 13px; }
+.card { background: #fff; border: 1px solid #e3e6ef; border-radius: 12px; padding: 16px 20px; margin: 14px 0; box-shadow: 0 1px 2px rgb(0 0 0 / 3%); }
+code { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; }
+pre { background: #12151f; color: #dfe6ff; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 12px; line-height: 1.5; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge.ok { background: #e4f7ec; color: #0b6b3a; }
+figure { margin: 18px 0; background: #fff; border: 1px solid #e3e6ef; border-radius: 10px; padding: 12px; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid #e8eaf2; }
+figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Issue #62 验证报告</h1>
+<div class="meta">
+  验证日期：2026-12-29（Asia/Shanghai） · 关联 PR：<a href="https://github.com/AISBench/autoeval-platform/pull/65">#65</a> ·
+  分支：<code>fix/issue-62</code> · 提交：<code>ace570f</code><br>
+  服务器 A：<code>179.181.1.2</code>（autoeval 平台 API + PostgreSQL/S3） · 服务器 B：<code>179.214.5.2</code>（真实 SSH 节点、Docker、AISBench 镜像）
+</div>
+
+<div class="summary">
+  <div class="metric"><div class="value">58.97 GiB</div><div class="label">动态规划 /dev/shm（节点内存 1/8）</div></div>
+  <div class="metric"><div class="value">900 MiB</div><div class="label">容器内共享内存真实分配并写满</div></div>
+  <div class="metric"><div class="value">exit 135</div><div class="label">默认 64 MiB 容器 SIGBUS 对照复现</div></div>
+  <div class="metric"><div class="value">687 / 69</div><div class="label">后端 pytest 通过 / 跳过</div></div>
+</div>
+
+<h2>1. 结论</h2>
+<div class="card">
+<ul>
+  <li><strong>修复：</strong><code>IsolatedPlanningContainer</code> 新增 <code>_aisbench_shm_size()</code>，通过节点 <code>docker info --format '{{.MemTotal}}'</code> 读取真实总内存，按 <code>max(1 GiB, MemTotal / 8)</code> 动态为 <code>family == "aisbench"</code> 容器注入 <code>--shm-size</code>；无法读取或解析节点内存时以 <code>environment_memory_unavailable</code> 阻塞预检，不静默回退 64 MiB。</li>
+  <li><strong>真实动态结果：</strong>服务器 B <code>MemTotal = 506,523,324,416 B（471.74 GiB）</code> → 动态规划 <code>63,315,415,552 B（58.97 GiB）</code>。</li>
+  <li><strong>真实容器：</strong>AISBench 执行容器 <code>HostConfig.ShmSize = 63,315,415,552 B</code> 与期望一致，容器内 <code>/dev/shm</code> 约 59 GiB；真实分配并写满 <strong>900 MiB</strong> 共享内存成功。</li>
+  <li><strong>对照复现：</strong>同一镜像、默认 64 MiB <code>/dev/shm</code> 的容器执行相同脚本被 SIGBUS 杀死（exit code <strong>135</strong>），复现 issue 根因。</li>
+  <li><strong>平台 UI：</strong>MMMU-Pro <code>全量 · 2 个样本</code> 环境检查 <span class="badge ok">1/1 通过</span>，<code>execution_ready=true</code>、<code>planner_ready=true</code>。</li>
+  <li>真实验证容器、输出目录已回收；测试平台部署本分支用于验证。</li>
+</ul>
+</div>
+
+<h2>2. 自动化测试</h2>
+<div class="card">
+<ul>
+  <li><code>uv run ruff check .</code>：<span class="badge ok">通过</span></li>
+  <li><code>uv run pytest -q</code>：<span class="badge ok">687 passed, 69 skipped</span></li>
+  <li><code>backend/tests/test_aisbench_container_creation.py</code> 新增：动态 <code>--shm-size</code> 值（样例节点内存 1/8）、1 GiB 下限、<code>docker info</code>/解析失败拒绝、非 AISBench 容器不注入 <code>--shm-size</code>。</li>
+</ul>
+</div>
+
+<h2>3. 真实环境直接验证（服务器 B）</h2>
+<div class="card">
+<p>原始输出见 <a href="real_infra_result.json">real_infra_result.json</a>。</p>
+<pre>{
+  "status": "passed",
+  "target_host": "179.214.5.2",
+  "container_id": "3c923f5badaf6ebccf84bb7f2642ca383a3bdcae244c590f47e18f28a86bcca5",
+  "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+  "mem_total_bytes": 506523324416,
+  "mem_total_gib": 471.74,
+  "expected_shm_bytes": 63315415552,
+  "expected_shm_gib": 58.97,
+  "hostconfig_shm_bytes": 63315415552,
+  "hostconfig_matches_expected": true,
+  "container_shm_capacity_bytes": 63315419136,
+  "container_shm_matches_expected": true,
+  "df_shm": "Filesystem 1B-blocks Used Available Use% Mounted on\nshm 63315419136 0 63315419136 0% /dev/shm",
+  "shm_900mib_allocated_and_touched": 900.0,
+  "shm_test_passed": true,
+  "default_64mib_container_exit_code": 135,
+  "default_64mib_container_failed": true,
+  "cleanup_removed": true
+}</pre>
+<p>说明：容器内 <code>df</code>/<code>statvfs</code> 容量比 <code>--shm-size</code> 多 3,584 B，为 tmpfs 元数据/页开销；<code>HostConfig.ShmSize</code> 与动态计算值完全一致，且 900 MiB 实际写入成功。</p>
+</div>
+
+<h2>4. autoeval 平台真实 UI 操作截图</h2>
+<div class="card">
+<p>环境检查作业 <code>cfbd12a7-d236-4fe4-8c46-dc999008eddb</code> 状态 <code>completed</code>：MMMU-Pro <code>execution_ready=true</code>、<code>planner_ready=true</code>、<code>blocking_reasons=[]</code>；预检容器 <code>19f3b62dcad2...</code>（执行后已回收）。明细见 <a href="platform_ui_result.json">platform_ui_result.json</a>。</p>
+</div>
+
+<h3>4.1 控制台 MMMU-Pro 环境检查通过</h3>
+<div class="card">
+<figure>
+  <img src="images/01-platform-mmmu-pro-preflight.png" alt="MMMU-Pro 环境检查通过">
+  <figcaption>平台控制台选择 MMMU-Pro 全量 2 个样本，环境检查 1/1 通过。</figcaption>
+</figure>
+</div>
+
+<h3>4.2 环境检查详情</h3>
+<div class="card">
+<p>预检记录显示「准备临时容器 → 校验工具与数据 → 回收临时容器 → MMMU-Pro · 预检通过」，临时预检容器 ID <code>5afa808630ee</code>。</p>
+<figure>
+  <img src="images/02-platform-mmmu-pro-preflight-detail.png" alt="MMMU-Pro 环境检查详情">
+  <figcaption>MMMU-Pro 环境检查详情与临时容器预检记录。</figcaption>
+</figure>
+</div>
+
+<h2>5. 说明</h2>
+<div class="card">
+<ul>
+  <li>本次改动只涉及平台代码（AISBench 容器创建参数、预检错误提示、文档与测试），不涉及 OBS 评测镜像/资产刷新。</li>
+  <li>未重新执行完整 MMMU-Pro 1730 样本 × 3 repeats 业务任务；已通过真实节点创建同配置 AISBench 执行容器、核对 <code>HostConfig.ShmSize</code> 与容器内 <code>/dev/shm</code> 容量，并真实分配并写满 900 MiB 共享内存，同时以默认 64 MiB 对照容器复现 SIGBUS（exit 135）。</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
