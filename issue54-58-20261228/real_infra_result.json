@@ -7,8 +7,8 @@
     "chunk_size": 256,
     "expected_chunks": 8,
     "batch_ssh_connections": 8,
-    "batch_seconds": 6.481,
-    "full_component_seconds": 7.745,
+    "batch_seconds": 6.55,
+    "full_component_seconds": 8.396,
     "full_component_connections": 12,
     "files_verified": 2016,
     "second_run_state": "skipped",
@@ -20,7 +20,7 @@
       "newline\nname.png"
     ],
     "marker_written": true,
-    "total_seconds": 22.8
+    "total_seconds": 23.56
   },
   "issue_55": {
     "status": "passed",
@@ -40,15 +40,15 @@
       }
     },
     "release_index_error": null,
-    "legacy_profile_id": "f2443542-2ced-4a07-93cd-e417175d8938",
+    "legacy_profile_id": "25282d4d-667e-417f-84ff-4244c9a8ea3b",
     "legacy_scorer": "ais_bench/benchmark/datasets/gpqa.py",
-    "new_profile_id": "0c6c9403-f76a-464b-a37b-45174db79687",
+    "new_profile_id": "55488a2d-0743-46e1-9353-2f2150919d37",
     "new_profile_version": "manifest-3333333333333333-1411fb2f",
     "new_scorer": "ais_bench/benchmark/datasets/mmmu_pro.py",
-    "resolved_profile_id": "0c6c9403-f76a-464b-a37b-45174db79687",
-    "second_ensure_reused_id": "0c6c9403-f76a-464b-a37b-45174db79687",
+    "resolved_profile_id": "55488a2d-0743-46e1-9353-2f2150919d37",
+    "second_ensure_reused_id": "55488a2d-0743-46e1-9353-2f2150919d37",
     "profile_count": 2,
-    "new_created_at": "2026-12-29T03:43:19.763637+00:00"
+    "new_created_at": "2026-12-29T07:18:58.081802+00:00"
   },
   "issue_56": {
     "status": "passed",
@@ -60,20 +60,29 @@
     "missing_code": "planning_container_missing",
     "identity_code": "planning_container_identity_mismatch",
     "image_code": "planning_container_image_mismatch",
-    "auto_created_container_name": "autoeval-planning-dbf657fe",
-    "auto_created_container_id": "204995dd357bdb36529a5581672960d298019da21684a40026b1a4c2016c5164",
+    "auto_created_container_name": "autoeval-planning-d6821105",
+    "auto_created_container_id": "45b099188c0445880de82a7342a5e737a2b71955a290089c1f3f0d52d8a0bfb2",
     "auto_created_image_id": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
     "auto_registered": true,
-    "restart_policy_inspect": "unless-stopped true dbf657fe-6e1d-4f1e-af90-3c3ce7d30268",
-    "stale_entry_pruned": true,
+    "restart_policy_inspect": "unless-stopped true d6821105-9981-489d-9e9a-b10fbfb2b1b2",
+    "stale_entry_preserved_on_deploy": true,
+    "explicit_prune_removed": true,
     "existing_fields_preserved": true,
     "post_register_identity_check_passed": true,
     "recreated_from_image": "sha256:c2e8ce405e9721aa5a4e4ec075d6c333ed29ab7f304df8cf98e5582662708eb7",
     "recreated_to_image": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
     "recreated_flag": true,
-    "recreated_container_id": "7c48603e1644d601164d2dfce681438e9e85a4d3f9cadf408103b37eb0be15a0",
+    "recreated_container_id": "537f51adc649728eb37f03c4ff5d0ae620ddf69d34a41e14d887c10d1163480f",
     "recreated_registered": true,
     "recreated_identity_verified": true,
+    "config_lock_concurrency": {
+      "first_creation_processes": 5,
+      "first_creation_entries": 5,
+      "replace_processes": 5,
+      "replace_entries": 6,
+      "stable_lock_file_exists": true,
+      "lock_inode_stable": true
+    },
     "remove_binding_cleaned": true
   },
   "issue_57": {
@@ -82,25 +91,25 @@
     "snapshot_count": 169,
     "canonical_body_mib_each": 1,
     "case_count": 11741,
-    "old_query_peak_mib": 11790.94,
-    "old_query_seconds": 65.4,
-    "new_worker_peak_mib": 15.35,
-    "new_worker_seconds": 9.851,
-    "memory_reduction_mib": 11775.59,
+    "old_query_peak_mib": 11790.93,
+    "old_query_seconds": 64.587,
+    "new_worker_peak_mib": 15.33,
+    "new_worker_seconds": 9.849,
+    "memory_reduction_mib": 11775.6,
     "history_rows_loaded": 11741,
     "worker_job_state": "completed",
     "first_history": {
-      "run_id": "948d415b-0b16-493d-ad8a-1198abff71d0",
+      "run_id": "68588dc6-d84d-41bd-b1b5-3abb4073db00",
       "repeat_index": 1,
       "dataset": "GPQA",
-      "sample_id": "sample-5",
+      "sample_id": "sample-3",
       "attempt": 1,
       "state": "succeeded",
       "metadata": {
         "input_tokens": 100,
         "output_tokens": 20
       },
-      "finished_at": "2026-12-29T03:43:42.653625+00:00"
+      "finished_at": "2026-12-29T07:19:23.782568+00:00"
     }
   },
   "issue_58": {
@@ -108,7 +117,7 @@
     "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
     "protocol_max_concurrency": 1024,
     "cpu_cores": 72,
-    "mem_mb": 449094,
+    "mem_mb": 449038,
     "process_limit": -1,
     "max_probe_concurrency": 576,
     "expected_formula": 576,
