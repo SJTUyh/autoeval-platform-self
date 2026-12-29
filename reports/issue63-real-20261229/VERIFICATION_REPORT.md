@@ -5,7 +5,7 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 验证提交 | `71f6c8b`（含 `537179a` 首轮实现、`0f9cb57` 检视修复与合并 `upstream/main` `4a7400e`，分支 `fix/issue-63-taskplan-consolidated`） |
+| 验证提交 | `71f6c8b`（已确认包含 `upstream/main` 最新 `4a7400e`；含 `537179a` 首轮实现与 `0f9cb57` 检视修复，分支 `fix/issue-63-taskplan-consolidated`） |
 | 验证日期 | 2026-12-29（Asia/Shanghai） |
 | 真实平台 | https://179.181.1.2:24443/（已部署 `0f9cb57` 后端/前端，前端版本 1.2.3，资源 `index-CB20DqIR.js` / `index-DsELglxb.css`） |
 | 评测节点 | 服务器 B `179.214.5.2`，SSH 资源 `381f33f2-098d-48ee-beb5-b65b4410af13` |
@@ -67,8 +67,8 @@
 | 总并发默认/校验 | 默认 `8`；填 `0` 显示「总并发数须为 1 至 1024 的整数。」并禁用环境检查 |
 | 自动规划载荷 | `total_concurrency=3`、`recommend=true`、`repeat_count=3`、`manifest_id=8ef15074…` |
 | 预检与页面 | 预检 `1/1 通过`；自动应用最优 task plan：作业并行 1、MMMU-Pro 样本并发 2（总在途 2 ≤ 3）；无告警、未发探测、未提交测评 |
-| 服务端真实计划作业 | `b8f834ad-a054-40c8-8643-2bb87b22ad97` completed；报告 `dataset_concurrency=1`、`case_concurrency={"MMMU_Pro":2,"repeat_1_1":2,"repeat_1_2":2,"repeat_1_3":2}` |
-| 页面耗时 | 点击到自动应用 35.56s，其中包含新完成的环境预检约 31s；计划计算在预检完成后约 1s 内完成 |
+| 服务端真实计划作业 | `0fd33321-bac4-4c1e-a17a-6739d56d7198` completed；报告 `dataset_concurrency=1`、`case_concurrency={"MMMU_Pro":2,"repeat_1_1":2,"repeat_1_2":2,"repeat_1_3":2}` |
+| 页面耗时 | 点击到自动应用 34.99s，其中包含新完成的环境预检约 31s；计划计算在预检完成后约 1s 内完成 |
 
 截图：`images/01-total-concurrency-validation.png`、`02-flow1-config-mmmu-repeat3-total3.png`、`03-flow1-auto-plan-applied.png`、`04-flow1-summary-applied.png`
 
@@ -80,32 +80,32 @@
 | --- | --- |
 | 自动探测请求 | `{"concurrency":[2],"adaptive":false,"prompt_tokens":512,"max_tokens":512,...}` |
 | ProbeProgress | 点击后任务摘要立即出现 pending 卡片；完成后展开高级设置显示「探测完成 · 已完成 1/1 档」 |
-| 探测作业 | `517adbb7-5e14-4b47-bbb0-6698cbfd4258` completed；结果 `throughput_profile_id=42b59e13-9ee4-4e90-a319-ba0ce966e8c0`、`progress={"stage":"archiving","total_levels":1,"completed_levels":1,"current_concurrency":null}`；新曲线仅含档位 `[2]` |
-| 自动规划 | 载荷 `total_concurrency=2`；作业 `558126bb-5687-4778-a767-e017f562cf83` completed，服务端耗时 **0.504s**；应用作业并行 1、样本并发 2（总在途 2 ≤ 2）；页面提示「自动吞吐探测完成」，无告警、未提交测评 |
+| 探测作业 | `4b29e53a-f8bf-4da7-adb6-f815a58b965a` completed；结果 `throughput_profile_id=5c8032ca-8673-445a-be58-eef015d035c3`、`progress={"stage":"archiving","total_levels":1,"completed_levels":1,"current_concurrency":null}`；新曲线仅含档位 `[2]` |
+| 自动规划 | 载荷 `total_concurrency=2`；作业 `a686434f-2247-463e-b3cf-6e635c791609` completed，服务端耗时 **0.266s**；应用作业并行 1、样本并发 2（总在途 2 ≤ 2）；页面提示「自动吞吐探测完成」，无告警、未提交测评 |
 
 截图：`images/05-flow2-config-no-curve-total2.png`、`06-flow2-auto-probe-summary-progress.png`、`07-flow2-auto-probe-plan-applied.png`、`08-flow2-summary-applied.png`、`09-flow2-probe-progress-card.png`
 
 ### 3.4 直连规划 API：总并发对比与延迟（真实服务器计算）
 
-复用有效预检快照（MMMU 1730 预检 `1d588b6b-26a1-4452-b811-5c952894676c`，服务器 B 仅挂载 smoke 2 样本数据，因此 `execution_ready=false`、`planner_ready=true`，规划计算真实执行）：
+复用有效预检快照（MMMU 1730 预检 `d012282f-8c23-4f4b-83ee-3dbce301f877`，服务器 B 仅挂载 smoke 2 样本数据，因此 `execution_ready=false`、`planner_ready=true`，规划计算真实执行）：
 
 **MMMU 全量 1730 样本×repeat=3（Issue #63 样例，曲线健康上限 64）：**
 
 | total_concurrency | 服务端耗时 (created→updated) | dataset_concurrency | 每任务并发 | 最大在途 | simulation.runs | plan 作业 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 未传（无上限） | 1.551s | 3 | 64 / 64 / 64 | **192** | 5 | `d312ad20-8d26-47ea-acda-3d19e4a01039` |
-| 64 | 1.475s | 1 | 64 / 64 / 64 | **64** | 5 | `9a189302-90a8-4560-81f2-0f881d115886` |
-| 2 | 1.480s | 1 | 2 / 2 / 2 | **2** | 5 | `1b968ab9-9713-43fd-98cb-fc8437895120` |
+| 未传（无上限） | 1.746s | 3 | 64 / 64 / 64 | **192** | 5 | `1b1a317d-7700-4351-a3be-2231c2b87309` |
+| 64 | 1.172s | 1 | 64 / 64 / 64 | **64** | 5 | `bf59d96f-608c-47ed-8d82-b765d91bd26f` |
+| 2 | 1.483s | 1 | 2 / 2 / 2 | **2** | 5 | `6dfd257b-e0f4-4204-9e18-342768dbc4a0` |
 
 **MMMU 全量 2 样本×repeat=3（页面可完整预检通过输入）：**
 
 | total_concurrency | 服务端耗时 | dataset_concurrency | 每任务并发 | 最大在途 | plan 作业 |
 | --- | --- | --- | --- | --- | --- |
-| 未传（无上限） | 0.543s | 3 | 2 / 2 / 2 | **6** | `21aec02b-6adc-4219-a67c-0e074dd238f7` |
-| 4 | 0.529s | 2 | 2 / 2 / 2 | **4** | `b0fcae36-50dd-416d-a289-9393064221f8` |
-| 2 | 0.403s | 1 | 2 / 2 / 2 | **2** | `33f2071b-02e8-4a90-a93a-08471a906576` |
+| 未传（无上限） | 0.502s | 3 | 2 / 2 / 2 | **6** | `4ced4819-cca5-4455-b411-2540f5d57472` |
+| 4 | 0.559s | 2 | 2 / 2 / 2 | **4** | `dd844a46-684c-4e62-b744-03e362bab796` |
+| 2 | 0.329s | 1 | 2 / 2 / 2 | **2** | `c19f28ce-3bc2-405c-b8c5-22e189b395fa` |
 
-6 个真实 plan 作业服务端耗时 **0.403–1.551s，均 <5s**；流程 2 真实自动计划作业 **0.504s**；1730×3 的 `simulation.runs` 自动降为 5。
+6 个真实 plan 作业服务端耗时 **0.329–1.746s，均 <5s**；流程 2 真实自动计划作业 **0.266s**；1730×3 的 `simulation.runs` 自动降为 5。
 
 ### 3.5 AISBench `/dev/shm` 与代理绕过
 

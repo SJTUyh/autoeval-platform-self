@@ -1,12 +1,12 @@
 {
   "url": "https://179.181.1.2:24443/",
-  "started_at": "2026-12-29T10:40:56.333535+00:00",
+  "started_at": "2026-12-29T10:51:57.039297+00:00",
   "flows": {
     "ui_existing_curve_total3_mmmu_repeat3": {
       "default_total_concurrency": "8",
       "validation_blocker": true,
       "validation_disabled": true,
-      "elapsed_sec": 35.56,
+      "elapsed_sec": 34.99,
       "applied": true,
       "preflight_requests": 1,
       "probe_requests": 0,
@@ -38,11 +38,11 @@
       "job_parallel": "1",
       "check_done": true,
       "server_plan_job": {
-        "id": "b8f834ad-a054-40c8-8643-2bb87b22ad97",
+        "id": "0fd33321-bac4-4c1e-a17a-6739d56d7198",
         "state": "completed",
         "total_concurrency": "3",
-        "created_at": "2026-12-29T10:40:55.143205+00:00",
-        "updated_at": "2026-12-29T10:41:26.602329+00:00",
+        "created_at": "2026-12-29T10:51:56.125629+00:00",
+        "updated_at": "2026-12-29T10:52:27.571886+00:00",
         "result": {
           "report": {
             "plan": {
@@ -266,8 +266,8 @@
             },
             "conditional": false,
             "alternatives": [],
-            "generated_at": "2026-12-29T10:41:26+00:00",
-            "input_sha256": "98c8bd7cc8379bc10da36e661ee1a8a4ed723c8850f87723de0d70a50a30b539",
+            "generated_at": "2026-12-29T10:52:27+00:00",
+            "input_sha256": "650201554385369fadff6cb1fecef6ef97089c9348dc000d228c152e4a34939a",
             "schema_version": 1,
             "target_service": {
               "model": "mock-model",
@@ -311,21 +311,21 @@
             },
             "resource_assumption": {
               "mode": "server",
-              "mem_mb": 359081.6,
+              "mem_mb": 359090.4,
               "server": "selected",
               "source": "autoeval-preflight",
               "disk_gb": 416.6,
               "headroom": 0.2,
               "networks": 16,
               "cpu_cores": 57.6,
-              "captured_at": "2026-12-29T10:41:56.806135+00:00",
+              "captured_at": "2026-12-29T10:52:57.633338+00:00",
               "network_pool": null
             },
             "representative_duration_sec": 9.13
           },
-          "artifact_id": "5d506b9f-f863-4227-8c72-a2e769ad2f4e",
+          "artifact_id": "14396047-768f-489e-8e30-75adc93306e2",
           "execution_mode": "local",
-          "resource_sha256": "85f5c2f49d5be6df578a0d28c0b46421efcc7f0ce33a99e8bbf71312ab62ed95"
+          "resource_sha256": "d82c595b6c1df8bceaf42ef32385cca7d714cb7022678a246becc197ca18ffaa"
         }
       },
       "server_plan_dataset_concurrency": 1,
@@ -335,16 +335,16 @@
         "repeat_1_2": 2,
         "repeat_1_3": 2
       },
-      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 0秒\n检查耗时 31秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n9秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 31秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n9秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
       "alerts": []
     },
     "ui_auto_probe_total2_and_auto_plan": {
-      "elapsed_sec": 15.47,
-      "progress_seen": "等待调度\n已等待：暂无记录\n探测任务：517adbb7-5e14-4b47-bbb0-6698cbfd4258\n尚未执行，以上为排队等待时间，不是模型执行耗时。创建于 未知\n等待档位进度，不估算百分比\n等待协调进程接收，尚未开始模型请求",
+      "elapsed_sec": 20.3,
+      "progress_seen": "等待调度\n已等待：0分17秒\n探测任务：4b29e53a-f8bf-4da7-adb6-f815a58b965a\n尚未执行，以上为排队等待时间，不是模型执行耗时。创建于 2026/12/29 18:52:44\n等待档位进度，不估算百分比\n等待协调进程接收，尚未开始模型请求",
       "progress_screenshot": "images/06-flow2-auto-probe-summary-progress.png",
       "success_message": true,
       "applied": true,
-      "new_curve_id": "42b59e13-9ee4-4e90-a319-ba0ce966e8c0",
+      "new_curve_id": "5c8032ca-8673-445a-be58-eef015d035c3",
       "probe_body": {
         "target_id": "3f9d5190-02f2-474d-b5e8-85139ea245d1",
         "resource_id": "381f33f2-098d-48ee-beb5-b65b4410af13",
@@ -363,7 +363,7 @@
         "resource_ids": [
           "381f33f2-098d-48ee-beb5-b65b4410af13"
         ],
-        "throughput_profile_id": "42b59e13-9ee4-4e90-a319-ba0ce966e8c0",
+        "throughput_profile_id": "5c8032ca-8673-445a-be58-eef015d035c3",
         "dataset_concurrency": 2,
         "total_concurrency": 2,
         "recommend": true,
@@ -382,47 +382,47 @@
       "mmmu_case_concurrency": "2",
       "job_parallel": "1",
       "probe_job": {
-        "id": "517adbb7-5e14-4b47-bbb0-6698cbfd4258",
+        "id": "4b29e53a-f8bf-4da7-adb6-f815a58b965a",
         "state": "completed",
         "result": {
           "progress": {
             "stage": "archiving",
-            "job_id": "517adbb7-5e14-4b47-bbb0-6698cbfd4258",
-            "elapsed_sec": 0.008,
-            "observed_at": "2026-12-29T10:42:21.985013+00:00",
+            "job_id": "4b29e53a-f8bf-4da7-adb6-f815a58b965a",
+            "elapsed_sec": 0.009,
+            "observed_at": "2026-12-29T10:53:22.036394+00:00",
             "total_levels": 1,
             "completed_levels": 1,
             "current_concurrency": null
           },
-          "throughput_profile_id": "42b59e13-9ee4-4e90-a319-ba0ce966e8c0"
+          "throughput_profile_id": "5c8032ca-8673-445a-be58-eef015d035c3"
         },
-        "created_at": "2026-12-29T10:41:44.359452+00:00",
-        "updated_at": "2026-12-29T10:41:52.022519+00:00"
+        "created_at": "2026-12-29T10:52:44.410624+00:00",
+        "updated_at": "2026-12-29T10:52:51.977662+00:00"
       },
       "plan_job": {
-        "id": "558126bb-5687-4778-a767-e017f562cf83",
+        "id": "a686434f-2247-463e-b3cf-6e635c791609",
         "state": "completed",
         "result": {
           "report": {
             "plan": {
               "timeline": [
                 {
-                  "end_sec": 4.52,
+                  "end_sec": 4.6,
                   "task_id": "repeat_1_1",
                   "start_sec": 0.0,
-                  "duration_sec": 4.52
+                  "duration_sec": 4.6
                 },
                 {
-                  "end_sec": 9.04,
+                  "end_sec": 4.66,
                   "task_id": "repeat_1_2",
-                  "start_sec": 4.52,
-                  "duration_sec": 4.52
+                  "start_sec": 4.6,
+                  "duration_sec": 0.06
                 },
                 {
-                  "end_sec": 9.1,
+                  "end_sec": 9.26,
                   "task_id": "repeat_1_3",
-                  "start_sec": 9.04,
-                  "duration_sec": 0.06
+                  "start_sec": 4.66,
+                  "duration_sec": 4.6
                 }
               ],
               "dataset_order": [
@@ -483,12 +483,12 @@
                 "dataset_alias": "mmmu_pro_options10_base64_gen",
                 "source_task_id": "MMMU_Pro",
                 "case_concurrency": 2,
-                "scheduled_end_sec": 4.52,
+                "scheduled_end_sec": 4.6,
                 "input_tokens_total": 275,
                 "output_tokens_total": 77,
                 "scheduled_start_sec": 0.0,
-                "scheduled_duration_sec": 4.52,
-                "standalone_duration_sec": 4.5,
+                "scheduled_duration_sec": 4.6,
+                "standalone_duration_sec": 4.6,
                 "declared_case_concurrency": null
               },
               {
@@ -515,12 +515,12 @@
                 "dataset_alias": "mmmu_pro_options10_base64_gen",
                 "source_task_id": "MMMU_Pro",
                 "case_concurrency": 2,
-                "scheduled_end_sec": 9.04,
+                "scheduled_end_sec": 4.66,
                 "input_tokens_total": 275,
                 "output_tokens_total": 77,
-                "scheduled_start_sec": 4.52,
-                "scheduled_duration_sec": 4.52,
-                "standalone_duration_sec": 4.5,
+                "scheduled_start_sec": 4.6,
+                "scheduled_duration_sec": 0.06,
+                "standalone_duration_sec": 0.1,
                 "declared_case_concurrency": null
               },
               {
@@ -547,12 +547,12 @@
                 "dataset_alias": "mmmu_pro_options10_base64_gen",
                 "source_task_id": "MMMU_Pro",
                 "case_concurrency": 2,
-                "scheduled_end_sec": 9.1,
+                "scheduled_end_sec": 9.26,
                 "input_tokens_total": 275,
                 "output_tokens_total": 77,
-                "scheduled_start_sec": 9.04,
-                "scheduled_duration_sec": 0.06,
-                "standalone_duration_sec": 0.1,
+                "scheduled_start_sec": 4.66,
+                "scheduled_duration_sec": 4.6,
+                "standalone_duration_sec": 4.6,
                 "declared_case_concurrency": null
               }
             ],
@@ -562,7 +562,7 @@
                 "p50_sec": 9.2,
                 "p90_sec": 12.2
               },
-              "utilization": 0.5052,
+              "utilization": 0.9909,
               "total_duration_sec": 9.2
             },
             "warnings": [
@@ -625,8 +625,8 @@
             },
             "conditional": false,
             "alternatives": [],
-            "generated_at": "2026-12-29T10:41:54+00:00",
-            "input_sha256": "be6ee886d668da9e62404d13d0cc116601b800ed10189881f0830cf111be1714",
+            "generated_at": "2026-12-29T10:52:54+00:00",
+            "input_sha256": "f499dbaa73217892b9f65478cb95d5dd1c35287d57f2eee1c3277e2c5778a866",
             "schema_version": 1,
             "target_service": {
               "model": "mock-model",
@@ -637,7 +637,7 @@
               "type": "probe",
               "curve": [
                 {
-                  "ttft_sec": 0.0054,
+                  "ttft_sec": 0.0059,
                   "decode_tps": 40.0,
                   "error_rate": 0.0,
                   "concurrency": 2
@@ -646,30 +646,30 @@
               "model": "mock-model",
               "effort": null,
               "decode_tps": 40.0,
-              "measured_at": "2026-12-29T10:42:21+00:00",
+              "measured_at": "2026-12-29T10:53:22+00:00",
               "prefill_tps": null,
               "max_concurrency": 2
             },
             "resource_assumption": {
               "mode": "server",
-              "mem_mb": 359081.6,
+              "mem_mb": 359090.4,
               "server": "selected",
               "source": "autoeval-preflight",
               "disk_gb": 416.6,
               "headroom": 0.2,
               "networks": 16,
               "cpu_cores": 57.6,
-              "captured_at": "2026-12-29T10:41:56.806135+00:00",
+              "captured_at": "2026-12-29T10:52:57.633338+00:00",
               "network_pool": null
             },
-            "representative_duration_sec": 9.1
+            "representative_duration_sec": 9.26
           },
-          "artifact_id": "14f6f396-8cb7-4ad9-8632-44bcf9be9116",
+          "artifact_id": "b429a868-d1c5-46f8-b4a0-348f7b411ad3",
           "execution_mode": "local",
-          "resource_sha256": "85f5c2f49d5be6df578a0d28c0b46421efcc7f0ce33a99e8bbf71312ab62ed95"
+          "resource_sha256": "d82c595b6c1df8bceaf42ef32385cca7d714cb7022678a246becc197ca18ffaa"
         },
-        "created_at": "2026-12-29T10:41:53.590585+00:00",
-        "updated_at": "2026-12-29T10:41:54.094476+00:00"
+        "created_at": "2026-12-29T10:52:54.309086+00:00",
+        "updated_at": "2026-12-29T10:52:54.575415+00:00"
       },
       "plan_dataset_concurrency": 1,
       "plan_case_concurrency": {
@@ -687,7 +687,7 @@
         "effort": null,
         "levels": [
           {
-            "ttft_sec": 0.0054,
+            "ttft_sec": 0.0059,
             "decode_tps": 40.0,
             "error_rate": 0.0,
             "concurrency": 2,
@@ -710,16 +710,16 @@
           "body_overrides": []
         },
         "base_url": "http://179.214.5.2:18181/v1",
-        "measured_at": "2026-12-29T10:42:21+00:00",
+        "measured_at": "2026-12-29T10:53:22+00:00",
         "schema_version": 1
       },
-      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 0秒\n检查耗时 0秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n\n自动吞吐探测完成，已自动选用新吞吐曲线并计算最优 task plan。\n\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n9秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
+      "summary": "任务摘要\n模型服务\nmock-model\n测评范围\n1 个数据集 · 3 个作业 · 6 个样本\n候选主机\n已选 1 台\n执行容器\n计划启动 3 个独立容器\n作业并行\n最多 1 个\n样本并行\nMMMU-Pro 2\n环境检查\n1/1 通过\n排队耗时 1秒\n检查耗时 0秒\n预计总耗时\n暂无可靠估算\n按当前参数估算\n重新估算\n获取优化建议\n\n自动吞吐探测完成，已自动选用新吞吐曲线并计算最优 task plan。\n\n最优 task plan 已自动应用\n预计总耗时\n9秒\n预测区间（P10–P90）\n4秒 – 12秒\n置信度：高\n\n不含平台排队及报告分析耗时。\n\nMMMU_Pro · 第 1 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n0秒 → 5秒\nMMMU_Pro · 第 2 次\n样本并发 2\n单独执行\n0秒\n计划内耗时\n0秒\n开始 → 结束\n5秒 → 5秒\nMMMU_Pro · 第 3 次\n样本并发 2\n单独执行\n5秒\n计划内耗时\n5秒\n开始 → 结束\n5秒 → 9秒\n\n执行顺序：MMMU_Pro · 最多同时运行 1 个测评作业。\n\n估算来源与限制\nMMMU_Pro: 按 case_count=2 重采样历史分布（历史唯一 case 数=3）\n\n每次测评都会完整执行所选样本，增加模型调用费用。各次成绩独立记录。\n\n提交将调用模型，可能产生费用；平台不设预算上限。\n\n执行说明\n提交测评",
       "alerts": []
     },
     "direct_mmmu_1730_preflight": {
-      "job_id": "1d588b6b-26a1-4452-b811-5c952894676c",
+      "job_id": "d012282f-8c23-4f4b-83ee-3dbce301f877",
       "state": "completed",
-      "elapsed_sec": 32.5,
+      "elapsed_sec": 32.76,
       "execution_ready": false,
       "planner_ready": true,
       "blocking_reasons": [
@@ -777,12 +777,12 @@
     {
       "label": "mmmu_2samples_repeat3_unbounded",
       "requested_total_concurrency": null,
-      "job_id": "21aec02b-6adc-4219-a67c-0e074dd238f7",
+      "job_id": "4ced4819-cca5-4455-b411-2540f5d57472",
       "state": "completed",
-      "client_elapsed_sec": 1.396,
-      "created_at": "2026-12-29T10:42:00.803525+00:00",
-      "updated_at": "2026-12-29T10:42:01.346187+00:00",
-      "server_duration_sec": 0.543,
+      "client_elapsed_sec": 1.343,
+      "created_at": "2026-12-29T10:53:01.345402+00:00",
+      "updated_at": "2026-12-29T10:53:01.847319+00:00",
+      "server_duration_sec": 0.502,
       "dataset_concurrency": 3,
       "case_concurrency": {
         "MMMU_Pro": 2,
@@ -811,12 +811,12 @@
     {
       "label": "mmmu_2samples_repeat3_total4",
       "requested_total_concurrency": 4,
-      "job_id": "b0fcae36-50dd-416d-a289-9393064221f8",
+      "job_id": "dd844a46-684c-4e62-b744-03e362bab796",
       "state": "completed",
-      "client_elapsed_sec": 1.324,
-      "created_at": "2026-12-29T10:42:02.163617+00:00",
-      "updated_at": "2026-12-29T10:42:02.692713+00:00",
-      "server_duration_sec": 0.529,
+      "client_elapsed_sec": 1.316,
+      "created_at": "2026-12-29T10:53:02.655617+00:00",
+      "updated_at": "2026-12-29T10:53:03.214874+00:00",
+      "server_duration_sec": 0.559,
       "dataset_concurrency": 2,
       "case_concurrency": {
         "MMMU_Pro": 2,
@@ -845,12 +845,12 @@
     {
       "label": "mmmu_2samples_repeat3_total2",
       "requested_total_concurrency": 2,
-      "job_id": "33f2071b-02e8-4a90-a93a-08471a906576",
+      "job_id": "c19f28ce-3bc2-405c-b8c5-22e189b395fa",
       "state": "completed",
-      "client_elapsed_sec": 1.246,
-      "created_at": "2026-12-29T10:42:03.490678+00:00",
-      "updated_at": "2026-12-29T10:42:03.893986+00:00",
-      "server_duration_sec": 0.403,
+      "client_elapsed_sec": 1.281,
+      "created_at": "2026-12-29T10:53:04.089536+00:00",
+      "updated_at": "2026-12-29T10:53:04.418138+00:00",
+      "server_duration_sec": 0.329,
       "dataset_concurrency": 1,
       "case_concurrency": {
         "MMMU_Pro": 2,
@@ -879,12 +879,12 @@
     {
       "label": "mmmu_1730_repeat3_unbounded",
       "requested_total_concurrency": null,
-      "job_id": "d312ad20-8d26-47ea-acda-3d19e4a01039",
+      "job_id": "1b1a317d-7700-4351-a3be-2231c2b87309",
       "state": "completed",
-      "client_elapsed_sec": 3.081,
-      "created_at": "2026-12-29T10:42:37.906643+00:00",
-      "updated_at": "2026-12-29T10:42:39.457966+00:00",
-      "server_duration_sec": 1.551,
+      "client_elapsed_sec": 2.811,
+      "created_at": "2026-12-29T10:53:38.233623+00:00",
+      "updated_at": "2026-12-29T10:53:39.979966+00:00",
+      "server_duration_sec": 1.746,
       "dataset_concurrency": 3,
       "case_concurrency": {
         "MMMU_Pro": 64,
@@ -914,12 +914,12 @@
     {
       "label": "mmmu_1730_repeat3_total64",
       "requested_total_concurrency": 64,
-      "job_id": "9a189302-90a8-4560-81f2-0f881d115886",
+      "job_id": "bf59d96f-608c-47ed-8d82-b765d91bd26f",
       "state": "completed",
-      "client_elapsed_sec": 2.56,
-      "created_at": "2026-12-29T10:42:40.504004+00:00",
-      "updated_at": "2026-12-29T10:42:41.978902+00:00",
-      "server_duration_sec": 1.475,
+      "client_elapsed_sec": 2.043,
+      "created_at": "2026-12-29T10:53:40.856226+00:00",
+      "updated_at": "2026-12-29T10:53:42.028347+00:00",
+      "server_duration_sec": 1.172,
       "dataset_concurrency": 1,
       "case_concurrency": {
         "MMMU_Pro": 64,
@@ -949,12 +949,12 @@
     {
       "label": "mmmu_1730_repeat3_total2",
       "requested_total_concurrency": 2,
-      "job_id": "1b968ab9-9713-43fd-98cb-fc8437895120",
+      "job_id": "6dfd257b-e0f4-4204-9e18-342768dbc4a0",
       "state": "completed",
-      "client_elapsed_sec": 2.322,
-      "created_at": "2026-12-29T10:42:42.915341+00:00",
-      "updated_at": "2026-12-29T10:42:44.395787+00:00",
-      "server_duration_sec": 1.48,
+      "client_elapsed_sec": 2.477,
+      "created_at": "2026-12-29T10:53:42.994145+00:00",
+      "updated_at": "2026-12-29T10:53:44.477334+00:00",
+      "server_duration_sec": 1.483,
       "dataset_concurrency": 1,
       "case_concurrency": {
         "MMMU_Pro": 2,
@@ -1001,75 +1001,93 @@
       "gateway_asset": "index-CB20DqIR.js\nindex-DsELglxb.css"
     }
   },
-  "updated_at": "2026-12-29T10:43:03.211835+00:00",
+  "updated_at": "2026-12-29T10:54:03.358917+00:00",
   "server_final_jobs": {
     "latest_plans": [
       {
-        "id": "1b968ab9-9713-43fd-98cb-fc8437895120",
+        "id": "6dfd257b-e0f4-4204-9e18-342768dbc4a0",
         "state": "completed",
         "total_concurrency": "2",
-        "created_at": "2026-12-29T10:42:42.915341+00:00",
-        "updated_at": "2026-12-29T10:42:44.395787+00:00",
-        "duration_sec": 1.480446
+        "created_at": "2026-12-29T10:53:42.994145+00:00",
+        "updated_at": "2026-12-29T10:53:44.477334+00:00",
+        "duration_sec": 1.483189
       },
       {
-        "id": "9a189302-90a8-4560-81f2-0f881d115886",
+        "id": "bf59d96f-608c-47ed-8d82-b765d91bd26f",
         "state": "completed",
         "total_concurrency": "64",
-        "created_at": "2026-12-29T10:42:40.504004+00:00",
-        "updated_at": "2026-12-29T10:42:41.978902+00:00",
-        "duration_sec": 1.474898
+        "created_at": "2026-12-29T10:53:40.856226+00:00",
+        "updated_at": "2026-12-29T10:53:42.028347+00:00",
+        "duration_sec": 1.172121
       },
       {
-        "id": "d312ad20-8d26-47ea-acda-3d19e4a01039",
+        "id": "1b1a317d-7700-4351-a3be-2231c2b87309",
         "state": "completed",
         "total_concurrency": null,
-        "created_at": "2026-12-29T10:42:37.906643+00:00",
-        "updated_at": "2026-12-29T10:42:39.457966+00:00",
-        "duration_sec": 1.551323
+        "created_at": "2026-12-29T10:53:38.233623+00:00",
+        "updated_at": "2026-12-29T10:53:39.979966+00:00",
+        "duration_sec": 1.746343
       },
       {
-        "id": "33f2071b-02e8-4a90-a93a-08471a906576",
+        "id": "c19f28ce-3bc2-405c-b8c5-22e189b395fa",
         "state": "completed",
         "total_concurrency": "2",
-        "created_at": "2026-12-29T10:42:03.490678+00:00",
-        "updated_at": "2026-12-29T10:42:03.893986+00:00",
-        "duration_sec": 0.403308
+        "created_at": "2026-12-29T10:53:04.089536+00:00",
+        "updated_at": "2026-12-29T10:53:04.418138+00:00",
+        "duration_sec": 0.328602
       },
       {
-        "id": "b0fcae36-50dd-416d-a289-9393064221f8",
+        "id": "dd844a46-684c-4e62-b744-03e362bab796",
         "state": "completed",
         "total_concurrency": "4",
-        "created_at": "2026-12-29T10:42:02.163617+00:00",
-        "updated_at": "2026-12-29T10:42:02.692713+00:00",
-        "duration_sec": 0.529096
+        "created_at": "2026-12-29T10:53:02.655617+00:00",
+        "updated_at": "2026-12-29T10:53:03.214874+00:00",
+        "duration_sec": 0.559257
       },
       {
-        "id": "21aec02b-6adc-4219-a67c-0e074dd238f7",
+        "id": "4ced4819-cca5-4455-b411-2540f5d57472",
         "state": "completed",
         "total_concurrency": null,
-        "created_at": "2026-12-29T10:42:00.803525+00:00",
-        "updated_at": "2026-12-29T10:42:01.346187+00:00",
-        "duration_sec": 0.542662
+        "created_at": "2026-12-29T10:53:01.345402+00:00",
+        "updated_at": "2026-12-29T10:53:01.847319+00:00",
+        "duration_sec": 0.501917
       },
       {
-        "id": "558126bb-5687-4778-a767-e017f562cf83",
+        "id": "a686434f-2247-463e-b3cf-6e635c791609",
         "state": "completed",
         "total_concurrency": "2",
-        "created_at": "2026-12-29T10:41:53.590585+00:00",
-        "updated_at": "2026-12-29T10:41:54.094476+00:00",
-        "duration_sec": 0.503891
+        "created_at": "2026-12-29T10:52:54.309086+00:00",
+        "updated_at": "2026-12-29T10:52:54.575415+00:00",
+        "duration_sec": 0.266329
       },
       {
-        "id": "b8f834ad-a054-40c8-8643-2bb87b22ad97",
+        "id": "0fd33321-bac4-4c1e-a17a-6739d56d7198",
         "state": "completed",
         "total_concurrency": "3",
-        "created_at": "2026-12-29T10:40:55.143205+00:00",
-        "updated_at": "2026-12-29T10:41:26.602329+00:00",
-        "duration_sec": 31.459124
+        "created_at": "2026-12-29T10:51:56.125629+00:00",
+        "updated_at": "2026-12-29T10:52:27.571886+00:00",
+        "duration_sec": 31.446257
       }
     ],
     "latest_probes": [
+      {
+        "id": "4b29e53a-f8bf-4da7-adb6-f815a58b965a",
+        "state": "completed",
+        "created_at": "2026-12-29T10:52:44.410624+00:00",
+        "updated_at": "2026-12-29T10:52:51.977662+00:00",
+        "result": {
+          "progress": {
+            "stage": "archiving",
+            "job_id": "4b29e53a-f8bf-4da7-adb6-f815a58b965a",
+            "elapsed_sec": 0.009,
+            "observed_at": "2026-12-29T10:53:22.036394+00:00",
+            "total_levels": 1,
+            "completed_levels": 1,
+            "current_concurrency": null
+          },
+          "throughput_profile_id": "5c8032ca-8673-445a-be58-eef015d035c3"
+        }
+      },
       {
         "id": "517adbb7-5e14-4b47-bbb0-6698cbfd4258",
         "state": "completed",
@@ -1105,27 +1123,9 @@
           },
           "throughput_profile_id": "9e43aa98-d1b8-4c5d-b899-be2b33b2c1ce"
         }
-      },
-      {
-        "id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
-        "state": "completed",
-        "created_at": "2026-12-29T08:54:43.401789+00:00",
-        "updated_at": "2026-12-29T08:54:50.650533+00:00",
-        "result": {
-          "progress": {
-            "stage": "archiving",
-            "job_id": "2ff3b2d3-5204-43f2-93d6-2f9270257074",
-            "elapsed_sec": 0.01,
-            "observed_at": "2026-12-29T08:55:20.704962+00:00",
-            "total_levels": 1,
-            "completed_levels": 1,
-            "current_concurrency": null
-          },
-          "throughput_profile_id": "f2c43a62-4db3-4c0c-97e9-94fa7a8ec1cf"
-        }
       }
     ]
   },
-  "finished_at": "2026-12-29T10:43:03.211835+00:00",
+  "finished_at": "2026-12-29T10:54:03.358917+00:00",
   "status": "passed"
 }
