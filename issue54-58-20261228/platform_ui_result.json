@@ -126,5 +126,32 @@
       "02-preflight-passed-planning-binding.png",
       "03-probe-concurrency-8-64-completed.png"
     ]
+  },
+  "review_fix_round2_ui": {
+    "commit": "d797ab0",
+    "preflight": {
+      "job_id": "6d32268a-7117-4a06-9b2d-b65be2df43cf",
+      "state": "completed",
+      "execution_ready": true,
+      "max_probe_concurrency": 576,
+      "throughput_profile_id": null
+    },
+    "probe": {
+      "job_id": "f734f65b-7ec1-488f-9e10-b0c2f8e85dd7",
+      "state": "completed",
+      "execution_ready": null,
+      "max_probe_concurrency": null,
+      "throughput_profile_id": "1dbca3ce-42d2-4443-a814-864979571117"
+    },
+    "concurrency_levels": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "screenshots_refreshed": [
+      "02-preflight-passed-planning-binding.png",
+      "03-probe-concurrency-8-64-completed.png"
+    ]
   }
 }
