@@ -1,0 +1,30 @@
+{
+  "job_id": "cfbd12a7-d236-4fe4-8c46-dc999008eddb",
+  "kind": "preflight",
+  "state": "completed",
+  "execution_ready": true,
+  "planner_ready": true,
+  "blocking_reasons": [],
+  "max_probe_concurrency": 576,
+  "dataset_checks": [
+    {
+      "dataset": "MMMU-Pro",
+      "image_id": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+      "blocking_reasons": [],
+      "warnings": [
+        "tool_version_differs",
+        "scorer_hash_differs"
+      ],
+      "preflight_evidence": {
+        "checked_at": "2026-12-29T08:13:52.196309+00:00",
+        "container_id": "19f3b62dcad25fe6b46811aa317c01ce063308bad16f2fcc0a84f86651e02af7",
+        "source_job_id": "cfbd12a7-d236-4fe4-8c46-dc999008eddb"
+      }
+    }
+  ],
+  "images": [
+    "images/01-platform-mmmu-pro-preflight.png",
+    "images/02-platform-mmmu-pro-preflight-detail.png"
+  ],
+  "detail_preflight_container_id": "5afa808630ee"
+}
