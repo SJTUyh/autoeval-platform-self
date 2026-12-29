@@ -99,5 +99,32 @@
     "02-preflight-passed-planning-binding.png",
     "03-probe-concurrency-8-64-completed.png",
     "04-plan-completed-with-large-history.png"
-  ]
+  ],
+  "review_fix_recheck_ui": {
+    "commit": "41474f9",
+    "preflight": {
+      "job_id": "216b6736-3b6c-42ed-a6b8-9bd145d00d96",
+      "state": "completed",
+      "execution_ready": true,
+      "max_probe_concurrency": 576,
+      "cpu_cores": 72,
+      "mem_mb": 448907,
+      "process_limit": -1
+    },
+    "probe": {
+      "job_id": "52beb717-e6e6-4f8c-90fe-006937aa33c1",
+      "state": "completed",
+      "throughput_profile_id": "9793f16f-adaa-49be-b9a4-24fa50b95e0a",
+      "concurrency_levels": [
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    "screenshots_refreshed": [
+      "02-preflight-passed-planning-binding.png",
+      "03-probe-concurrency-8-64-completed.png"
+    ]
+  }
 }
