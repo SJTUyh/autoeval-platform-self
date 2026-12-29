@@ -32,15 +32,15 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 <h1>Issue #54 ~ #58 验证报告</h1>
 <div class="meta">
   验证日期：2026-12-28（Asia/Shanghai） · 关联 PR：<a href="https://github.com/AISBench/autoeval-platform/pull/59">#59</a> ·
-  分支：<code>fix/issues-54-57</code> · 提交：<code>eab6c14</code><br>
+  分支：<code>fix/issues-54-57</code> · 提交：<code>41474f9</code><br>
   服务器 A：<code>179.181.1.2</code>（真实 PostgreSQL + S3/OBS + autoeval 平台服务） · 服务器 B：<code>179.214.5.2</code>（真实 SSH 节点 + 固定规划容器）
 </div>
 
 <div class="summary">
   <div class="metric"><div class="value">2016</div><div class="label">资产文件批量校验（8 次 SSH）</div></div>
-  <div class="metric"><div class="value">15.24 MiB</div><div class="label">规划 Worker 峰值（旧查询 11.8 GiB）</div></div>
+  <div class="metric"><div class="value">15.35 MiB</div><div class="label">规划 Worker 峰值（旧查询 11.8 GiB）</div></div>
   <div class="metric"><div class="value">576</div><div class="label">服务器 B 动态探测并发上限</div></div>
-  <div class="metric"><div class="value">673 / 67</div><div class="label">后端 pytest 通过 / 跳过</div></div>
+  <div class="metric"><div class="value">675 / 67</div><div class="label">后端 pytest 通过 / 跳过</div></div>
 </div>
 
 <h2>1. 结论</h2>
@@ -50,7 +50,7 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 <tbody>
 <tr>
   <td>#54 MMMU-Pro 逐文件 SSH sha256 过慢 + 清理日志遮蔽异常</td>
-  <td>2016 个文件批量校验，<strong>8 次 SSH 连接</strong>（每块 256 个），批量校验 <strong>6.001s</strong>，完整组件 <strong>7.185s</strong>，第二次走标记跳过；缺失文件摘要返回 <code>None</code>；清理日志不再遮蔽原始异常</td>
+  <td>2016 个文件批量校验，<strong>8 次 SSH 连接</strong>（每块 256 个），批量校验 <strong>6.481s</strong>，完整组件 <strong>7.745s</strong>，第二次走标记跳过；缺失文件摘要返回 <code>None</code>；含制表符/换行路径摘要正确；清理日志不再遮蔽原始异常</td>
   <td>—</td>
 </tr>
 <tr>
@@ -60,12 +60,12 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 </tr>
 <tr>
   <td>#56 资源重建后 planning container 配置缺失</td>
-  <td>真实 SSH 校验生产绑定；缺失/容器身份不符/镜像不符分别返回 <code>planning_container_missing</code> / <code>planning_container_identity_mismatch</code> / <code>planning_container_image_mismatch</code>；真实创建并登记 <code>autoeval-planning-75e5bb34</code>（<code>unless-stopped</code>，读取实际容器 ID/镜像 ID），清理失效资源条目，移除条目</td>
+  <td>真实 SSH 校验生产绑定；缺失/容器身份不符/镜像不符分别返回 <code>planning_container_missing</code> / <code>planning_container_identity_mismatch</code> / <code>planning_container_image_mismatch</code>；真实创建并登记 <code>autoeval-planning-dbf657fe</code>（<code>unless-stopped</code>，读取实际容器 ID/镜像 ID），清理失效资源条目，移除条目</td>
   <td>移除资源绑定后环境检查明确阻塞并展示「固定规划容器未登记」及修复建议；恢复绑定后预检通过</td>
 </tr>
 <tr>
   <td>#57 规划历史加载完整 RunSnapshot 导致 OOM</td>
-  <td>临时 PostgreSQL 中 169 个 1 MiB <code>canonical_body</code> 快照 + 11,741 条 case 历史：旧查询峰值 <strong>11,790.93 MiB</strong>（64.975s）；新 <code>planning_worker.execute_job</code> 峰值 <strong>15.24 MiB</strong>（9.893s），下降 <strong>11,775.7 MiB</strong>，历史 11,741 行完整加载，作业 <code>completed</code></td>
+  <td>临时 PostgreSQL 中 169 个 1 MiB <code>canonical_body</code> 快照 + 11,741 条 case 历史：旧查询峰值 <strong>11,790.93 MiB</strong>（65.4s）；新 <code>planning_worker.execute_job</code> 峰值 <strong>15.35 MiB</strong>（9.851s），下降 <strong>11,775.7 MiB</strong>，历史 11,741 行完整加载，作业 <code>completed</code></td>
   <td>平台库写入同样的 169 快照 / 11,741 case 后，真实 UI 环境检查→探测→自动规划全部完成并自动应用最优 task plan（历史唯一 case 11744），规划容器 <code>RestartCount=0</code></td>
 </tr>
 <tr>
@@ -77,17 +77,26 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 </table>
 </div>
 
-<h2>2. 自动化测试</h2>
+<h2>2. PR #59 检视意见处理</h2>
+<div class="card">
+<ul>
+  <li><strong>review 5080859781（EXDEV 回退原子性）— 采纳</strong>：配置读写前对目标文件持有 <code>fcntl.flock(LOCK_EX)</code> 跨进程排他锁，EXDEV 回退通过已锁 fd 原地写入并 fsync；更新/删除共用 <code>_mutate_config()</code>，注释明确并发互斥与崩溃原子性边界，新增回归测试。</li>
+  <li><strong>review 5080906239 / 5080960036（同名旧镜像容器复用）— 按用户确认重建</strong>：复用前比较容器 <code>Image</code> 与本次 Runtime 镜像，不一致先 <code>docker rm -f</code> 再按新镜像重建并登记新身份；新增 <code>recreated</code> 标记与回归用例；服务器 B 真实完成旧镜像到新镜像重建验证。</li>
+  <li><strong>review 5080946540（路径特殊字符破坏解析）— 采纳</strong>：<code>remote_sha256_many()</code> 改用 <code>sha256sum -z</code> + NUL 分隔路径/摘要，兼容制表符与换行；单元测试与服务器 B 真实文件名校验通过。</li>
+</ul>
+</div>
+
+<h2>3. 自动化测试</h2>
 <div class="card">
 <ul>
   <li><code>uv run ruff check .</code>：<span class="badge ok">通过</span></li>
-  <li><code>uv run pytest -q</code>：<span class="badge ok">673 passed, 67 skipped</span></li>
+  <li><code>uv run pytest -q</code>：<span class="badge ok">675 passed, 67 skipped</span></li>
   <li>前端 <code>npm run check:boundaries</code>：通过；<code>npm run build</code>：通过</li>
   <li>新增回归用例覆盖批量文件校验与清理异常、DeepSWE manifest 排序与 Profile contract 校验、固定规划容器自动登记/预检阻塞/清理、规划历史 SQL 字段裁剪、动态探测并发上限与 1024 协议上限。</li>
 </ul>
 </div>
 
-<h2>3. 真实基础设施直接验证</h2>
+<h2>4. 真实基础设施直接验证</h2>
 <div class="card">
 <p>运行于服务器 A 平台 API 容器（真实 PostgreSQL / OBS / SSH 到服务器 B），原始输出见 <a href="real_infra_result.json">real_infra_result.json</a>。</p>
 <pre>{
@@ -121,9 +130,13 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
     "missing_code": "planning_container_missing",
     "identity_code": "planning_container_identity_mismatch",
     "image_code": "planning_container_image_mismatch",
-    "auto_created_container_name": "autoeval-planning-75e5bb34",
+    "auto_created_container_name": "autoeval-planning-dbf657fe",
     "auto_registered": true,
-    "restart_policy_inspect": "unless-stopped true 75e5bb34-d82b-48f6-aad6-02cc83ffe321",
+    "restart_policy_inspect": "unless-stopped true dbf657fe-6e1d-4f1e-af90-3c3ce7d30268",
+    "recreated_flag": true,
+    "recreated_to_image": "sha256:8dba7b0e129be02490651bf54e80253232c56dc6bca976307020305b6a07c5cb",
+    "recreated_container_id": "7c48603e1644d601164d2dfce681438e9e85a4d3f9cadf408103b37eb0be15a0",
+    "recreated_identity_verified": true,
     "stale_entry_pruned": true,
     "existing_fields_preserved": true,
     "remove_binding_cleaned": true
@@ -133,11 +146,11 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
     "snapshot_count": 169,
     "canonical_body_mib_each": 1,
     "case_count": 11741,
-    "old_query_peak_mib": 11790.93,
-    "old_query_seconds": 64.975,
-    "new_worker_peak_mib": 15.24,
-    "new_worker_seconds": 9.893,
-    "memory_reduction_mib": 11775.7,
+    "old_query_peak_mib": 11790.94,
+    "old_query_seconds": 65.4,
+    "new_worker_peak_mib": 15.35,
+    "new_worker_seconds": 9.851,
+    "memory_reduction_mib": 11775.59,
     "history_rows_loaded": 11741,
     "worker_job_state": "completed"
   },
@@ -145,7 +158,7 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
     "status": "passed",
     "protocol_max_concurrency": 1024,
     "cpu_cores": 72,
-    "mem_mb": 449015,
+    "mem_mb": 449094,
     "process_limit": -1,
     "max_probe_concurrency": 576,
     "expected_formula": 576,
@@ -155,12 +168,12 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 }</pre>
 </div>
 
-<h2>4. autoeval 平台真实 UI 操作截图</h2>
+<h2>5. autoeval 平台真实 UI 操作截图</h2>
 <div class="card">
 <p>浏览器通过 SSH 隧道访问服务器 A 测试平台网关；平台后端、PostgreSQL、Temporal、S3、规划 Worker 与服务器 B 固定规划容器均为真实运行组件。UI 明细见 <a href="platform_ui_result.json">platform_ui_result.json</a>。</p>
 </div>
 
-<h3>4.1 Issue #56：固定规划容器缺失时预检明确阻塞</h3>
+<h3>5.1 Issue #56：固定规划容器缺失时预检明确阻塞</h3>
 <div class="card">
 <p>临时移除资源 <code>381f33f2...</code> 的 planning config 绑定后，在平台控制台选择 <code>mock-4char-key</code>、<code>server-b-pr11</code>、GPQA 全量 2 样本执行环境检查，页面明确展示阻塞项「所选节点未登记固定规划容器，请重新部署资源或修复 planning config」。预检作业 <code>6197d46d-d3d7-49b4-b8a4-9a63e6e0e419</code> 返回 <code>execution_ready=false</code>、<code>blocking_reasons=["planning_container_missing"]</code>。</p>
 <figure>
@@ -174,16 +187,16 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 </figure>
 </div>
 
-<h3>4.2 Issue #58：并发档位 8/16/32/64 真实探测完成</h3>
+<h3>5.2 Issue #58：并发档位 8/16/32/64 真实探测完成</h3>
 <div class="card">
-<p>在平台控制台高级设置中填写并发档位 <code>8,16,32,64</code>，环境检查通过后自动发起真实吞吐探测（目标为服务器 B mock 模型服务）。探测作业 <code>235a8cbe-a59b-4085-895f-fa6bc5f197a4</code> 状态 <code>completed</code>，4/4 档完成，耗时 1.133s，返回吞吐曲线 <code>ce5b0f3d-3c5a-41f2-bae8-b9f7ee06d8a8</code>。</p>
+<p>在平台控制台高级设置中填写并发档位 <code>8,16,32,64</code>，环境检查通过后自动发起真实吞吐探测（目标为服务器 B mock 模型服务）。检视修复后复跑探测作业 <code>52beb717-e6e6-4f8c-90fe-006937aa33c1</code> 状态 <code>completed</code>，4/4 档完成，生成吞吐曲线 <code>9793f16f-adaa-49be-b9a4-24fa50b95e0a</code>。</p>
 <figure>
   <img src="images/03-probe-concurrency-8-64-completed.png" alt="Issue #58 并发档位 8-64 探测完成">
   <figcaption>并发档位 8,16,32,64 在真实平台探测完成。</figcaption>
 </figure>
 </div>
 
-<h3>4.3 Issue #57：大数据量规划历史下自动最优 task plan 完成</h3>
+<h3>5.3 Issue #57：大数据量规划历史下自动最优 task plan 完成</h3>
 <div class="card">
 <p>在平台 PostgreSQL 中写入 169 个 1 MiB <code>RunSnapshot</code>（<code>execution_origin=real</code>）与 11,741 条 GPQA case 历史后，通过平台 UI 发起环境检查、探测与自动规划。预检作业 <code>fc8ef861-a0a8-47ba-bd9c-c86e8aee7ed5</code>、探测 <code>15b08bea-b2b6-45b2-9672-52c61597eedc</code>、规划 <code>15862b67-132a-49d1-b037-97569cad04d0</code> 均 <code>completed</code>，规划耗时约 18 秒，页面显示「最优 task plan 已自动应用」，报告说明按历史唯一 case 数 11744 重采样，应用样本并发 GPQA=2；规划容器 <code>RestartCount=0</code>、<code>OOMKilled=false</code>。</p>
 <figure>
@@ -192,10 +205,10 @@ figcaption { margin-top: 10px; color: #3d4455; font-size: 13px; }
 </figure>
 </div>
 
-<h2>5. 清理与说明</h2>
+<h2>6. 清理与说明</h2>
 <div class="card">
 <ul>
-  <li>直接验证使用的临时 PostgreSQL 数据库 <code>autoeval_verify_54_57</code> 已在验证后删除；服务器 B 上临时创建的 <code>autoeval-planning-75e5bb34</code> 容器与测试目录已清理；平台 UI 验证期间临时写入的 169 个验证 run / snapshot 与 11,741 条 case 历史已从平台数据库清理；planning config 已恢复验证前内容。</li>
+  <li>直接验证使用的临时 PostgreSQL 数据库 <code>autoeval_verify_54_57</code> 已在验证后删除；服务器 B 上临时创建的 <code>autoeval-planning-dbf657fe</code> 容器与测试目录已清理；平台 UI 验证期间临时写入的 169 个验证 run / snapshot 与 11,741 条 case 历史已从平台数据库清理；planning config 已恢复验证前内容。</li>
   <li>测试平台部署了本分支用于真实 UI 验证；生产部署时若 <code>planning config</code> 保持只读挂载，平台不会丢失已创建的规划容器身份，但登记失败会记录明确告警，并由预检以 <code>planning_container_missing</code> 阻塞提示管理员补齐配置。</li>
   <li>本次验证模型服务为可控 mock，用于验证探测并发与平台链路，不代表真实模型质量或吞吐性能结论。</li>
 </ul>
