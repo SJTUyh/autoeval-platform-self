@@ -78,7 +78,7 @@ def canonical_manifest(body):
     return json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def storage(settings):
+def storage(settings, *, max_pool_connections=10):
     return boto3.client(
         "s3",
         endpoint_url=settings.s3_endpoint,
@@ -92,18 +92,24 @@ def storage(settings):
             # 兼容 Moto S3：分段上传对象的校验和头与整对象不一致，按需计算/校验避免误报
             request_checksum_calculation="when_required",
             response_checksum_validation="when_required",
+            max_pool_connections=max_pool_connections,
         ),
     )
+
+
+# DeepSWE follow-up reports combine all attempts and can exceed the original
+# single-manifest transport ceiling; keep a bounded but adequate read limit.
+MAX_MANIFEST_BYTES = 64 * 1024 * 1024
 
 
 def read_manifest(settings, row, *, client=None):
     with closing(storage(settings)) if client is None else nullcontext(client) as s3:
         response = s3.get_object(Bucket=settings.s3_bucket, Key=row.object_key)
         try:
-            raw = response["Body"].read(16 * 1024 * 1024 + 1)
+            raw = response["Body"].read(MAX_MANIFEST_BYTES + 1)
         finally:
             response["Body"].close()
-        if len(raw) > 16 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != row.sha256:
+        if len(raw) > MAX_MANIFEST_BYTES or hashlib.sha256(raw).hexdigest() != row.sha256:
             raise ValueError("Manifest integrity mismatch")
         return json.loads(raw)
 

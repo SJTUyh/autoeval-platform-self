@@ -6,7 +6,16 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect
 
 
-def _setup(page, *, with_curve=True, probe_mode="success"):
+def _setup(
+    page,
+    *,
+    with_curve=True,
+    probe_mode="success",
+    plan_gate=None,
+    probe_gate=None,
+    plan_fail_first=False,
+    meta=None,
+):
     target = {
         "id": "target",
         "remote_model": "demo-model",
@@ -28,7 +37,7 @@ def _setup(page, *, with_curve=True, probe_mode="success"):
         "dataset": "GPQA",
         "sha256": "b" * 64,
         "input_ready": True,
-        "config": {"subcommand": "llm_accuracy", "params": {}},
+        "config": {"subcommand": "llm_accuracy", "params": {"batch_size": 2}},
         "runtime_config": {"manifest_ids": ["gpqa-lite"], "resource_ids": ["node"]},
         "adaptor_revision": "955089ab32ef696c231d628f5ad0d9da28f430c4",
     }
@@ -90,6 +99,10 @@ def _setup(page, *, with_curve=True, probe_mode="success"):
     probe_id = "probe-1"
     plan_id = "plan-1"
     writes = []
+    plan_jobs = {}
+    plan_keys = []
+    if meta is not None:
+        meta["plan_keys"] = plan_keys
 
     def respond(route):
         request = route.request
@@ -135,7 +148,17 @@ def _setup(page, *, with_curve=True, probe_mode="success"):
                     "cancel_requested": False,
                 }
             elif path == f"/planning/probes/{probe_id}":
-                if probe_mode == "failed":
+                if probe_gate is not None and not probe_gate["ready"]:
+                    data = {
+                        "id": probe_id,
+                        "kind": "probe",
+                        "state": "pending",
+                        "result": None,
+                        "created_at": "2026-12-20T00:00:00Z",
+                        "updated_at": "2026-12-20T00:00:00Z",
+                        "cancel_requested": False,
+                    }
+                elif probe_mode == "failed":
                     data = {
                         "id": probe_id,
                         "kind": "probe",
@@ -165,16 +188,39 @@ def _setup(page, *, with_curve=True, probe_mode="success"):
                         "updated_at": "2026-12-20T00:00:00Z",
                         "cancel_requested": False,
                     }
-            elif path == f"/planning/probes/{plan_id}":
-                data = {
-                    "id": plan_id,
-                    "kind": "plan",
-                    "state": "completed",
-                    "result": {"report": report},
-                    "created_at": "2026-12-20T00:00:00Z",
-                    "updated_at": "2026-12-20T00:00:00Z",
-                    "cancel_requested": False,
-                }
+            elif path.startswith("/planning/probes/plan-"):
+                job_id = path.rsplit("/", 1)[-1]
+                job = next((item for item in plan_jobs.values() if item["id"] == job_id), None)
+                if job is not None and job["failed"]:
+                    data = {
+                        "id": job_id,
+                        "kind": "plan",
+                        "state": "failed",
+                        "result": {"reason": "fixture_failed"},
+                        "created_at": "2026-12-20T00:00:00Z",
+                        "updated_at": "2026-12-20T00:00:00Z",
+                        "cancel_requested": False,
+                    }
+                elif plan_gate is not None and not plan_gate["ready"]:
+                    data = {
+                        "id": job_id,
+                        "kind": "plan",
+                        "state": "pending",
+                        "result": None,
+                        "created_at": "2026-12-20T00:00:00Z",
+                        "updated_at": "2026-12-20T00:00:00Z",
+                        "cancel_requested": False,
+                    }
+                else:
+                    data = {
+                        "id": job_id,
+                        "kind": "plan",
+                        "state": "completed",
+                        "result": {"report": report},
+                        "created_at": "2026-12-20T00:00:00Z",
+                        "updated_at": "2026-12-20T00:00:00Z",
+                        "cancel_requested": False,
+                    }
             else:
                 data = []
         else:
@@ -200,7 +246,17 @@ def _setup(page, *, with_curve=True, probe_mode="success"):
                     return
                 data = {"id": probe_id, "state": "pending", "result": None}
             elif path == "/planning/plans":
-                data = {"id": plan_id, "state": "pending", "result": None}
+                key = request.headers.get("idempotency-key") or f"missing-{len(plan_keys)}"
+                plan_keys.append(key)
+                job = plan_jobs.get(key)
+                if job is None:
+                    index = len(plan_jobs)
+                    job = {
+                        "id": plan_id if index == 0 else f"plan-{index + 1}",
+                        "failed": bool(plan_fail_first and index == 0),
+                    }
+                    plan_jobs[key] = job
+                data = {"id": job["id"], "state": "pending", "result": None}
             elif path == "/evaluation-tasks":
                 data = {"run_id": "run-1"}
             else:
@@ -229,9 +285,7 @@ def test_environment_check_starts_and_applies_optimal_repeat_plan(browser_page):
     writes = _setup(page, with_curve=True)
     _prepare_console(page, url, with_curve=True)
     page.get_by_role("button", name="环境检查", exact=True).click()
-    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(
-        timeout=15000
-    )
+    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(timeout=15000)
     plans = [body for path, body in writes if path == "/planning/plans"]
     assert len(plans) == 1
     assert plans[0]["recommend"] is True
@@ -250,9 +304,7 @@ def test_environment_check_without_curve_auto_probes_and_applies_plan(browser_pa
     writes = _setup(page, with_curve=False)
     _prepare_console(page, url, with_curve=False)
     page.get_by_role("button", name="环境检查", exact=True).click()
-    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(
-        timeout=15000
-    )
+    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(timeout=15000)
     probes = [body for path, body in writes if path == "/planning/probes"]
     plans = [body for path, body in writes if path == "/planning/plans"]
     assert len(probes) == 1
@@ -290,3 +342,65 @@ def test_auto_probe_start_error_alerts_user(browser_page):
     expect(page.get_by_text("探测执行器未启用或暂不可用", exact=False)).to_be_visible()
     assert not [path for path, _ in writes if path == "/planning/plans"]
     page.screenshot(path=artifacts / "auto-probe-start-error.png", full_page=True)
+
+
+def test_manual_edit_during_auto_plan_wait_is_preserved(browser_page):
+    page, url, artifacts = browser_page
+    gate = {"ready": False}
+    writes = _setup(page, with_curve=True, plan_gate=gate)
+    _prepare_console(page, url, with_curve=True)
+    page.get_by_role("button", name="环境检查", exact=True).click()
+    expect(page.get_by_text("正在自动计算最优 task plan", exact=False)).to_be_visible(timeout=15000)
+    assert len([body for path, body in writes if path == "/planning/plans"]) == 1
+    # 等待方案返回期间用户手动修改样本并发，方案返回后不得覆盖并应标注已手动调整。
+    page.get_by_label("GPQA case 并发", exact=True).fill("7")
+    gate["ready"] = True
+    expect(page.get_by_text("已保留当前设置", exact=False)).to_be_visible(timeout=15000)
+    expect(page.get_by_text("最优 task plan 已自动应用（已手动调整）", exact=False)).to_be_visible()
+    assert page.get_by_label("GPQA case 并发", exact=True).input_value() == "7"
+    assert page.get_by_label("数据集同时运行数", exact=True).input_value() == "2"
+    page.screenshot(path=artifacts / "auto-task-plan-manual-edit.png", full_page=True)
+
+
+def test_clearing_curve_after_check_does_not_start_probe(browser_page):
+    page, url, artifacts = browser_page
+    writes = _setup(page, with_curve=True)
+    _prepare_console(page, url, with_curve=True)
+    page.get_by_role("button", name="环境检查", exact=True).click()
+    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(timeout=15000)
+    page.get_by_label("吞吐来源", exact=True).select_option("")
+    page.wait_for_timeout(1200)
+    assert not [path for path, _ in writes if path == "/planning/probes"]
+    page.screenshot(path=artifacts / "clear-curve-no-probe.png", full_page=True)
+
+
+def test_auto_plan_recheck_after_failure_uses_new_idempotency_key(browser_page):
+    page, url, artifacts = browser_page
+    meta = {}
+    _setup(page, with_curve=True, plan_fail_first=True, meta=meta)
+    _prepare_console(page, url, with_curve=True)
+    page.get_by_role("button", name="环境检查", exact=True).click()
+    expect(page.get_by_text("自动寻优失败", exact=False)).to_be_visible(timeout=15000)
+    page.get_by_role("button", name="重新检查", exact=True).click()
+    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(timeout=15000)
+    assert len(meta["plan_keys"]) == 2
+    assert meta["plan_keys"][0] != meta["plan_keys"][1]
+    page.screenshot(path=artifacts / "auto-plan-recheck-new-key.png", full_page=True)
+
+
+def test_late_auto_probe_result_preserves_user_curve_and_plan(browser_page):
+    page, url, artifacts = browser_page
+    probe_gate = {"ready": False}
+    writes = _setup(page, with_curve=True, probe_gate=probe_gate)
+    _prepare_console(page, url, with_curve=True)
+    page.get_by_label("吞吐来源", exact=True).select_option("")
+    page.get_by_role("button", name="环境检查", exact=True).click()
+    expect(page.get_by_text("正在自动探测吞吐曲线", exact=False)).to_be_visible(timeout=15000)
+    page.get_by_label("吞吐来源", exact=True).select_option("curve")
+    expect(page.get_by_text("最优 task plan 已自动应用", exact=False)).to_be_visible(timeout=15000)
+    probe_gate["ready"] = True
+    expect(page.get_by_text("未自动选用新曲线", exact=False)).to_be_visible(timeout=15000)
+    assert page.get_by_label("吞吐来源", exact=True).input_value() == "curve"
+    plans = [body for path, body in writes if path == "/planning/plans"]
+    assert plans and plans[-1]["throughput_profile_id"] == "curve"
+    page.screenshot(path=artifacts / "late-probe-preserves-curve.png", full_page=True)
