@@ -2,7 +2,7 @@
 
 - 验证日期：2026-12-29（Asia/Shanghai）
 - 关联 PR：[#65](https://github.com/AISBench/autoeval-platform/pull/65)
-- 分支 / 提交：`SJTUyh:fix/issue-62` / `ace570f`
+- 分支 / 提交：`SJTUyh:fix/issue-62` / `bd20c0a`（含检视意见修复；功能提交 `ace570f`）
 - 验证环境：服务器 A `179.181.1.2`（autoeval 平台 API + 真实 PostgreSQL/S3）+ 服务器 B `179.214.5.2`（真实 SSH 节点、Docker、AISBench 镜像 `sha256:8dba7b0e...`）
 
 ## 1. 结论
@@ -19,12 +19,17 @@
 ## 2. 自动化测试
 
 - `uv run ruff check .`：通过
-- `uv run pytest -q`：**687 passed, 69 skipped**
+- `uv run pytest -q`：**689 passed, 69 skipped**（含检视意见新增超时回归）
 - 回归用例（`backend/tests/test_aisbench_container_creation.py`）：
   - AISBench 容器创建包含 `--shm-size`，值为节点内存 `1/8`（样例 `1,622,134,824,960 B -> 202,766,853,120 B`）；
   - 小内存节点使用 **1 GiB 下限**；
   - `docker info` 失败、空输出、非数字、0、负数、非法编码均返回 `NodeEnvironmentUnavailable("environment_memory_unavailable")`；
-  - 非 AISBench 容器不调用 `docker info` 且不注入 `--shm-size`。
+  - 非 AISBench 容器不调用 `docker info` 且不注入 `--shm-size`；
+  - `docker info` 超时（`TimeoutError`）转为 `environment_memory_unavailable` 并保留异常链，当前数据集返回阻塞且后续数据集仍可继续预检。
+
+### 2.1 PR #65 检视意见处理
+
+- **review 5083654568（`docker info` 超时未转为预检阻塞）— 采纳**：`_aisbench_shm_size()` 同时捕获 `(RuntimeError, TimeoutError)`，统一抛出 `NodeEnvironmentUnavailable("environment_memory_unavailable")` 并保留原始异常链；新增 `control.command` 超时用例及多数据集预检回归（当前 MMMU-Pro 数据集返回 `environment_memory_unavailable` 阻塞，后续 GPQA 数据集仍继续预检通过）。提交 `bd20c0a`。
 
 ## 3. 真实环境直接验证（服务器 B）
 
@@ -57,7 +62,7 @@
 
 ## 4. autoeval 平台真实 UI 操作截图
 
-环境检查作业 `cfbd12a7-d236-4fe4-8c46-dc999008eddb` 状态 `completed`：MMMU-Pro `execution_ready=true`、`planner_ready=true`、`blocking_reasons=[]`，预检容器 `19f3b62dcad2...`（执行后已回收），明细见 [platform_ui_result.json](platform_ui_result.json)。
+环境检查作业 `cfbd12a7-d236-4fe4-8c46-dc999008eddb` 状态 `completed`：MMMU-Pro `execution_ready=true`、`planner_ready=true`、`blocking_reasons=[]`；检视修复后重新部署 `bd20c0a` 刷新截图，页面显示 MMMU-Pro 预检通过（复用已通过记录，预检容器 `8d727057deeb` 已回收），明细见 [platform_ui_result.json](platform_ui_result.json)。
 
 ### 4.1 控制台 MMMU-Pro 环境检查通过
 
@@ -65,7 +70,7 @@
 
 ### 4.2 环境检查详情
 
-预检记录显示「准备临时容器 → 校验工具与数据 → 回收临时容器 → MMMU-Pro · 预检通过」，临时预检容器 ID `5afa808630ee`。
+预检详情显示 MMMU-Pro 已通过记录（复用了已通过预检，临时预检容器 `8d727057deeb` 已回收）。
 
 ![MMMU-Pro 环境检查详情](images/02-platform-mmmu-pro-preflight-detail.png)
 
