@@ -26,5 +26,8 @@
     "images/01-platform-mmmu-pro-preflight.png",
     "images/02-platform-mmmu-pro-preflight-detail.png"
   ],
-  "detail_preflight_container_id": "5afa808630ee"
+  "detail_preflight_container_id": "5afa808630ee",
+  "screenshots_refreshed_commit": "bd20c0a",
+  "screenshot_evidence_container_id": "8d727057deeb",
+  "review_fix_recheck": true
 }
