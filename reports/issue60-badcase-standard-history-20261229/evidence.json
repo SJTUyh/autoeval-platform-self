@@ -1,0 +1,100 @@
+{
+  "captured_at": "2026-12-29",
+  "issue": "https://github.com/AISBench/autoeval-platform/issues/60",
+  "pull_request": "https://github.com/AISBench/autoeval-platform/pull/61",
+  "commit": "d3bdc41",
+  "platform": "https://179.181.1.2:24443/",
+  "automated": {
+    "backend_ruff": "passed",
+    "backend_pytest": "658 passed, 67 skipped",
+    "frontend_typecheck": "passed",
+    "frontend_boundaries": "passed",
+    "frontend_build": "passed",
+    "browser_checks": "38 passed, 2 skipped"
+  },
+  "standard_inputs": {
+    "GPQA_Diamond": {
+      "input_id": "53425c1c-e66b-40ea-b9e4-e41998ece51a",
+      "source_model": "DeepSeek-V4.1-Flash-1017",
+      "benchmark": "GPQA_Diamond",
+      "standard_config_sha256": "777a9b1b79515286e29c4349566ca3d943d9cfc2f3c8fc62e55c3481869d1caf"
+    },
+    "DeepSWE_current": {
+      "input_id": "6795dbc7-4a08-403a-90c7-252592506798",
+      "source_model": "DeepSeek-V4.1-Flash-1017",
+      "benchmark": "DeepSWE",
+      "standard_config_sha256": "e8e3322dd7c6372a11b01936c5a13bd94bdd641a502e74b61847d88719a53786"
+    },
+    "DeepSWE_other": {
+      "input_id": "06fc1154-8078-49be-8851-7175a419c2d2",
+      "source_model": "DeepSeek-V4.1-Flash-1017",
+      "benchmark": "DeepSWE",
+      "standard_config_sha256": "8946d1330a84f162f48906a05ce3e7fc0c696d65656dedbabbcbf94ec1f08366"
+    }
+  },
+  "real_platform": {
+    "baseline_all_pending": {
+      "current_report_id": "746cfcfd-b691-421d-abc0-823750f73fb4",
+      "current_run_id": "9587771b-7e32-4252-be7e-163cd1c2cbc4",
+      "status": 200,
+      "elapsed_sec": 0.58,
+      "history_policy_review_statuses": ["approved"],
+      "history_policy_excluded_review_statuses": ["pending", "revoked"],
+      "history_total_reports": 0,
+      "history_approved_reports": 0,
+      "history_pending_reports": 0
+    },
+    "gpqa_approved_history": {
+      "current_report_id": "746cfcfd-b691-421d-abc0-823750f73fb4",
+      "current_run_id": "9587771b-7e32-4252-be7e-163cd1c2cbc4",
+      "current_target_id": "95b96515-0f64-43bd-9c42-19a2c898d174",
+      "approved_history_report_ids": [
+        "1b1ed488-8d16-43eb-a7b6-6fac3134b329",
+        "c2f6eb73-3cf8-49e0-bd82-9e6aa832a21f"
+      ],
+      "approved_history_target_id": "ca5a43e7-945f-4d59-99fa-4d5c1342dd61",
+      "excluded_pending_report_id": "7ff6cff9-c406-4e0e-8e1f-f7105e1abf4c",
+      "status": 200,
+      "elapsed_sec": 0.19,
+      "history_total_reports": 2,
+      "history_approved_reports": 2,
+      "history_pending_reports": 0,
+      "sample_id": "gpqa_diamond:0",
+      "history_n": 2,
+      "history_mean": 1.0,
+      "history_review_statuses": ["approved", "approved"],
+      "history_coverage": 0.5
+    },
+    "deepswe_standard_identity_exclusion": {
+      "current_report_id": "0cf6fb82-4dc2-437d-be4a-3ec687b58fc1",
+      "current_run_id": "703aec9b-301a-45b7-922e-1104c02f86c1",
+      "approved_same_standard_report_id": "210149ce-6136-4e5f-971b-21350b93e76f",
+      "approved_different_standard_report_id": "b207323d-d066-4a8a-be59-00fc11de6c8b",
+      "status": 200,
+      "elapsed_sec": 0.04,
+      "history_total_reports": 1,
+      "history_approved_reports": 1,
+      "history_report_ids": ["210149ce-6136-4e5f-971b-21350b93e76f"],
+      "sample_id": "abs-module-cache-flags",
+      "history_n": 1,
+      "history_mean": 1.0,
+      "history_review_statuses": ["approved"],
+      "history_coverage": 1.0
+    },
+    "data_restored": {
+      "restored_report_ids": [
+        "c2f6eb73-3cf8-49e0-bd82-9e6aa832a21f",
+        "1b1ed488-8d16-43eb-a7b6-6fac3134b329",
+        "210149ce-6136-4e5f-971b-21350b93e76f",
+        "b207323d-d066-4a8a-be59-00fc11de6c8b"
+      ],
+      "all_reports_pending_count": 75,
+      "restored_to": "pending with reviewed_by/reviewed_at/review_note null"
+    }
+  },
+  "screenshots": [
+    "images/issue60-gpqa-pending-excluded.png",
+    "images/issue60-gpqa-badcase-history.png",
+    "images/issue60-deepswe-badcase-history.png"
+  ]
+}
