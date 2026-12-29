@@ -4,6 +4,7 @@
 - 关联 PR：[#65](https://github.com/AISBench/autoeval-platform/pull/65)
 - 分支 / 提交：`SJTUyh:fix/issue-62` / `bd20c0a`（含检视意见修复；功能提交 `ace570f`）
 - 验证环境：服务器 A `179.181.1.2`（autoeval 平台 API + 真实 PostgreSQL/S3）+ 服务器 B `179.214.5.2`（真实 SSH 节点、Docker、AISBench 镜像 `sha256:8dba7b0e...`）
+- 主仓同步：`upstream/main` 最新提交 `7335591`（已合并 PR #59），本分支已同步（`git merge upstream/main`：Already up to date），同步后重新执行全部自动化与真实环境验证
 
 ## 1. 结论
 
@@ -62,7 +63,7 @@
 
 ## 4. autoeval 平台真实 UI 操作截图
 
-环境检查作业 `cfbd12a7-d236-4fe4-8c46-dc999008eddb` 状态 `completed`：MMMU-Pro `execution_ready=true`、`planner_ready=true`、`blocking_reasons=[]`；检视修复后重新部署 `bd20c0a` 刷新截图，页面显示 MMMU-Pro 预检通过（复用已通过记录，预检容器 `8d727057deeb` 已回收），明细见 [platform_ui_result.json](platform_ui_result.json)。
+环境检查作业 `cfbd12a7-d236-4fe4-8c46-dc999008eddb` 状态 `completed`：MMMU-Pro `execution_ready=true`、`planner_ready=true`、`blocking_reasons=[]`；同步主仓后重新部署 `bd20c0a` 并刷新截图，页面显示 MMMU-Pro 预检通过（预检容器 `62b0c31ebb56` 已回收），明细见 [platform_ui_result.json](platform_ui_result.json)。
 
 ### 4.1 控制台 MMMU-Pro 环境检查通过
 
@@ -70,7 +71,7 @@
 
 ### 4.2 环境检查详情
 
-预检详情显示 MMMU-Pro 已通过记录（复用了已通过预检，临时预检容器 `8d727057deeb` 已回收）。
+预检详情显示「准备临时容器 → 校验工具与数据 → 回收临时容器 → MMMU-Pro · 预检通过」（临时预检容器 `62b0c31ebb56` 已回收）。
 
 ![MMMU-Pro 环境检查详情](images/02-platform-mmmu-pro-preflight-detail.png)
 
